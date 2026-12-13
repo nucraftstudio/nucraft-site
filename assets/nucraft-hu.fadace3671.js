@@ -797,7 +797,26 @@
         });
       }
       watch(el);
+      fitFootMark(el);
     });
+  }
+
+  // Scale the footer wordmark so the whole word always fits its container width
+  function fitFootMark(el) {
+    function fit() {
+      if (!el.isConnected) return;
+      el.style.fontSize = '';
+      var cs = getComputedStyle(el);
+      var avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var need = rg.getBoundingClientRect().width;
+      if (!avail || !need) return;
+      var fs = parseFloat(cs.fontSize);
+      el.style.fontSize = (fs * avail / need * 0.985).toFixed(2) + 'px';
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
   }
 
   // Hovering a project tile on fine pointers: comp follows the pointer a touch

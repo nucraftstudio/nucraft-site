@@ -1638,7 +1638,7 @@ html[data-nc-theme="dark"] .nc-form__fail { color: #E38672; border-color: #E3867
 [data-parallax] { translate: 0 var(--py, 0px); }
 .nc-work__media .comp { translate: var(--hx, 0px) var(--hy, 0px); transition: transform 1.2s var(--nc-ease), translate 0.9s var(--nc-ease); }
 
-.nc-foot-mark { font-family: "Syne", sans-serif; font-weight: 600; letter-spacing: -0.05em; line-height: 0.82; font-size: min(12.4vw, 13.4rem); white-space: nowrap; color: var(--nc-linen); margin-top: clamp(64px, 9vw, 120px); overflow: hidden; padding-bottom: 0.06em; user-select: none; }
+.nc-foot-mark { font-family: "Syne", sans-serif; font-weight: 600; letter-spacing: -0.05em; line-height: 0.82; font-size: min(10.6vw, 11.6rem); white-space: nowrap; color: var(--nc-linen); margin-top: clamp(64px, 9vw, 120px); overflow: hidden; padding-bottom: 0.06em; user-select: none; }
 .nc-foot-mark span { display: inline-block; }
 .nc-motion .nc-foot-mark span { transform: translate3d(0, 105%, 0); transition: transform 1.2s var(--nc-ease) calc(var(--li, 0) * 40ms); }
 .nc-motion .nc-foot-mark.is-in span { transform: none; }
