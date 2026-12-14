@@ -175,7 +175,7 @@
       var hover = !view && e.target.closest(HOVER);
       ring.classList.toggle('is-view', !!view);
       ring.classList.toggle('is-hover', !!hover);
-      if (view) label.textContent = view.getAttribute('data-cursor-label') || 'View';
+      if (view) label.textContent = view.getAttribute('data-cursor-label') || 'Megnyit';
     });
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup',   function () { ring.classList.remove('is-down'); });
@@ -297,8 +297,8 @@
       menu.setAttribute('aria-hidden', open ? 'false' : 'true');
       if ('inert' in menu) menu.inert = !open;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      if (label) label.textContent = open ? 'Close' : 'Menu';
+      toggle.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
+      if (label) label.textContent = open ? 'Bezárás' : 'Menü';
       doc.classList.toggle('nc-menu-open', open);
       if (open) {
         lastFocus = document.activeElement;
@@ -843,7 +843,7 @@
     if (m) m.setAttribute('content', t === 'dark' ? '#131312' : '#F8F7F4');
     each('.nc-theme-toggle', function (b) {
       b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-      b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-label', t === 'dark' ? 'Váltás világos módra' : 'Váltás sötét módra');
     });
     if (hero && hero.kick) hero.kick();
   }
@@ -896,8 +896,8 @@
 ;
 
 (function () {
-  var ROUTES = {"home": ["/", "nucraft.studio"], "work": ["/work/", "Work"], "services": ["/services/", "Services"], "insights": ["/insights/", "Insights"], "book-a-sprint": ["/book-a-sprint/", "Book a Sprint"], "contact": ["/contact/", "Contact"], "about": ["/about/", "About"], "privacy-policy": ["/privacy-policy/", "Privacy Policy"], "cookie-policy": ["/cookie-policy/", "Cookie Policy"], "terms": ["/terms/", "Terms of Use"], "insights-cat-speed": ["/insights/category/speed/", "Speed"], "insights-cat-positioning": ["/insights/category/positioning/", "Positioning"], "insights-cat-craft": ["/insights/category/craft/", "Craft"], "insights-cat-platforms": ["/insights/category/platforms/", "Platforms"], "work-revomed": ["/work/revomed/", "REVOMED"], "work-dr-ladanyi": ["/work/dr-ladanyi/", "Dr. Ladányi B. Tamás"], "work-pszichologia-tanacsadas": ["/work/pszichologia-tanacsadas/", "Dr. Krisztián Ágota"], "work-gabor-hentes": ["/work/gabor-hentes/", "Gábor Hentes"], "work-sportmassage-klagenfurt": ["/work/sportmassage-klagenfurt/", "Sportmassage Klagenfurt"], "work-szigethalmi-turazok": ["/work/szigethalmi-turazok/", "Szigethalmi Túrázók"], "services-rapid-ai-crafting": ["/services/rapid-ai-crafting/", "24h Rapid AI Crafting"], "services-framer-motion": ["/services/framer-motion/", "Framer Micro-Interactions & Fluid Design"], "services-wordpress-elementor-engine": ["/services/wordpress-elementor-engine/", "WordPress & Elementor Pro Engine"], "insights-death-of-3-month-agency-timelines": ["/insights/death-of-3-month-agency-timelines/", "The Death of 3-Month Agency Timelines: Why Speed is the Ultimate Luxury."], "insights-quiet-luxury-web-design-conversions": ["/insights/quiet-luxury-web-design-conversions/", "Quiet Luxury in Web Design: How Minimalist Aesthetics Drive High-Ticket Conversions."], "insights-luxury-brands-moving-to-framer-lightweight-html": ["/insights/luxury-brands-moving-to-framer-lightweight-html/", "Why Modern Luxury Brands Are Moving to Custom Framer & Lightweight HTML."], "insights-typography-as-a-price-signal": ["/insights/typography-as-a-price-signal/", "Typography as a Price Signal: Choosing Typefaces for Premium Brands."], "insights-boutique-clinic-website-trust": ["/insights/boutique-clinic-website-trust/", "The Boutique Clinic Website: Building Trust Before the First Consultation."], "insights-luxury-real-estate-website-selling-the-address": ["/insights/luxury-real-estate-website-selling-the-address/", "Luxury Real Estate Websites: Selling the Address Before the Viewing."], "insights-micro-interactions-that-reassure": ["/insights/micro-interactions-that-reassure/", "Micro-Interactions That Reassure: Motion Design for High-Ticket Buyers."], "insights-performance-is-a-luxury-feature": ["/insights/performance-is-a-luxury-feature/", "Performance Is a Luxury Feature: Core Web Vitals for Premium Brands."], "insights-elementor-pro-done-right": ["/insights/elementor-pro-done-right/", "Elementor Pro Done Right: Building a Lean, Fast WordPress Site."], "insights-one-week-website-sprint": ["/insights/one-week-website-sprint/", "The One-Week Website Sprint: What Happens Each Day."]};   // old #hash keys -> [path, curtain label]
-  var BASE = '';
+  var ROUTES = {"home": ["/hu/", "nucraft.studio"], "work": ["/hu/work/", "Munkáink"], "services": ["/hu/services/", "Szolgáltatások"], "insights": ["/hu/insights/", "Írások"], "book-a-sprint": ["/hu/book-a-sprint/", "Sprint foglalása"], "contact": ["/hu/contact/", "Kapcsolat"], "about": ["/hu/about/", "A stúdió"], "privacy-policy": ["/hu/privacy-policy/", "Adatvédelmi tájékoztató"], "cookie-policy": ["/hu/cookie-policy/", "Sütitájékoztató"], "terms": ["/hu/terms/", "Felhasználási feltételek"], "insights-cat-speed": ["/hu/insights/category/speed/", "Gyorsaság"], "insights-cat-positioning": ["/hu/insights/category/positioning/", "Pozicionálás"], "insights-cat-craft": ["/hu/insights/category/craft/", "Mesterség"], "insights-cat-platforms": ["/hu/insights/category/platforms/", "Platformok"], "work-revomed": ["/hu/work/revomed/", "REVOMED"], "work-dr-ladanyi": ["/hu/work/dr-ladanyi/", "Dr. Ladányi B. Tamás"], "work-nuforged": ["/hu/work/nuforged/", "NuForged"], "work-pszichologia-tanacsadas": ["/hu/work/pszichologia-tanacsadas/", "Dr. Krisztián Ágota"], "work-gabor-hentes": ["/hu/work/gabor-hentes/", "Gábor Hentes"], "work-sportmassage-klagenfurt": ["/hu/work/sportmassage-klagenfurt/", "Sportmassage Klagenfurt"], "work-szigethalmi-turazok": ["/hu/work/szigethalmi-turazok/", "Szigethalmi Túrázók"], "services-rapid-ai-crafting": ["/hu/services/rapid-ai-crafting/", "24 órás, AI-támogatott gyorsfejlesztés"], "services-framer-motion": ["/hu/services/framer-motion/", "Framer mikrointerakciók és fluid design"], "services-wordpress-elementor-engine": ["/hu/services/wordpress-elementor-engine/", "WordPress és Elementor Pro motor"], "insights-death-of-3-month-agency-timelines": ["/hu/insights/death-of-3-month-agency-timelines/", "Leáldozott a háromhónapos ügynökségi határidőknek: miért a gyorsaság a legnagyobb luxus."], "insights-quiet-luxury-web-design-conversions": ["/hu/insights/quiet-luxury-web-design-conversions/", "Csendes luxus a webdesignban: hogyan növeli a minimalista esztétika a magas értékű konverziókat."], "insights-luxury-brands-moving-to-framer-lightweight-html": ["/hu/insights/luxury-brands-moving-to-framer-lightweight-html/", "Miért váltanak a modern luxusmárkák egyedi Framer- és könnyűsúlyú HTML-oldalakra."], "insights-typography-as-a-price-signal": ["/hu/insights/typography-as-a-price-signal/", "A tipográfia mint árjelzés: betűtípusválasztás prémium márkáknak."], "insights-boutique-clinic-website-trust": ["/hu/insights/boutique-clinic-website-trust/", "A butikklinika weboldala: bizalomépítés már az első konzultáció előtt."], "insights-luxury-real-estate-website-selling-the-address": ["/hu/insights/luxury-real-estate-website-selling-the-address/", "Luxusingatlanok weboldala: a címet már a megtekintés előtt eladni."], "insights-micro-interactions-that-reassure": ["/hu/insights/micro-interactions-that-reassure/", "Megnyugtató mikrointerakciók: mozgástervezés magas értékű vásárlóknak."], "insights-performance-is-a-luxury-feature": ["/hu/insights/performance-is-a-luxury-feature/", "A teljesítmény luxusjellemző: Core Web Vitals prémium márkáknak."], "insights-elementor-pro-done-right": ["/hu/insights/elementor-pro-done-right/", "Elementor Pro jól csinálva: karcsú, gyors WordPress-oldal építése."], "insights-one-week-website-sprint": ["/hu/insights/one-week-website-sprint/", "Az egyhetes weboldal-sprint: mi történik napról napra."]};   // old #hash keys -> [path, curtain label]
+  var BASE = '/hu';
   var hk = location.hash.replace('#', '');
   if (ROUTES[hk] && ROUTES[hk][0] !== location.pathname) { location.replace(ROUTES[hk][0]); return; }
   if (hk === 'cookie-settings' || hk === 'home') history.replaceState(null, '', location.pathname + location.search);
@@ -1082,7 +1082,7 @@
     var btnText = btnLabel.textContent;
     var fail = form.querySelector('.nc-form__fail');
     function showSuccess() {
-      form.querySelector('[data-success-name]').textContent = form.elements.name.value.trim().split(' ')[0];
+      form.querySelector('[data-success-name]').textContent = form.elements.name.value.trim();
       form.querySelector('[data-success-email]').textContent = form.elements.email.value.trim();
       form.querySelector('.nc-form__grid').hidden = true;
       form.querySelector('.nc-form__foot').hidden = true;
@@ -1098,7 +1098,7 @@
     function busy(on) {
       form.classList.toggle('is-sending', on);
       form.querySelector('[type="submit"]').disabled = on;
-      btnLabel.textContent = on ? 'Sending…' : btnText;
+      btnLabel.textContent = on ? 'Küldés…' : btnText;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1132,7 +1132,7 @@
         form: source,
         page: location.href,
         _replyto: f.email.value.trim(),
-        _subject: (source === 'Book a Sprint' ? 'Sprint booking' : 'New enquiry') + ' from ' + name + ' (nucraft.studio)',
+        _subject: (source === 'Book a Sprint' ? 'Sprint booking' : 'New enquiry') + ' from ' + name + ' (nucraft.studio, magyar oldal)',
         _gotcha: f._gotcha.value
       };
       busy(true);
@@ -1155,7 +1155,7 @@
     var b = main.querySelector('[data-copy]');
     if (!b) return;
     b.addEventListener('click', function () {
-      var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
+      var done = function () { b.textContent = 'Link másolva'; setTimeout(function () { b.textContent = 'Link másolása'; }, 1800); };
       try { navigator.clipboard.writeText(location.href).then(done, done); } catch (err) { done(); }
     });
   }
