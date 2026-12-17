@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Menu Page Design · Fiammo concept | nucraft</title>
+<meta name="claude:search" content="Fiammo is a fictional wood-fired pizzeria website made as a design showcase by a web studio. Cinematic scroll animation, a 3D dough ball that stretches into a pizza and bakes as you scroll, a menu, a build-your-own pizza order page with a bag, a dough story page and a visit page with booking. Flour cream, tomato red and charred black with a soft serif.">
+<meta name="description" content="A pizzeria menu page with hand-drawn pizzas, red and white filters and a sticky category bar. Part of the Fiammo concept by nucraft.studio.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="nucraft.studio">
+<link rel="canonical" href="https://nucraft.studio/demos/fiammo/menu.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nucraft.studio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fiammo pizzeria website concept by nucraft.studio">
+<meta property="og:title" content="Pizzeria Menu Page Design · Fiammo concept | nucraft">
+<meta property="og:description" content="A pizzeria menu page with hand-drawn pizzas, red and white filters and a sticky category bar. Part of the Fiammo concept by nucraft.studio.">
+<meta property="og:url" content="https://nucraft.studio/demos/fiammo/menu.html">
+<meta property="og:image" content="https://nucraft.studio/demos/fiammo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23d2452a'/%3E%3Cpath d='M16 6c4 5 7 8 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-7 1-10z' fill='%23f3ecdf'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://nucraft.studio/demos/fiammo/menu.html#page", "url": "https://nucraft.studio/demos/fiammo/menu.html", "name": "Pizzeria Menu Page Design \u00b7 Fiammo concept | nucraft", "description": "A pizzeria menu page with hand-drawn pizzas, red and white filters and a sticky category bar. Part of the Fiammo concept by nucraft.studio.", "inLanguage": "en", "isPartOf": {"@id": "https://nucraft.studio/demos/fiammo/#site"}, "primaryImageOfPage": "https://nucraft.studio/demos/fiammo/og.jpg", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "nucraft.studio", "item": "https://nucraft.studio/"}, {"@type": "ListItem", "position": 2, "name": "Demos", "item": "https://nucraft.studio/demos/"}, {"@type": "ListItem", "position": 3, "name": "Fiammo", "item": "https://nucraft.studio/demos/fiammo/"}, {"@type": "ListItem", "position": 4, "name": "Menu", "item": "https://nucraft.studio/demos/fiammo/menu.html"}]}}]}</script>
+<link rel="preload" href="assets/fonts/fr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fm.css">
+<style>
+.phero{min-height:88vh}
+.bar{position:sticky;top:0;z-index:40;background:rgba(243,236,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:76px 0 14px}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.bar small{color:var(--brown);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px}
+.pz{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:22px;align-items:center;padding:26px 0;border-top:1px solid var(--line2);transition:opacity .4s,transform .6s var(--ease)}
+.pz.hide{display:none}
+.pz .pie{width:120px;height:120px;transition:transform 1.2s var(--ease)}
+.pz:hover .pie{transform:rotate(80deg) scale(1.06)}
+.pz h3{font-size:clamp(28px,2.6vw,36px)}
+.pz p{color:var(--brown);font-size:14px;margin-top:6px}
+.pz .r{display:grid;justify-items:end;gap:10px}
+.pz .r b{font:600 26px var(--serif);font-variant-numeric:tabular-nums}
+.pz .add{min-height:40px;padding:0 16px;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.pz{grid-template-columns:84px minmax(0,1fr);gap:14px}.pz .pie{width:84px;height:84px}.pz .r{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center}}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.sides h3{font-size:36px;margin-bottom:12px}
+.sides ul{list-style:none;margin:0;padding:0}
+.sides li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.sides li b{font:600 20px var(--serif)}
+.sides li span{font:600 20px var(--serif);font-variant-numeric:tabular-nums}
+.sides li small{grid-column:1/-1;color:var(--soft);font-size:14px}
+@media(max-width:900px){.sides{grid-template-columns:1fr}}
+.allerg{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="curtain" aria-hidden="true"><span>Fiammo</span></div>
+<div class="prog" id="prog"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<a href="#main" class="btn red" style="position:fixed;left:12px;top:-80px;z-index:99" onfocus="this.style.top='12px'" onblur="this.style.top='-80px'">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Fiammo home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5c3.6 4.2 6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-2.7 1.6-4.6 2.8-5.6 0 2.6 1.4 3.8 2.6 3.9-.9-3.5 0-6.6 1.1-9.3z"/></svg>Fiammo</a>
+  <ul><li><a href="menu.html" aria-current=page>Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html">Visit</a></li></ul>
+  <div class="r"><a class="btn book" href="visit.html#book">Book a table</a><button class="btn cartbtn" data-opencart aria-label="Open your bag">Bag <b data-cartcount>0</b></button><button class="btn menubtn" id="menubtn" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+</header>
+<div class="sheet" id="sheet"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html">Visit</a></li></ul><p>9 Kiln Yard, Portmere · The oven is lit from 12:00</p></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag"><header><h2>Your bag</h2><button class="x" aria-label="Close bag"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header>
+<ul class="citems"></ul>
+<footer><div class="tot"><span>Delivery</span><span id="cship">Free</span></div><div class="tot"><span>Total</span><b id="ctot">€0.00</b></div><small id="cfree" style="color:var(--brown)"></small><button class="btn red" id="checkout">Checkout</button></footer></aside>
+<main id="main">
+
+<section class="phero light">
+  <div class="spinpie par" data-par=".12" id="spin"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Fiammo</a><span>/</span><span>Menu</span></div>
+    <h1><span class="ln"><span>The</span></span><span class="ln"><span><em>menu.</em></span></span></h1>
+    <div class="row"><p class="lead" style="color:var(--brown)">Ten pizzas on 72-hour dough, red or white. Everything is baked to order in about ninety seconds, so ask for anything off.</p><a class="btn red" href="order.html">Order for pickup</a></div>
+  </div>
+</section>
+
+<div class="bar light"><div class="wrap"><div class="chips" role="tablist" aria-label="Filter pizzas" id="chips"><button role="tab" aria-selected="true" data-f="all">All</button><button role="tab" aria-selected="false" data-f="Rosse">Rosse</button><button role="tab" aria-selected="false" data-f="Bianche">Bianche</button><button role="tab" aria-selected="false" data-f="Seasonal">Seasonal</button><button role="tab" aria-selected="false" data-f="veg">Vegetarian</button></div><small id="cnt">10 pizzas</small></div></div>
+
+<section class="sec light" style="padding-top:20px">
+  <div class="wrap"><div class="grid" id="grid"></div>
+  <p class="note" style="color:var(--brown)">Gluten-free dough is available on any pizza for €2. It is baked on a separate tray.</p></div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="kick">Before and after</div>
+    <h2 class="rv h-l" style="margin:16px 0 56px"><span>Not only <em>pizza.</em></span></h2>
+    <div class="sides" id="sides"></div>
+    <div class="allerg"><span>Ask us about allergens. We are happy to talk you through every dish.</span><a class="btn" href="visit.html#book">Book a table</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap fcols">
+    <div><p class="big">Seventy-two hours of patience, ninety seconds of fire.</p></div>
+    <div><h4>Visit</h4><ul><li>9 Kiln Yard</li><li>Portmere</li><li><a href="visit.html#hours">Opening hours</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order for pickup</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html#book">Book a table</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="visit.html#letter">The dough letter</a></li><li><a href="https://nucraft.studio/demos/">More nucraft demos</a></li><li><a href="https://nucraft.studio">Made by nucraft.studio</a></li></ul></div>
+  </div>
+  <div class="fword" aria-hidden="true"><span>Fiam</span><span style="transition-delay:.1s"><em>mo</em></span></div>
+  <div class="wrap fbar"><span>Fiammo is a fictional pizzeria. Design and build by <a href="https://nucraft.studio">nucraft.studio</a>.</span><span>Prices, people and places are made up for this demo.</span></div>
+</footer>
+<script src="assets/fm.js"></script>
+
+<script>
+{
+const {$,$$,esc}=FM;
+$('#spin').innerHTML=FM.pie({base:'rossa',tops:['mozz','basil','olive']});
+const veg=p=>!p.tops.some(t=>['salami','anchovy'].includes(t));
+$('#grid').innerHTML=FM.PIZZAS.map(p=>`<article class="pz" data-cat="${p.cat}" data-veg="${veg(p)?1:0}" id="${p.id}">${FM.pie(p)}<div><h3>${esc(p.name)} ${p.tag?`<span class="pill${p.tag==='Vegan'?' g':''}">${esc(p.tag)}</span>`:''}</h3><p>${esc(p.d)}</p></div><div class="r"><b>${FM.money(p.price)}</b><button class="btn red add" data-add="${p.id}">Add</button></div></article>`).join('');
+$('#sides').innerHTML=Object.entries(FM.SIDES).map(([k,v])=>`<div class="fade"><h3>${esc(k)}</h3><ul>${v.map(([n,d,pr])=>`<li><b>${esc(n)}</b><span>${FM.money(+pr)}</span><small>${esc(d)}</small></li>`).join('')}</ul></div>`).join('');
+FM.reveal($('#sides'));
+const chips=$$('#chips button');
+chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(c=>c.setAttribute('aria-selected',c===b));const f=b.dataset.f;let n=0;
+ $$('.pz').forEach(el=>{const show=f==='all'||(f==='veg'?el.dataset.veg==='1':el.dataset.cat===f);el.classList.toggle('hide',!show);if(show)n++});
+ $('#cnt').textContent=n+(n===1?' pizza':' pizzas')}));
+FM.refreshPar();
+}
+</script>
+
+</body>
+</html>

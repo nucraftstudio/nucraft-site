@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Visit &amp; Booking Page · Fiammo concept | nucraft</title>
+<meta name="claude:search" content="Fiammo is a fictional wood-fired pizzeria website made as a design showcase by a web studio. Cinematic scroll animation, a 3D dough ball that stretches into a pizza and bakes as you scroll, a menu, a build-your-own pizza order page with a bag, a dough story page and a visit page with booking. Flour cream, tomato red and charred black with a soft serif.">
+<meta name="description" content="A pizzeria visit page with live oven status, an illustrated map, table booking and FAQ. Part of the Fiammo concept by nucraft.studio.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="nucraft.studio">
+<link rel="canonical" href="https://nucraft.studio/demos/fiammo/visit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nucraft.studio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fiammo pizzeria website concept by nucraft.studio">
+<meta property="og:title" content="Pizzeria Visit &amp; Booking Page · Fiammo concept | nucraft">
+<meta property="og:description" content="A pizzeria visit page with live oven status, an illustrated map, table booking and FAQ. Part of the Fiammo concept by nucraft.studio.">
+<meta property="og:url" content="https://nucraft.studio/demos/fiammo/visit.html">
+<meta property="og:image" content="https://nucraft.studio/demos/fiammo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23d2452a'/%3E%3Cpath d='M16 6c4 5 7 8 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-7 1-10z' fill='%23f3ecdf'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://nucraft.studio/demos/fiammo/visit.html#page", "url": "https://nucraft.studio/demos/fiammo/visit.html", "name": "Pizzeria Visit & Booking Page \u00b7 Fiammo concept | nucraft", "description": "A pizzeria visit page with live oven status, an illustrated map, table booking and FAQ. Part of the Fiammo concept by nucraft.studio.", "inLanguage": "en", "isPartOf": {"@id": "https://nucraft.studio/demos/fiammo/#site"}, "primaryImageOfPage": "https://nucraft.studio/demos/fiammo/og.jpg", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "nucraft.studio", "item": "https://nucraft.studio/"}, {"@type": "ListItem", "position": 2, "name": "Demos", "item": "https://nucraft.studio/demos/"}, {"@type": "ListItem", "position": 3, "name": "Fiammo", "item": "https://nucraft.studio/demos/fiammo/"}, {"@type": "ListItem", "position": 4, "name": "Visit", "item": "https://nucraft.studio/demos/fiammo/visit.html"}]}}]}</script>
+<link rel="preload" href="assets/fonts/fr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fm.css">
+<style>
+.vhero{padding:140px 0 60px}
+.vhero h1{font-size:clamp(64px,12vw,200px);line-height:.86;letter-spacing:-.045em}
+.status{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:12px 20px 12px 14px;border-radius:99px;background:#fff8ec;border:1px solid var(--line2);font-size:15px}
+.status i{width:12px;height:12px;border-radius:50%;background:#aaa;position:relative}
+.status.on i{background:var(--cherry)}
+.status.on i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cherry);animation:ping 1.8s infinite}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.hours li.today{color:var(--cherry);font-weight:500}
+.hours li.today span::after{content:" · today";font-size:13px}
+.map{border-radius:28px;overflow:hidden;background:#efe5d3;aspect-ratio:5/4;position:relative}
+.map svg{width:100%;height:100%;display:block}
+.pin{transform-origin:330px 250px;animation:drop 1s var(--ease) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.ring{transform-origin:330px 262px;animation:ring 2s infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.addr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--brown);font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.guests{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;min-height:48px;background:#120c0a}
+.guests button{width:48px;height:48px;border:0;background:none;color:var(--milk);font-size:20px;cursor:pointer}
+.guests output{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+.faq details{border-top:1px solid var(--line2);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:600 clamp(22px,2.2vw,30px)/1.2 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--brown);max-width:640px;margin-top:12px}
+.letter{background:var(--cherry);color:#fff;border-radius:28px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.letter h2{font-size:clamp(40px,5vw,72px)}
+.letter input{background:#fff;color:var(--ink);border:0}
+.letter .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.letter .msg{color:#fff}
+@media(max-width:820px){.letter{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="curtain" aria-hidden="true"><span>Fiammo</span></div>
+<div class="prog" id="prog"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<a href="#main" class="btn red" style="position:fixed;left:12px;top:-80px;z-index:99" onfocus="this.style.top='12px'" onblur="this.style.top='-80px'">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Fiammo home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5c3.6 4.2 6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-2.7 1.6-4.6 2.8-5.6 0 2.6 1.4 3.8 2.6 3.9-.9-3.5 0-6.6 1.1-9.3z"/></svg>Fiammo</a>
+  <ul><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html" aria-current=page>Visit</a></li></ul>
+  <div class="r"><a class="btn book" href="visit.html#book">Book a table</a><button class="btn cartbtn" data-opencart aria-label="Open your bag">Bag <b data-cartcount>0</b></button><button class="btn menubtn" id="menubtn" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+</header>
+<div class="sheet" id="sheet"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html">Visit</a></li></ul><p>9 Kiln Yard, Portmere · The oven is lit from 12:00</p></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag"><header><h2>Your bag</h2><button class="x" aria-label="Close bag"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header>
+<ul class="citems"></ul>
+<footer><div class="tot"><span>Delivery</span><span id="cship">Free</span></div><div class="tot"><span>Total</span><b id="ctot">€0.00</b></div><small id="cfree" style="color:var(--brown)"></small><button class="btn red" id="checkout">Checkout</button></footer></aside>
+<main id="main">
+
+<section class="vhero light">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Fiammo</a><span>/</span><span>Visit</span></div>
+    <h1><span class="ln"><span>Find the</span></span><span class="ln"><span><em>smoke.</em></span></span></h1>
+    <div class="status" id="status" role="status"><i></i><span id="stxt">Checking the oven…</span></div>
+  </div>
+</section>
+
+<section class="sec light" style="padding-top:20px">
+  <div class="wrap vgrid">
+    <div id="hours">
+      <div class="kick">Opening hours</div>
+      <h2 class="h-m" style="margin:14px 0 24px">The oven is lit when the door is open.</h2>
+      <ul class="hours" id="hlist"></ul>
+      <p class="note" style="color:var(--brown)">Last pizza goes in thirty minutes before closing. Kitchen closed on Mondays to rest the dough, and us.</p>
+    </div>
+    <div>
+      <div class="map"><svg viewBox="0 0 500 400" aria-label="Illustrated map of Kiln Yard, Portmere" role="img">
+        <rect width="500" height="400" fill="#efe5d3"/>
+        <path d="M0 300C120 280 180 340 300 320s160-60 200-50v130H0z" fill="#bcd3d6"/>
+        <g fill="#e4d6bf"><rect x="30" y="40" width="120" height="80" rx="6"/><rect x="170" y="40" width="90" height="120" rx="6"/><rect x="380" y="30" width="100" height="90" rx="6"/><rect x="30" y="150" width="110" height="90" rx="6"/><rect x="380" y="150" width="100" height="80" rx="6"/></g>
+        <path d="M0 135h500M160 0v300M290 0v310M0 255h500" stroke="#fff8ec" stroke-width="16"/>
+        <rect x="300" y="200" width="70" height="46" rx="6" fill="#d2452a" opacity=".2"/>
+        <text x="310" y="190" font-family="Inter,sans-serif" font-size="11" fill="#6a5546">KILN YARD</text>
+        <text x="60" y="350" font-family="Fraunces,serif" font-style="italic" font-size="18" fill="#6d8f96">Portmere harbour</text>
+        <text x="168" y="290" font-family="Inter,sans-serif" font-size="10" fill="#8f7f72" transform="rotate(-90 168 290)">MILL LANE</text>
+        <circle class="ring" cx="330" cy="262" r="12" fill="none" stroke="#d2452a" stroke-width="2"/>
+        <g class="pin"><path d="M330 262c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z" fill="#d2452a"/><path d="M330 208c4 5 7 8 7 12a7 7 0 0 1-14 0c0-3 2-4 3-5 0 2 1 3 2 3-1-3 0-6 2-10z" fill="#f3ecdf"/></g>
+      </svg></div>
+      <div class="addr"><span>9 Kiln Yard, Portmere</span><span>Two minutes from the harbour steps</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="book">
+  <div class="wrap vgrid">
+    <div><div class="kick">Book a table</div><h2 class="rv h-l" style="margin-top:16px"><span>Save us</span></h2><h2 class="rv h-l"><span><em>a seat.</em></span></h2><p class="muted" style="margin-top:20px;max-width:360px">We keep the six counter seats by the oven for walk-ins. Tables for up to ten can be booked here.</p></div>
+    <form class="form" data-demo="Thanks! This is a demo, so no table was booked, but we love the enthusiasm." novalidate>
+      <div class="field"><label for="bd">Date</label><input id="bd" type="date" required></div>
+      <div class="field"><label for="bt">Time</label><select id="bt"><option>12:30</option><option>13:30</option><option>18:00</option><option selected>19:30</option><option>21:00</option></select></div>
+      <div class="field"><label>Guests</label><div class="guests"><button type="button" data-g="-1" aria-label="Fewer guests">−</button><output id="gn">2</output><button type="button" data-g="1" aria-label="More guests">+</button></div></div>
+      <div class="field"><label for="bn">Name</label><input id="bn" autocomplete="name" placeholder="Your name"></div>
+      <div class="field full"><label for="be">Email</label><input id="be" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field full"><label for="bx">Anything we should know?</label><textarea id="bx" placeholder="Birthdays, allergies, a strong opinion about pineapple"></textarea></div>
+      <div class="full"><button class="btn red">Request booking</button><p class="msg" style="margin-top:12px"></p><p class="note">Demo form. Nothing you type is sent anywhere.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="kick">Good to know</div>
+    <h2 class="rv h-l" style="margin:16px 0 40px"><span>Questions, <em>answered.</em></span></h2>
+    <div class="faq">
+      <details><summary>Do you take walk-ins?</summary><p>Always. The six counter seats by the oven are never booked, and they are the best seats in the house.</p></details>
+      <details><summary>Can I get gluten-free?</summary><p>Yes, any pizza can be made on gluten-free dough for €2. It is baked on its own tray, but our kitchen is full of flour, so we cannot promise zero traces.</p></details>
+      <details><summary>Are dogs welcome?</summary><p>Well-behaved dogs are welcome on the terrace. Inside it gets warm near the oven, so they are happier out there anyway.</p></details>
+      <details><summary>Do you deliver?</summary><p>Within 3 km of Kiln Yard on our own bikes, free over €30. Anything further and the crust would suffer.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="letter" style="padding-top:0">
+  <div class="wrap">
+    <div class="letter">
+      <div><h2>The dough letter.</h2><p style="margin-top:12px;opacity:.9">One email a month: the seasonal pizza, oven nights, and the odd recipe. Never more.</p></div>
+      <form data-demo="You're on the list. Well, you would be, if this were a real pizzeria." novalidate><div class="join"><input type="email" placeholder="you@example.com" aria-label="Email address"><button class="btn">Sign up</button></div><p class="msg" style="margin-top:10px"></p></form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap fcols">
+    <div><p class="big">Seventy-two hours of patience, ninety seconds of fire.</p></div>
+    <div><h4>Visit</h4><ul><li>9 Kiln Yard</li><li>Portmere</li><li><a href="visit.html#hours">Opening hours</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order for pickup</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html#book">Book a table</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="visit.html#letter">The dough letter</a></li><li><a href="https://nucraft.studio/demos/">More nucraft demos</a></li><li><a href="https://nucraft.studio">Made by nucraft.studio</a></li></ul></div>
+  </div>
+  <div class="fword" aria-hidden="true"><span>Fiam</span><span style="transition-delay:.1s"><em>mo</em></span></div>
+  <div class="wrap fbar"><span>Fiammo is a fictional pizzeria. Design and build by <a href="https://nucraft.studio">nucraft.studio</a>.</span><span>Prices, people and places are made up for this demo.</span></div>
+</footer>
+<script src="assets/fm.js"></script>
+
+<script>
+{
+const {$,$$}=FM;
+const H=[['Monday',null],['Tuesday',[12,22]],['Wednesday',[12,22]],['Thursday',[12,22]],['Friday',[12,24]],['Saturday',[12,24]],['Sunday',[12,21]]];
+const now=new Date(),di=(now.getDay()+6)%7,hh=now.getHours()+now.getMinutes()/60;
+$('#hlist').innerHTML=H.map(([d,h],i)=>`<li class="${i===di?'today':''}"><span>${d}</span><b style="font-weight:inherit">${h?`${h[0]}:00 – ${h[1]===24?'00':h[1]}:00`:'Closed'}</b></li>`).join('');
+const t=H[di][1],open=t&&hh>=t[0]&&hh<t[1];
+$('#status').classList.toggle('on',!!open);
+$('#stxt').textContent=open?`The oven is lit. Open until ${t[1]===24?'midnight':t[1]+':00'} tonight.`:(t&&hh<t[0]?`The oven is warming up. Doors open at ${t[0]}:00.`:'The oven is resting. See you tomorrow from 12:00.');
+const d=$('#bd');const tm=new Date(now.getTime()+864e5);d.value=tm.toISOString().slice(0,10);d.min=now.toISOString().slice(0,10);
+let g=2;$$('[data-g]').forEach(b=>b.addEventListener('click',()=>{g=Math.max(1,Math.min(10,g+ +b.dataset.g));$('#gn').textContent=g}));
+}
+</script>
+
+</body>
+</html>

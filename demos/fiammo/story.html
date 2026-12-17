@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Story Page Design · Fiammo concept | nucraft</title>
+<meta name="claude:search" content="Fiammo is a fictional wood-fired pizzeria website made as a design showcase by a web studio. Cinematic scroll animation, a 3D dough ball that stretches into a pizza and bakes as you scroll, a menu, a build-your-own pizza order page with a bag, a dough story page and a visit page with booking. Flour cream, tomato red and charred black with a soft serif.">
+<meta name="description" content="A brand story page with a 72-hour dough timeline, a scroll-lit manifesto and the oven in numbers. Fiammo concept by nucraft.studio.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="nucraft.studio">
+<link rel="canonical" href="https://nucraft.studio/demos/fiammo/story.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nucraft.studio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fiammo pizzeria website concept by nucraft.studio">
+<meta property="og:title" content="Pizzeria Story Page Design · Fiammo concept | nucraft">
+<meta property="og:description" content="A brand story page with a 72-hour dough timeline, a scroll-lit manifesto and the oven in numbers. Fiammo concept by nucraft.studio.">
+<meta property="og:url" content="https://nucraft.studio/demos/fiammo/story.html">
+<meta property="og:image" content="https://nucraft.studio/demos/fiammo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23d2452a'/%3E%3Cpath d='M16 6c4 5 7 8 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-7 1-10z' fill='%23f3ecdf'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://nucraft.studio/demos/fiammo/story.html#page", "url": "https://nucraft.studio/demos/fiammo/story.html", "name": "Pizzeria Story Page Design \u00b7 Fiammo concept | nucraft", "description": "A brand story page with a 72-hour dough timeline, a scroll-lit manifesto and the oven in numbers. Fiammo concept by nucraft.studio.", "inLanguage": "en", "isPartOf": {"@id": "https://nucraft.studio/demos/fiammo/#site"}, "primaryImageOfPage": "https://nucraft.studio/demos/fiammo/og.jpg", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "nucraft.studio", "item": "https://nucraft.studio/"}, {"@type": "ListItem", "position": 2, "name": "Demos", "item": "https://nucraft.studio/demos/"}, {"@type": "ListItem", "position": 3, "name": "Fiammo", "item": "https://nucraft.studio/demos/fiammo/"}, {"@type": "ListItem", "position": 4, "name": "Our dough", "item": "https://nucraft.studio/demos/fiammo/story.html"}]}}]}</script>
+<link rel="preload" href="assets/fonts/fr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fm.css">
+<style>
+.phero.dark .crumb{color:var(--mute)}
+.ball{position:absolute;right:6vw;top:50%;width:min(46vw,560px);transform:translateY(-55%);z-index:1}
+.ball svg{width:100%;height:auto;overflow:visible}
+.ball .b{animation:breathe 6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes breathe{50%{transform:scale(1.04,1.03)}}
+#tl{height:440vh;background:#efe5d3;color:var(--ink)}
+#tl .sticky{display:flex;flex-direction:column;justify-content:center}
+.ttitle{position:absolute;top:13vh;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ttitle .kick{color:var(--brown)}
+.track{display:flex;gap:5vw;padding-left:clamp(16px,4vw,40px);will-change:transform;margin-top:14vh}
+.panel{flex:0 0 min(78vw,480px);border-top:1px solid #cdbda7;padding-top:22px;display:grid;grid-template-columns:110px 1fr;gap:0 22px;align-items:start}
+.panel svg{width:110px;height:110px;grid-row:span 3}
+.panel .d{font:500 13px var(--sans);color:var(--cherry)}
+.panel h3{font-size:clamp(34px,3.6vw,52px);margin:6px 0 10px}
+.panel p{color:var(--brown);max-width:340px}
+.panel.spacer{flex-basis:30vw;border:0}
+.prog2{position:absolute;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);bottom:10vh;height:2px;background:#d7c8b2}
+.prog2 i{display:block;height:100%;background:var(--cherry);width:0}
+.mani{padding:clamp(120px,20vh,220px) 0}
+.mani p{font:600 clamp(34px,5vw,76px)/1.08 var(--serif);letter-spacing:-.03em;max-width:1100px}
+.mani p span{color:#3d2c24;transition:color .3s}
+.mani p span.on{color:var(--milk)}
+.mani p span.on.r{color:var(--cherry)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nums div{border-top:1px solid var(--line2);padding-top:16px}
+.nums b{display:block;font:600 clamp(56px,7vw,110px)/1 var(--serif);letter-spacing:-.04em;color:var(--cherry);font-variant-numeric:tabular-nums}
+.nums small{color:var(--brown);font-size:14px}
+@media(max-width:820px){.nums{grid-template-columns:1fr 1fr}}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mate{background:#fff8ec;border-radius:22px;padding:26px;display:grid;gap:12px}
+.mate svg{width:84px;height:84px}
+.mate h3{font-size:32px}
+.mate small{color:var(--cherry);font-weight:500}
+.mate p{color:var(--brown);font-size:15px}
+@media(max-width:820px){.crew{grid-template-columns:1fr}.ball{opacity:.35;right:-20vw;width:90vw}}
+</style>
+</head>
+<body>
+
+<div id="curtain" aria-hidden="true"><span>Fiammo</span></div>
+<div class="prog" id="prog"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<a href="#main" class="btn red" style="position:fixed;left:12px;top:-80px;z-index:99" onfocus="this.style.top='12px'" onblur="this.style.top='-80px'">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Fiammo home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5c3.6 4.2 6.5 7 6.5 11a6.5 6.5 0 0 1-13 0c0-2.7 1.6-4.6 2.8-5.6 0 2.6 1.4 3.8 2.6 3.9-.9-3.5 0-6.6 1.1-9.3z"/></svg>Fiammo</a>
+  <ul><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html" aria-current=page>Our dough</a></li><li><a href="visit.html">Visit</a></li></ul>
+  <div class="r"><a class="btn book" href="visit.html#book">Book a table</a><button class="btn cartbtn" data-opencart aria-label="Open your bag">Bag <b data-cartcount>0</b></button><button class="btn menubtn" id="menubtn" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+</header>
+<div class="sheet" id="sheet"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html">Visit</a></li></ul><p>9 Kiln Yard, Portmere · The oven is lit from 12:00</p></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag"><header><h2>Your bag</h2><button class="x" aria-label="Close bag"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header>
+<ul class="citems"></ul>
+<footer><div class="tot"><span>Delivery</span><span id="cship">Free</span></div><div class="tot"><span>Total</span><b id="ctot">€0.00</b></div><small id="cfree" style="color:var(--brown)"></small><button class="btn red" id="checkout">Checkout</button></footer></aside>
+<main id="main">
+
+<section class="phero dark">
+  <div class="ball par" data-par=".1" aria-hidden="true"><svg viewBox="0 0 400 360"><defs><radialGradient id="dg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#efe2c8"/><stop offset="1" stop-color="#b99f7c"/></radialGradient></defs><ellipse cx="200" cy="320" rx="160" ry="22" fill="#000" opacity=".4"/><g class="b"><path d="M60 300c-14-120 60-230 140-230s154 110 140 230c-40 18-240 18-280 0z" fill="url(#dg)"/></g><g fill="#fff" opacity=".7"><circle cx="120" cy="110" r="2"/><circle cx="150" cy="80" r="1.5"/><circle cx="260" cy="70" r="2"/><circle cx="300" cy="140" r="1.4"/><circle cx="90" cy="180" r="1.6"/><circle cx="330" cy="210" r="2"/></g></svg></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Fiammo</a><span>/</span><span>Our dough</span></div>
+    <h1><span class="ln"><span>Three days</span></span><span class="ln"><span><em>for ninety</em></span></span><span class="ln"><span><em>seconds.</em></span></span></h1>
+    <div class="row"><p class="lead muted">Fiammo started as a dough experiment in a shared kitchen. The oven came later. The patience was there from day one.</p><div class="kick">Scroll the three days</div></div>
+  </div>
+</section>
+
+<section id="tl">
+  <div class="sticky">
+    <div class="ttitle"><h2 class="rv h-l"><span>Seventy-two <em>hours.</em></span></h2><div class="kick">The dough diary</div></div>
+    <div class="track" id="track">
+      <div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#fff8ec"/><path d="M28 62h54l-6 22H34z" fill="#c9a37a"/><ellipse cx="55" cy="62" rx="27" ry="7" fill="#f3e4c4"/><path d="M60 20l-4 34" stroke="#6a5546" stroke-width="4" stroke-linecap="round"/></svg><span class="d">Day 1 · 09:00</span><h3>Mix</h3><p>Soft-wheat flour, cold water at 68%, sea salt and two grams of yeast for twenty kilos. Mixed slowly, never warm.</p></div>
+      <div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#fff8ec"/><rect x="30" y="26" width="50" height="62" rx="6" fill="#dfe8ec"/><path d="M36 46h38M36 66h38" stroke="#b9c9d0" stroke-width="3"/><path d="M55 34v-8M51 30h8" stroke="#6a8a99" stroke-width="2"/></svg><span class="d">Day 1 → 3</span><h3>Cold proof</h3><p>Into the walk-in at 4°. Over two days the yeast works slowly and the flour turns its starch into flavour and colour.</p></div>
+      <div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#fff8ec"/><circle cx="36" cy="60" r="13" fill="#f3e4c4"/><circle cx="64" cy="60" r="13" fill="#f3e4c4"/><circle cx="50" cy="40" r="13" fill="#efdcb8"/><path d="M24 76h62" stroke="#c9a37a" stroke-width="4"/></svg><span class="d">Day 3 · 10:00</span><h3>Ball</h3><p>Cut and shaped by hand into 260 g balls, then rested in wooden boxes until they relax enough to stretch.</p></div>
+      <div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#1b1310"/><path d="M22 82V62c0-20 14-34 33-34s33 14 33 34v20z" fill="#d2452a"/><ellipse cx="55" cy="78" rx="20" ry="5" fill="#ffb15a"/></svg><span class="d">Day 3 · from 12:00</span><h3>Fire</h3><p>Stretched, topped and slid onto stone at 430°. Ninety seconds later it is on your table.</p></div>
+      <div class="panel spacer"></div>
+    </div>
+    <div class="prog2"><i id="tp"></i></div>
+  </div>
+</section>
+
+<section class="mani dark">
+  <div class="wrap"><div class="kick" style="margin-bottom:30px">What we believe</div><p id="mani">We do not own a rolling pin. We do not own a freezer. We do own a two-tonne oven, a wooden peel worn smooth by ten thousand pizzas, and more patience than is probably healthy.</p></div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="kick">The oven in numbers</div>
+    <h2 class="rv h-l" style="margin:16px 0 50px"><span>Built by hand, <em>fed by hand.</em></span></h2>
+    <div class="nums"><div class="fade"><b><span data-count="485">0</span>°</b><small>Dome temperature at full fire</small></div><div class="fade d1"><b><span data-count="2">0</span> t</b><small>Volcanic stone and clay</small></div><div class="fade d2"><b><span data-count="90">0</span> s</b><small>From peel to plate</small></div><div class="fade d3"><b><span data-count="3">0</span></b><small>Ingredients in the dough</small></div></div>
+  </div>
+</section>
+
+<section class="sec" style="background:#efe5d3;color:var(--ink)">
+  <div class="wrap">
+    <div class="kick" style="color:var(--brown)">The crew</div>
+    <h2 class="rv h-l" style="margin:16px 0 50px"><span>Three people, <em>one oven.</em></span></h2>
+    <div class="crew">
+      <div class="mate fade"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#d2452a"/><text x="42" y="54" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="34" fill="#f3ecdf">N</text></svg><small>Dough</small><h3>Nora</h3><p>Starts at seven, tastes every batch raw, and keeps a notebook of every flour she has ever tried.</p></div>
+      <div class="mate fade d1"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#1b1310"/><text x="42" y="54" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="34" fill="#e3a85c">T</text></svg><small>Oven</small><h3>Teo</h3><p>Lights the fire at ten and reads it like a weather report. Can turn a pizza without looking.</p></div>
+      <div class="mate fade d2"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#4f7a3a"/><text x="42" y="54" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="34" fill="#f3ecdf">I</text></svg><small>Front of house</small><h3>Ilse</h3><p>Knows the regulars by order, not by name. Will talk you into the olive oil cake.</p></div>
+    </div>
+    <div class="join" style="margin-top:50px"><a class="btn red" href="visit.html#book">Book a table</a><a class="btn" href="menu.html">See the menu</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap fcols">
+    <div><p class="big">Seventy-two hours of patience, ninety seconds of fire.</p></div>
+    <div><h4>Visit</h4><ul><li>9 Kiln Yard</li><li>Portmere</li><li><a href="visit.html#hours">Opening hours</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="order.html">Order for pickup</a></li><li><a href="story.html">Our dough</a></li><li><a href="visit.html#book">Book a table</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="visit.html#letter">The dough letter</a></li><li><a href="https://nucraft.studio/demos/">More nucraft demos</a></li><li><a href="https://nucraft.studio">Made by nucraft.studio</a></li></ul></div>
+  </div>
+  <div class="fword" aria-hidden="true"><span>Fiam</span><span style="transition-delay:.1s"><em>mo</em></span></div>
+  <div class="wrap fbar"><span>Fiammo is a fictional pizzeria. Design and build by <a href="https://nucraft.studio">nucraft.studio</a>.</span><span>Prices, people and places are made up for this demo.</span></div>
+</footer>
+<script src="assets/fm.js"></script>
+
+<script>
+{
+const {$,$$,clamp,ss}=FM;
+const tl=$('#tl'),track=$('#track'),tp=$('#tp');
+const m=$('#mani');const red=['rolling','pin.','freezer.','two-tonne','oven,','patience'];
+m.innerHTML=m.textContent.split(' ').map(w=>`<span${red.includes(w)?' class="r"':''}>${w}</span>`).join(' ');const ws=$$('#mani span');
+FM.onFrame(()=>{
+ const r=tl.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)),tw=Math.max(0,track.scrollWidth-innerWidth);
+ track.style.transform=`translateX(${-ss(clamp(p*1.1-.05))*tw}px)`;tp.style.width=p*100+'%';
+ const mr=m.getBoundingClientRect(),mp=clamp((innerHeight*.85-mr.top)/(mr.height+innerHeight*.35));const n=Math.round(mp*ws.length);
+ ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+});
+}
+</script>
+
+</body>
+</html>

@@ -1405,6 +1405,11 @@ h1, h2, h3, p { margin: 0; }
 .c8 .bean { position: absolute; right: 9%; top: 18%; width: 30%; aspect-ratio: 3/4; border-radius: 50%; transform: rotate(24deg); background: radial-gradient(ellipse at 35% 30%, #a0683c 0%, #5a2e14 45%, #2a140a 80%); box-shadow: 0 30px 60px rgba(224,65,47,0.25); }
 .c8 .bean::after { content: ""; position: absolute; left: 47%; top: 10%; bottom: 10%; width: 7%; border-radius: 50%; background: #1a0b05; transform: rotate(6deg); }
 .c8 .rule { background: rgba(243,239,232,0.2); }
+.c9 { background: #ece1cd; color: #1b1310; }
+.c9 .big { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.04em; font-size: clamp(2rem, 5.4vw, 5rem); position: relative; z-index: 1; }
+.c9 .big em { font-weight: 400; color: #d2452a; }
+.c9 .pz { position: absolute; right: 7%; top: 13%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 40%, #fbf4e2 0 7%, transparent 7.5%), radial-gradient(circle at 62% 32%, #fbf4e2 0 6%, transparent 6.5%), radial-gradient(circle at 56% 64%, #fbf4e2 0 8%, transparent 8.5%), radial-gradient(circle at 40% 66%, #2f6b22 0 4%, transparent 4.5%), radial-gradient(circle at 68% 50%, #2f6b22 0 3.5%, transparent 4%), radial-gradient(circle, #c7361c 0 62%, #e9b66e 63% 80%, #b9773a 92%); box-shadow: 0 30px 60px rgba(210,69,42,0.22); }
+.c9 .rule { background: rgba(27,19,16,0.18); }
 .case-actions { margin-top: 32px; }
 .nc-facts__note { display: block; margin-top: 4px; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 0.82rem; letter-spacing: 0; color: var(--nc-titanium); word-break: break-word; }
 
