@@ -1562,6 +1562,45 @@ html[data-nc-theme="dark"] .nc-form__fail { color: #E38672; border-color: #E3867
 }
 .nc-form__success p:not(.nc-eyebrow):not(.nc-form__success-title) { color: var(--nc-titanium); max-width: 36rem; margin: 0; }
 
+/* ---- 2027 strategy redesign: prices, benefits, industries, technology table ---- */
+.proof strong small { font-size: 0.55em; letter-spacing: 0; font-weight: 500; margin-left: 2px; }
+.nc-card--svc { gap: 28px; }
+.nc-price { margin: 0; display: flex; align-items: baseline; gap: 8px; padding-top: 20px; border-top: 1px solid var(--nc-line); }
+.nc-price span { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nc-titanium); }
+.nc-price strong { font-family: "Syne", sans-serif; font-weight: 600; font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.03em; line-height: 1; }
+.nc-price-note { margin: 24px 0 0; font-size: 0.9rem; color: var(--nc-titanium); max-width: 46rem; }
+.nc-service-row__price { display: block; margin-top: 10px; font-size: 0.85rem; letter-spacing: 0.04em; color: var(--nc-titanium); }
+.nc-service-row__price strong { color: var(--nc-carbon); font-weight: 600; }
+.nc-principles.nc-why { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
+.nc-industries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--nc-line); }
+.nc-industries li { display: flex; flex-direction: column; gap: 14px; padding: 26px 20px 30px 0; border-bottom: 1px solid var(--nc-line); font-family: "Syne", sans-serif; font-weight: 500; font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.2; }
+.nc-tech { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.nc-tech__table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.nc-tech__table th, .nc-tech__table td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--nc-line); vertical-align: top; }
+.nc-tech__table thead th { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; color: var(--nc-titanium); padding-top: 0; }
+.nc-tech__table tbody th { font-weight: 400; }
+.nc-tech__table td { font-family: "Syne", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+.nc-tech__note { padding: clamp(24px, 3vw, 36px); background: var(--nc-carbon); color: var(--nc-linen); border-radius: 2px; display: flex; flex-direction: column; gap: 14px; }
+.nc-tech__note p { margin: 0; opacity: 0.78; line-height: 1.7; }
+@media (max-width: 1024px) {
+  .nc-principles.nc-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-industries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-tech { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .nc-principles.nc-why { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .nc-industries li { padding-right: 12px; }
+  .nc-tech__table th, .nc-tech__table td { padding-right: 10px; font-size: 0.95rem; }
+}
+/* ANITATOTH tile */
+.c10 { background: #f1e8dd; color: #3b2a20; }
+.c10 .big { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(2rem, 5.4vw, 5rem); position: relative; z-index: 1; }
+.c10 .big em { color: #c46a2b; }
+.c10 .drop { position: absolute; right: 14%; top: 27%; width: 11%; aspect-ratio: 1/1.9; border-radius: 22% 22% 16% 16% / 14% 14% 8% 8%; background: linear-gradient(100deg, #8d4519 0%, #c46a2b 35%, #f0b67a 52%, #c46a2b 70%, #7a3a14 100%); box-shadow: 0 30px 60px rgba(196,106,43,0.28); }
+.c10 .drop::before { content: ""; position: absolute; left: 30%; right: 30%; bottom: 100%; height: 22%; border-radius: 4px 4px 2px 2px; background: #2b211b; }
+.c10 .drop::after { content: ""; position: absolute; left: 14%; right: 14%; top: 34%; height: 30%; background: #f6efe6; border-radius: 2px; opacity: 0.92; }
+.c10 .rule { background: rgba(59,42,32,0.18); }
+
 
 /* ==========================================================================
    nucraft.studio — motion layer styles (Dec 2026 redesign)
