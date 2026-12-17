@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Story Page Design · Emberlane concept | nucraft</title>
+<meta name="claude:search" content="Emberlane is a fictional coffee house website made as a design showcase by a web studio. Cinematic scroll animation, a 3D coffee bean that roasts as you scroll, a menu, a demo bean shop with a cart, a story page and a visit page with booking. Dark espresso and warm milk tones with large serif type.">
+<meta name="description" content="A brand story page with a parallax harbour scene, a scroll-lit manifesto and a pinned timeline. Emberlane concept by nucraft.studio.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="nucraft.studio">
+<link rel="canonical" href="https://nucraft.studio/demos/emberlane/story.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nucraft.studio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emberlane coffee house website concept by nucraft.studio">
+<meta property="og:title" content="Café Story Page Design · Emberlane concept | nucraft">
+<meta property="og:description" content="A brand story page with a parallax harbour scene, a scroll-lit manifesto and a pinned timeline. Emberlane concept by nucraft.studio.">
+<meta property="og:url" content="https://nucraft.studio/demos/emberlane/story.html">
+<meta property="og:image" content="https://nucraft.studio/demos/emberlane/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160d09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e0412f'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='11' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M16 5c-4 5 4 9 0 11s4 7 0 11' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://nucraft.studio/demos/emberlane/story.html#page", "url": "https://nucraft.studio/demos/emberlane/story.html", "name": "Caf\u00e9 Story Page Design \u00b7 Emberlane concept | nucraft", "description": "A brand story page with a parallax harbour scene, a scroll-lit manifesto and a pinned timeline. Emberlane concept by nucraft.studio.", "inLanguage": "en", "isPartOf": {"@id": "https://nucraft.studio/demos/emberlane/#site"}, "primaryImageOfPage": "https://nucraft.studio/demos/emberlane/og.jpg", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "nucraft.studio", "item": "https://nucraft.studio/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://nucraft.studio/work/"}, {"@type": "ListItem", "position": 3, "name": "Emberlane", "item": "https://nucraft.studio/work/emberlane/"}, {"@type": "ListItem", "position": 4, "name": "Story", "item": "https://nucraft.studio/demos/emberlane/story.html"}]}}]}</script>
+<link rel="preload" href="assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/el.css">
+<style>
+.shero{background:#f0d9b5;color:var(--ink);justify-content:flex-start;padding:120px 0 0}
+.shero .scape{position:relative;aspect-ratio:1600/420;min-height:200px;margin-top:auto;overflow:hidden;z-index:1;margin-top:40px;background:linear-gradient(transparent 60%,#3a2418 60%)}
+.shero .scape svg{position:absolute;left:0;width:100%;max-width:none;bottom:0;height:100%}
+.shero .sun{position:absolute;z-index:0;right:16%;top:18%;width:22vw;max-width:300px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff2d6,#f6b26b 60%,#e0412f)}
+.shero h1{position:relative}
+.shero .lead{color:#3a2418}
+.manifesto{padding:clamp(120px,20vh,220px) 0}
+.manifesto p{font-family:var(--serif);font-size:clamp(34px,4.6vw,72px);line-height:1.08;max-width:1100px}
+.manifesto p span{color:#4a362a;transition:color .3s}
+.manifesto p span.lit{color:var(--milk)}
+#tl{height:400vh;background:var(--esp2)}
+#tl .sticky{display:flex;flex-direction:column;justify-content:center}
+#tl .head{position:absolute;top:13vh;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.years{display:flex;gap:5vw;padding:0 clamp(16px,4vw,40px);margin-top:12vh;will-change:transform}
+.yr{flex:0 0 min(80vw,460px)}
+.yr .y{font-family:var(--serif);font-size:clamp(90px,12vw,190px);line-height:.85;color:transparent;-webkit-text-stroke:1px var(--crema);transition:color .6s}
+.yr.on .y{color:var(--crema)}
+.yr h3{font-size:32px;margin:18px 0 8px}
+.yr p{color:var(--soft);max-width:380px}
+.tlbar{position:absolute;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);bottom:10vh;height:1px;background:var(--line)}
+.tlbar i{position:absolute;left:0;top:0;height:1px;background:var(--cherry);width:100%;transform-origin:left;transform:scaleX(0)}
+.roaster svg .drum{transform-origin:200px 250px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rules{position:relative}
+.rule{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;border-top:1px solid rgba(0,0,0,.08)}
+.rule .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;width:100%}
+.rule h3{font-size:clamp(52px,8vw,128px);line-height:.9}
+.rule p{font-size:18px;max-width:420px}
+.rule:nth-child(1){background:var(--milk);color:var(--ink)}
+.rule:nth-child(2){background:var(--crema);color:var(--ink)}
+.rule:nth-child(3){background:var(--cherry);color:#fff}
+.rule:nth-child(4){background:var(--esp);color:var(--milk)}
+@media(max-width:820px){.rule .wrap{grid-template-columns:1fr}}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mem .pic{aspect-ratio:3/4;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.mem .pic svg{width:100%;height:100%;display:block;transition:transform 1s var(--ease)}
+.mem:hover .pic svg{transform:scale(1.05)}
+.mem h3{font-size:28px}
+.mem small{color:var(--brown)}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<div id="curtain" aria-hidden="true"><span>Emberlane</span></div>
+<div class="prog" id="prog"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<a href="#main" class="btn red" style="position:fixed;left:12px;top:-80px;z-index:99" onfocus="this.style.top='12px'" onblur="this.style.top='-80px'">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Emberlane home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10"/><path d="M12 2c-3 4 3 8 0 10s3 6 0 10"/></svg>Emberlane</a>
+  <ul><li><a href="menu.html">Menu</a></li><li><a href="beans.html">Beans</a></li><li><a href="story.html" aria-current=page>Our story</a></li><li><a href="visit.html">Visit</a></li></ul>
+  <div class="r"><a class="btn book" href="visit.html#book">Book the slow bar</a><button class="btn cartbtn" data-opencart aria-label="Open your bag">Bag <b data-cartcount>0</b></button><button class="btn menubtn" id="menubtn" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+</header>
+<div class="sheet" id="sheet"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="beans.html">Beans</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html">Visit</a></li></ul><p>14 Harbour Steps, Old Quay, Portmere · Open daily from 7:00</p></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag"><header><h2>Your bag</h2><button class="x" aria-label="Close bag"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header>
+<ul class="citems"></ul>
+<footer><div class="tot"><span>Shipping</span><span id="cship">Free</span></div><div class="tot"><span>Total</span><b id="ctot">€0.00</b></div><small id="cfree" style="color:var(--brown)"></small><button class="btn red" id="checkout">Checkout</button></footer></aside>
+<main id="main">
+
+<section class="phero shero">
+  <div class="wrap">
+    <div class="crumb" style="color:#5c4a3e"><a href="index.html">Home</a><span>/</span><span>Our story</span></div>
+    <h1><span class="ln"><span>Slow is a</span></span><span class="ln"><span><em>decision.</em></span></span></h1>
+    <div class="row"><p class="lead">We started with a cart on the quay and one rule: never rush a cup. Ten years later, the rule is the only thing that hasn't changed.</p></div>
+  </div>
+  <div class="scape" aria-hidden="true">
+    <svg viewBox="0 280 1600 420" preserveAspectRatio="xMidYMax slice" data-par=".05"><path d="M0 420 Q200 330 420 380 T860 350 T1300 330 T1600 360 V700 H0z" fill="#d9a777"/></svg>
+    <svg viewBox="0 280 1600 420" preserveAspectRatio="xMidYMax slice" data-par=".12"><path d="M0 500 L0 430 h80 v-50 h40 v30 h70 v-90 h30 v-20 h20 v20 h30 v90 h60 v-40 h90 v60 h40 v-120 l40 -40 l40 40 v120 h70 v-50 h60 v50 h50 v-70 h90 v70 h40 V500 Z M1000 500 v-60 h60 v-30 h80 v40 h50 v-80 h40 v80 h90 v-30 h80 v40 h60 v-60 h70 v100z" fill="#8a4e2c"/><rect x="560" y="420" width="14" height="16" fill="#f6c98a"/><rect x="600" y="420" width="14" height="16" fill="#f6c98a"/><rect x="1230" y="430" width="14" height="16" fill="#f6c98a"/></svg>
+    <svg viewBox="0 280 1600 420" preserveAspectRatio="xMidYMax slice" data-par=".22"><path d="M0 560 Q400 530 800 556 T1600 548 V700 H0z" fill="#3a2418"/><path d="M340 556 l60 -36 h120 l40 36z" fill="#160d09"/><path d="M430 520 v-90" stroke="#160d09" stroke-width="6"/><path d="M434 436 l60 70 h-60z" fill="#efe6d8"/></svg>
+  </div>
+<div class="sun" data-par="-.15" aria-hidden="true"></div>
+</section>
+
+<section class="manifesto"><div class="wrap"><p id="mani">We roast before sunrise because the harbour is quiet then. We weigh every shot because guessing is how good coffee goes wrong. We keep the menu short so that every drink on it gets our full attention. And we know the names of the farmers, because they know ours.</p></div></section>
+
+<section id="tl">
+  <div class="sticky">
+    <div class="head"><h2 class="rv h-l"><span>Ten years, <em>one quay.</em></span></h2><div class="kick">The timeline</div></div>
+    <div class="years" id="years">
+      <div class="yr"><div class="y">2016</div><h3>A cart and a kettle</h3><p>A borrowed cart, a hand grinder and a spot by the ferry ramp. Forty cups on a good day.</p></div>
+      <div class="yr"><div class="y">2018</div><h3>The first roaster</h3><p>A second-hand five-kilo drum in a fish store behind the quay. The neighbours stopped complaining once they smelled it.</p></div>
+      <div class="yr"><div class="y">2020</div><h3>A house on Harbour Steps</h3><p>Twelve seats, one long oak counter and the roaster moved in behind glass so everyone could watch.</p></div>
+      <div class="yr"><div class="y">2023</div><h3>The slow bar</h3><p>Pour-overs by reservation, one origin a week, and an hour to drink it.</p></div>
+      <div class="yr"><div class="y">Now</div><h3>Six farms, one rule</h3><p>Forty kilos a week, roasted for this street and posted to anyone who asks.</p></div>
+    </div>
+    <div class="tlbar"><i id="tlbar"></i></div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap split">
+    <div class="frame roaster fade" style="background:#2a1a12"><svg viewBox="0 0 400 500" aria-hidden="true"><defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset=".5" stop-color="#6f5a4c"/><stop offset="1" stop-color="#2a1d17"/></linearGradient><radialGradient id="fl" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#ffb35c"/><stop offset=".5" stop-color="#e0412f"/><stop offset="1" stop-color="#e0412f" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="500" fill="#23150e"/><rect x="0" y="420" width="400" height="80" fill="#160d09"/>
+      <path d="M170 40 h60 l10 80 h-80z" fill="url(#st)"/><rect x="182" y="0" width="36" height="44" fill="#3a2a22"/>
+      <circle cx="200" cy="250" r="120" fill="url(#st)"/><circle cx="200" cy="250" r="96" fill="#1a100b"/>
+      <g class="drum"><circle cx="200" cy="250" r="88" fill="none" stroke="#5a4537" stroke-width="3" stroke-dasharray="14 10"/><path d="M200 170 v160 M120 250 h160" stroke="#3a2a22" stroke-width="6"/><circle cx="170" cy="230" r="7" fill="#5a2e14"/><circle cx="230" cy="270" r="7" fill="#5a2e14"/><circle cx="220" cy="215" r="6" fill="#7a4421"/><circle cx="180" cy="285" r="6" fill="#7a4421"/></g>
+      <circle cx="200" cy="250" r="30" fill="#c98b4f"/><circle cx="200" cy="250" r="12" fill="#23150e"/>
+      <ellipse cx="200" cy="400" rx="110" ry="30" fill="url(#fl)" opacity=".8"><animate attributeName="opacity" values=".55;.9;.6;.8;.55" dur="1.6s" repeatCount="indefinite"/></ellipse>
+      <rect x="80" y="370" width="240" height="50" rx="6" fill="#3a2a22"/><circle cx="120" cy="395" r="10" fill="#e0412f"/><rect x="150" y="388" width="60" height="14" rx="3" fill="#1a100b"/><text x="180" y="399" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#c98b4f">212°</text>
+      <path d="M200 120 c-20 -30 20 -40 0 -80" stroke="#f3efe8" stroke-opacity=".25" stroke-width="4" fill="none"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M200 120 c-20 -30 20 -40 0 -80;M200 120 c20 -30 -20 -40 0 -80;M200 120 c-20 -30 20 -40 0 -80"/></path></svg></div>
+    <div>
+      <div class="kick">The roaster</div>
+      <h2 class="rv h-l" style="margin-top:14px"><span>Five kilos</span></h2><h2 class="rv h-l"><span><em>at a time.</em></span></h2>
+      <p class="fade" style="color:var(--brown);margin-top:22px;max-width:460px">Our drum roaster is older than the café. We run it by ear and by hand, logging every batch so the next one can be a little better. You can watch it work through the glass most mornings before nine.</p>
+      <div class="facts fade"><div><b data-count="40">0</b><small>Kilos a week</small></div><div><b data-count="12">0</b><small>Minutes a batch</small></div><div><b data-count="3200">0</b><small>Batches logged</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rules" aria-label="How we work">
+  <div class="rule"><div class="wrap"><h3>Weigh<br><em>everything.</em></h3><p>Every dose and every shot goes on a scale. Taste is the judge, but numbers keep it honest.</p></div></div>
+  <div class="rule"><div class="wrap"><h3>Roast<br><em>for the cup.</em></h3><p>We roast light enough to taste the farm and dark enough to taste like coffee. Never darker to hide a defect.</p></div></div>
+  <div class="rule"><div class="wrap"><h3>Name<br><em>the farm.</em></h3><p>Every bag says who grew it, where and when. We pay well above market for lots we taste first.</p></div></div>
+  <div class="rule"><div class="wrap"><h3>Take<br><em>the time.</em></h3><p>No laptops after five, no rushing the pour, no takeaway lids on the slow bar. Stay a while.</p></div></div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:48px"><h2 class="rv h-l"><span>The <em>people.</em></span></h2><p class="fade" style="color:var(--brown);max-width:360px">Four of us, plus the regulars who keep telling us how to do it better.</p></div>
+    <div class="team" id="team"></div>
+    <p class="note">Fictional team for a demo site, drawn rather than photographed.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap fcols">
+    <div><p class="big">Coffee for the quiet hour, roasted by the harbour.</p></div>
+    <div><h4>Visit</h4><ul><li>14 Harbour Steps</li><li>Old Quay, Portmere</li><li><a href="visit.html#hours">Opening hours</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="beans.html">Beans</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html#book">Book the slow bar</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="visit.html#letter">The Sunday letter</a></li><li><a href="https://nucraft.studio/work/emberlane/">About this concept</a></li><li><a href="https://nucraft.studio">Made by nucraft.studio</a></li></ul></div>
+  </div>
+  <div class="fword" aria-hidden="true"><span>Ember</span><span style="transition-delay:.1s"><em>lane</em></span></div>
+  <div class="wrap fbar"><span>Emberlane is a fictional coffee house. Design and build by <a href="https://nucraft.studio">nucraft.studio</a>.</span><span>Prices, people and places are made up for this demo.</span></div>
+</footer>
+<script src="assets/el.js"></script>
+
+<script>
+{
+const {$,$$,clamp,ss}=EL;
+/* manifesto word-lighting */
+const m=$('#mani');m.innerHTML=m.textContent.split(' ').map(w=>`<span>${EL.esc(w)}</span>`).join(' ');const ws=$$('span',m);
+/* team */
+const T=[['Mara','Founder, roaster','#e0412f','#f6c98a'],['Joel','Head of the bar','#c98b4f','#3a2418'],['Ines','Baker','#7a8f5a','#f3efe8'],['Teo','Green buyer','#3f5d73','#e9c48a']];
+$('#team').innerHTML=T.map(([n,r,a,b],i)=>`<div class="mem fade${i?' d'+Math.min(i,3):''}"><div class="pic"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="${a}"/><circle cx="150" cy="${150+i*6}" r="${62+i*3}" fill="${b}"/><path d="M40 400 Q60 ${270+i*8} 150 ${262+i*6} Q240 ${270+i*8} 260 400z" fill="${b}"/><path d="M${100+i*4} ${120+i*4} q50 -${50+i*6} 100 0" fill="none" stroke="${a}" stroke-width="${10+i*2}" opacity=".6"/></svg></div><h3>${n}</h3><small>${r}</small></div>`).join('');EL.reveal($('#team'));
+/* timeline */
+const tl=$('#tl'),yrs=$('#years'),yl=$$('.yr'),bar=$('#tlbar');
+EL.onFrame(sy=>{
+ const r=m.getBoundingClientRect(),k=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.2));const n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n));
+ const p=clamp((sy-tl.offsetTop)/(tl.offsetHeight-innerHeight)),tw=Math.max(0,yrs.scrollWidth-innerWidth+80);
+ yrs.style.transform=`translateX(${-ss(p)*tw}px)`;bar.style.transform=`scaleX(${p})`;yl.forEach((y,i)=>y.classList.toggle('on',p>=i/(yl.length-1)-.08));
+});
+}
+</script>
+
+</body>
+</html>

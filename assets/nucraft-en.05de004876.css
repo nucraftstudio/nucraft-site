@@ -1389,6 +1389,12 @@ h1, h2, h3, p { margin: 0; }
 .c7 .phases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8%; position: relative; z-index: 1; }
 .c7 .phases i { font-style: normal; font-size: clamp(8px, 0.8vw, 11px); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5em 0.9em; border: 1px solid rgba(30,27,24,0.25); border-radius: 999px; }
 .c7 .phases i:first-child { background: #1E1B18; color: #F7F4EE; border-color: #1E1B18; }
+.c8 { background: #160d09; color: #f3efe8; }
+.c8 .big { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(2rem, 5.4vw, 5rem); position: relative; z-index: 1; }
+.c8 .big em { font-style: italic; color: #c98b4f; }
+.c8 .bean { position: absolute; right: 9%; top: 18%; width: 30%; aspect-ratio: 3/4; border-radius: 50%; transform: rotate(24deg); background: radial-gradient(ellipse at 35% 30%, #a0683c 0%, #5a2e14 45%, #2a140a 80%); box-shadow: 0 30px 60px rgba(224,65,47,0.25); }
+.c8 .bean::after { content: ""; position: absolute; left: 47%; top: 10%; bottom: 10%; width: 7%; border-radius: 50%; background: #1a0b05; transform: rotate(6deg); }
+.c8 .rule { background: rgba(243,239,232,0.2); }
 .case-actions { margin-top: 32px; }
 .nc-facts__note { display: block; margin-top: 4px; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 0.82rem; letter-spacing: 0; color: var(--nc-titanium); word-break: break-word; }
 
