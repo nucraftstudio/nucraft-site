@@ -1605,6 +1605,20 @@ html[data-nc-theme="dark"] .nc-form__fail { color: #E38672; border-color: #E3867
 .nc-prose th, .nc-prose td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--nc-line); }
 .nc-prose thead th { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--nc-titanium); }
 
+/* 24-hour band */
+.nc-speed { background: var(--nc-carbon); color: var(--nc-linen); }
+.nc-speed .nc-eyebrow, .nc-speed .nc-lead, .nc-speed .nc-price-note, .nc-speed p { color: color-mix(in srgb, var(--nc-linen) 72%, transparent); }
+.nc-speed .nc-btn { background: var(--nc-linen); color: var(--nc-carbon); border-color: var(--nc-linen); }
+.nc-speed__body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.nc-speed__big { font-family: "Syne", sans-serif; font-weight: 600; font-size: clamp(7rem, 19vw, 17rem); line-height: 0.8; letter-spacing: -0.06em; color: var(--nc-linen); }
+.nc-speed__big small { font-size: 0.32em; letter-spacing: -0.02em; margin-left: 0.06em; opacity: 0.6; }
+.nc-speed__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.nc-speed__step { display: flex; flex-direction: column; gap: 10px; padding: 22px 0 26px; border-top: 1px solid color-mix(in srgb, var(--nc-linen) 18%, transparent); }
+.nc-speed__step p { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+.nc-speed__hour { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nc-linen); opacity: 0.6; }
+@media (max-width: 900px) { .nc-speed__body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .nc-speed__steps { grid-template-columns: minmax(0, 1fr); } }
+
 
 /* ==========================================================================
    nucraft.studio — motion layer styles (Dec 2026 redesign)
