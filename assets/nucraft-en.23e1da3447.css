@@ -1601,6 +1601,9 @@ html[data-nc-theme="dark"] .nc-form__fail { color: #E38672; border-color: #E3867
 .c10 .drop::after { content: ""; position: absolute; left: 14%; right: 14%; top: 34%; height: 30%; background: #f6efe6; border-radius: 2px; opacity: 0.92; }
 .c10 .rule { background: rgba(59,42,32,0.18); }
 .foot-base .nc-social { display: flex; gap: 20px; }
+.nc-prose table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; font-size: 0.95rem; }
+.nc-prose th, .nc-prose td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--nc-line); }
+.nc-prose thead th { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--nc-titanium); }
 
 
 /* ==========================================================================
