@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kincskereső koffer – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="koffer">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band" id="about"><div class="wrap split">
+  <div class="prose" id="prose"></div>
+  <aside class="bcard rv" id="bcard"></aside>
+</div></section>
+<section class="band games" id="puz" style="overflow:hidden"><div class="wrap">
+  <p class="hand rv">Kedvcsinálónak</p><h2 class="rv">Titkos feladványok a kofferből</h2>
+  <p class="lead rv" style="color:#cfc8c2">Fordítsd meg a kártyákat! Ilyen fejtörők várnak a gyerekekre.</p>
+  <div class="flips" id="flips"></div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <p class="hand rv">Így zajlik</p><h2 class="rv">Három lépés, és indul a küldetés</h2>
+  <div class="mini-steps">
+    <div class="rv"><b>1</b><h3>Átveszitek a koffert</h3><p>Egy gurulós bőrönd és egy kézitáska, benne minden, ami a játékhoz kell. Átvétel Budapesten, a XI. kerületben.</p></div>
+    <div class="rv" style="--d:.1s"><b>2</b><h3>Pár tárgyat elrejtetek</h3><p>A rövid útmutató alapján. A feladatok többsége a lezárt kofferben van, így a szülő is játszhat.</p></div>
+    <div class="rv" style="--d:.2s"><b>3</b><h3>Felolvassátok a történetet</h3><p>És indul a kincsvadászat. Ha elakadtok, a Megoldások füzet segít.</p></div>
+  </div>
+</div></section>
+<section class="band" id="party"></section>
+<section class="band soft" id="adult" hidden></section>
+<section class="band rel"><div class="wrap">
+  <div class="sh"><div><p class="hand rv">Még 7 küldetés</p><h2 class="rv">Válassz másik tematikát</h2></div><a class="btn" href="kofferek.html">Összes játék</a></div>
+  <div class="tstrip" id="strip"></div>
+</div></section>
+</main>
+<div class="sbar" id="sbar"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,icon,arrow,heroBg,wave,init,confetti,toast}=S;
+const q=decodeURIComponent(location.hash.slice(1))||'kalozok';
+const T=LK.THEMES.find(t=>t.slug===q)||LK.THEMES[1];
+document.title=`${T.name} – kincskereső koffer | LogiKoffer`;
+const ph=$('#ph');ph.style.setProperty('--acc',T.dark?'#FFE600':'#FFE600');
+ph.innerHTML=`${heroBg(T.img)}<div class="wrap phgrid">
+ <div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li><a href="kofferek.html">Bérelhető játékok</a></li><li>${T.name}</li></ol>
+ <p class="hand rv">Kincskereső koffer · ${T.ovis?'ovisoknak':'szülinapi zsúrra'}</p>
+ <h1 class="title-split">${T.name}</h1>
+ <p class="lead rv" style="--d:.3s">${T.tag}</p>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-${T.slug}">Ezt foglalom ${arrow}</a><a class="btn ghost" href="#party">Szülinapi csomag</a></div>
+ <ul class="chips rv" style="--d:.5s"><li>${T.age} éveseknek</li><li>kb. ${T.min} perc</li><li>3–${T.max} fő</li><li>bent és kint</li>${T.adult?'<li>felnőtt verzió is</li>':''}</ul></div>
+ <div class="pbadge rv" style="--d:.5s"><div><b>24.990 Ft</b><small>bármilyen létszámra, akár egész hétvégére</small></div></div>
+</div>${wave}`;
+$('#prose').innerHTML=`<p class="hand rv">A küldetés</p><p class="big rv">${T.body[0]}</p><p class="rv">${T.body[1]}</p>
+<div class="facts"><div class="fact"><b><span class="cnt" data-to="${T.min}">0</span>′</b><span>játékidő</span></div><div class="fact"><b>${T.age}</b><span>éves kor</span></div><div class="fact"><b><span class="cnt" data-to="${T.max}">0</span> fő</b><span>legfeljebb</span></div><div class="fact"><b><span class="cnt" data-to="1500" data-fmt="1">0</span> Ft</b><span>értékű kincs a ládában</span></div></div>
+<h3 class="rv">Mit kaptok a kofferben?</h3>
+<ul class="inc"><li><i>✓</i>Gurulós bőrönd, tele lezárt feladványokkal</li><li><i>✓</i>Kézitáska az elrejtendő tárgyakkal és a kincsesládával</li><li><i>✓</i>Kerettörténet és rövid szülői útmutató</li><li><i>✓</i>Megoldások füzet, ha elakadnátok</li><li><i>✓</i>Meglepetés ajándék a kincsesládában</li></ul>`;
+const bc=$('#bcard');bc.style.setProperty('--acc',T.c);
+bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">Küldetés-jegy</p><h3 style="margin:4px 0 0">${T.name}</h3>
+<div class="pr" id="pr">24.990 Ft</div><small style="color:#cfc8c2;font-weight:600">bármilyen létszámra, péntektől vasárnapig</small>
+<ul><li>Nem kérünk előleget</li><li>Fizetés átvételkor</li><li>Szabadon lemondható</li></ul>
+<label class="addon" id="addon"><input type="checkbox" id="ad"><span>Tematikus szülinapi csomag <b>+3.990 Ft</b><br><small style="color:#cfc8c2">dekor, jelmez, kvíz, zene</small></span></label>
+<div style="height:16px"></div><a class="btn red mag" id="bk" href="foglalas.html#p-${T.slug}">Időpontot foglalok ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
+const upd=()=>{const on=$('#ad').checked;$('#addon').classList.toggle('on',on);const p=24990+(on?3990:0);const el=$('#pr');el.textContent=fmt(p)+' Ft';el.animate([{transform:'scale(1.15)',color:'#fff'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.6,.5,1)'});$('#bk').href=`foglalas.html#p-${T.slug}${on?'--pk':''}`;$('#sbar b').textContent=fmt(p)+' Ft';if(on)toast('Szülinapi csomag hozzáadva','🎉')};
+$('#ad').onchange=upd;
+$('#flips').innerHTML=T.puz.map((p,i)=>`<button class="flip rv" style="--c:${T.c};--d:${i*.08}s" aria-label="${p[0]}"><div class="in"><div class="f"><small>Titkos feladvány #${i+1}</small><span class="q">?</span><small>Fordítsd meg</small></div><div class="b"><h3>${p[0]}</h3><p>${p[1]}</p></div></div></button>`).join('');
+$('#flips').addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
+const EM=['🎏','🎵','🎩','🏷️','❓','🃏'];
+$('#party').innerHTML=`<div class="wrap party"><div class="pimg rv tilt" style="--c:${T.c}"><img src="img/rolunk2.webp" alt="Tematikus szülinapi buli" loading="lazy"><span class="box">+3.990 Ft</span></div>
+<div><p class="hand rv">Hogy teljes legyen a szülinapi élmény</p><h2 class="rv ttl">${T.name} szülinapi party csomag</h2><p class="rv">A főjáték mellé választható kiegészítő csomag. Ingyen letölthető, tematikus meghívót is adunk hozzá.</p>
+<ul class="bag" id="bag"></ul><div class="ctas" style="margin-top:0"><a class="btn red mag" href="foglalas.html#p-${T.slug}--pk">Koffer + csomag foglalása</a><a class="btn ghost" href="meghivok.html">Meghívó letöltése</a></div></div></div>`;
+const bagIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#bag').innerHTML=T.pk.map((x,i)=>`<li style="--i:${i}"><i>${EM[i]}</i>${x}</li>`).join('');bagIO.disconnect()}},{threshold:.3});bagIO.observe($('#party'));
+if(T.adult){const a=$('#adult');a.hidden=false;a.innerHTML=`<div class="wrap about"><div><p class="hand rv">Felnőtteknek is</p><h2 class="rv">Csapatépítésre, lánybúcsúra, családi estére</h2></div><div class="rv"><p>A ${T.name} felnőtt verzióban is játszható: a témájánál és a feladatok nehézségénél fogva játékos kedvű felnőtt csapatoknak is ajánljuk. 12 fő felett két koffert is bérelhettek, és párhuzamosan, verseny jelleggel játszhattok.</p><a class="btn red mag" href="foglalas.html#p-${T.slug}">Felnőtt csapatnak foglalok</a></div></div>`}
+$('#strip').innerHTML=LK.THEMES.map(t=>`<a href="koffer.html#${t.slug}" style="--c:${t.c}" class="${t.slug===T.slug?'cur':''}"><img src="img/${t.img}.webp" alt="" loading="lazy"><span>${t.name}</span></a>`).join('');
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${T.name}</small><b>24.990 Ft</b></div><a class="btn red" href="foglalas.html#p-${T.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
+init();
+}
+</script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tematikus szülinapi csomagok – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="csomag">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band"><div class="wrap">
+  <p class="hand rv">11 tematika</p><h2 class="rv">Válaszd ki a bulid témáját</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>
+</div></section>
+<section class="band redb"><div class="wrap">
+  <p class="hand rv">Minden csomagban benne van</p><h2 class="rv">Hat extra, egy dobozban</h2>
+  <div class="stats" id="six"></div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,arrow,heroBg,wave,init,confetti}=S;
+$('#ph').innerHTML=`${heroBg('rolunk2')}<div class="wrap phgrid"><div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Szülinapi csomag</li></ol><p class="hand rv">Hogy teljes legyen a szülinapi élmény</p><h1 class="title-split">Tematikus szülinapi csomagok</h1><p class="lead rv">Dekoráció, jelmez, kvíz, névadó játék, zene és kártyajáték a bérelt főjáték mellé. Ingyen letölthető meghívóval.</p></div><div class="pbadge rv"><div><b>+3.990 Ft</b><small>csomagonként</small></div></div></div>${wave}`;
+const P=[...LK.THEMES.map(t=>({n:t.name,c:t.c,img:t.img,pk:t.pk,h:`foglalas.html#p-${t.slug}--pk`,ovis:t.ovis})),
+ ...['lezerharc','hetproba','uv-disco'].map(s=>{const g=LK.GAMES.find(x=>x.slug===s);return {n:g.name,c:g.c,img:g.img,h:`foglalas.html#p-${s}--pk`,pk:{lezerharc:['harci dekoráció (zászlók, füzérek)','lézerharc slágerek','terepszínű sapkák','harcos névadó játék','mókás harci kvíz','Laser-X torony célbalövéshez'],hetproba:['sportos dekoráció, nagy zászlók','sportos slágerek','csapatjelölő mellények','sportos névadó játék','mókás játékos kvíz','sport Dobble kártyajáték'],'uv-disco':['neon dekoráció, nagy zászlók','UV disco slágerek','flitteres neon kalapok','sztár névadó játék','vicces zenei kvíz','UV testfestő tollak']}[s]}})];
+const EM=['🎏','🎵','🎩','🏷️','❓','🃏'];
+$('#tabs').innerHTML=P.map((p,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}" style="--c:${p.c}">${p.n}</button>`).join('');
+const show=i=>{const p=P[i];$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
+ $('#panel').innerHTML=`<div class="party tpanel"><div class="pimg tilt" style="--c:${p.c}"><img src="img/${p.img}.webp" alt="${p.n}"><span class="box">+3.990 Ft</span></div>
+ <div><p class="hand">${p.ovis?'Ovisoknak':'Főjáték + party csomag'}</p><h2 class="ttl">${p.n} szülinapi party csomag</h2>
+ <ul class="bag">${p.pk.map((x,j)=>`<li style="--i:${j}"><i>${EM[j]}</i>${x}</li>`).join('')}<li style="--i:6"><i>💌</i>ingyen letölthető meghívó</li></ul>
+ <div class="ctas" style="margin-top:0"><a class="btn red mag" href="${p.h}" id="pb">Csomaggal foglalom ${arrow}</a><a class="btn ghost" href="meghivok.html">Meghívó</a></div></div></div>`;init($('#panel'))};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(0);
+$('#six').innerHTML=[['🎏','Dekoráció','zászlók, füzérek, üdvözlet'],['🎩','Jelmez','kalapok, köpenyek, álarcok'],['❓','Kvízjáték','vicces, tematikus kérdések'],['🏷️','Névadó játék','mindenki új nevet kap'],['🎵','Zenei válogatás','tematikus slágerek'],['🃏','Kártyajáték','Dobble vagy Activity']].map((x,i)=>`<div class="stat rv" style="--d:${i*.06}s;background:rgba(0,0,0,.18);color:#fff"><b style="color:var(--yel)">${x[0]}</b><span style="font-size:20px;display:block">${x[1]}</span><span style="opacity:.8;font-weight:500">${x[2]}</span></div>`).join('');
+$('#six').style.gridTemplateColumns='repeat(auto-fit,minmax(170px,1fr))';
+init();
+}
+</script>
+</body>
+
+</html>

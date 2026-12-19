@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bérelhető játék – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="jatek">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band" id="about"><div class="wrap split">
+  <div class="prose" id="prose"></div>
+  <aside class="bcard rv" id="bcard"></aside>
+</div></section>
+<section class="band soft" id="extra" hidden></section>
+<section class="band" id="galw" hidden><div class="wrap"><p class="hand rv">Közelebbről</p><h2 class="rv">Képek</h2><div class="gal" id="gal"></div></div></section>
+<section class="band rel"><div class="wrap">
+  <div class="ghead"><div><p class="hand rv">Ehhez jól passzol</p><h2 class="rv">További bérelhető játékok</h2></div><div class="arrows"><button id="prev" aria-label="Előző">←</button><button id="next" aria-label="Következő">→</button></div></div>
+  <p class="rv" style="color:#cfc8c2;margin:8px 0 0">Két játékot egy alkalomra foglalva 4.000 Ft kedvezmény jár a második játék árából.</p>
+  <div class="rail" id="rail" tabindex="0"></div>
+</div></section>
+</main>
+<div class="sbar" id="sbar"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,arrow,heroBg,wave,init,toast,RM,confetti}=S;
+const q=decodeURIComponent(location.hash.slice(1))||'lezerharc';
+const G=LK.GAMES.find(g=>g.slug===q)||LK.GAMES[0];
+document.title=`${G.name} bérlés | LogiKoffer`;
+const ph=$('#ph');ph.style.setProperty('--acc',G.acc);ph.classList.add(G.fx);
+const fxHero={
+ laser:`<div class="xhair" aria-hidden="true"></div>`,
+ uv:`<div class="beams" aria-hidden="true"></div><svg class="discoball" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="b"><circle cx="50" cy="50" r="44"/></clipPath></defs><circle cx="50" cy="50" r="44" fill="#bbb"/><g clip-path="url(#b)" stroke="#555" stroke-width="1.5">${Array.from({length:10},(_,i)=>`<line x1="0" x2="100" y1="${i*10}" y2="${i*10}"/><line y1="0" y2="100" x1="${i*10}" x2="${i*10}"/>`).join('')}</g><circle cx="35" cy="32" r="10" fill="#fff" opacity=".8"/></svg>`,
+ candy:`<div class="candy" aria-hidden="true"></div>`};
+const side=G.fx==='timer'?`<button class="timer rv" id="timer" aria-label="Egyperces visszaszámláló indítása"><svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="90"/><circle class="tp" id="tp" cx="100" cy="100" r="90"/></svg><span id="tsec">60</span><small>Kattints: START</small></button>`
+ :`<div class="pbadge rv" style="--d:.5s"><div><b>${fmt(G.price)} Ft</b><small>${G.digital?'azonnal e-mailben':'akár egész hétvégére'}</small></div></div>`;
+ph.innerHTML=`${heroBg(G.img)}${fxHero[G.fx]||''}<div class="wrap phgrid">
+ <div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li><a href="kofferek.html">Bérelhető játékok</a></li><li>${G.name}</li></ol>
+ <p class="hand rv">${LK.CATS[G.cat]} · ${G.age}</p>
+ <h1 class="title-split">${G.name}</h1>
+ <p class="lead rv" style="--d:.3s">${G.tag}</p>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="btn ghost" href="arak.html">Árak</a></div>
+ ${G.fx==='uv'?'<button class="uvswitch rv" id="uvs" aria-pressed="false"><i></i>Kapcsold fel az UV fényt!</button>':''}
+ ${G.fx==='laser'?'<div class="score rv" aria-live="polite"><span class="bl">Kék: <b id="sb">0</b></span><span class="rd">Piros: <b id="sr">0</b></span><span style="color:#cfc8c2">Kattints a célzáshoz!</span></div>':''}
+ </div>${side}</div>${wave}`;
+/* prose */
+$('#prose').innerHTML=`<p class="hand rv">Röviden</p><p class="big rv">${G.body}</p>
+<div class="facts">${G.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+${G.inc?`<h3 class="rv">A csomag tartalma</h3><ul class="inc">${G.inc.map(x=>`<li><i>✓</i>${x}</li>`).join('')}</ul>`:''}`;
+const bc=$('#bcard');bc.style.setProperty('--acc',G.acc);
+bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">${G.digital?'Azonnal letölthető':'Bérlés'}</p><h3 style="margin:4px 0 0">${G.name}</h3>
+<div class="pr" id="pr">${fmt(G.price)} Ft</div><small style="color:#cfc8c2;font-weight:600">${G.digital?'bankkártyás fizetés, PDF e-mailben':G.weekday?'egész hétvégére · hétköznap 24.990 Ft':'bármilyen létszámra, akár egész hétvégére'}</small>
+<ul>${G.digital?'<li>Azonnal megkapod e-mailben</li><li>Bármikor lejátszható</li><li>Megoldásokkal együtt</li>':'<li>Nem kérünk előleget</li><li>Fizetés átvételkor</li><li>10.000 Ft kaució átvételkor</li>'}</ul>
+${G.pk?`<label class="addon" id="addon"><input type="checkbox" id="ad"><span>Tematikus szülinapi csomag <b>+3.990 Ft</b></span></label><div style="height:16px"></div>`:''}
+<a class="btn red mag" id="bk" href="foglalas.html#p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
+if(G.pk)$('#ad').onchange=e=>{const on=e.target.checked;$('#addon').classList.toggle('on',on);$('#pr').textContent=fmt(G.price+(on?3990:0))+' Ft';$('#pr').animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:400});$('#bk').href=`foglalas.html#p-${G.slug}${on?'--pk':''}`;if(on)toast('Szülinapi csomag hozzáadva','🎉')};
+/* extra sections per game type */
+const ex=$('#extra');
+if(G.sets){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">8 féle összeállítás</p><h2 class="rv">Válaszd ki a hétpróbát</h2><div class="tabs" role="tablist" id="tabs">${G.sets.map((s,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}">„${s[0]}” csomag</button>`).join('')}</div><div id="tp" class="tpanel"></div></div>`;
+ const show=i=>{const s=G.sets[i];$('#tp').outerHTML=`<div id="tp" class="tpanel setgrid"><img src="img/${s[2]}.webp" alt="Óriás Hétpróba ${s[0]} csomag" loading="lazy"><div><h3>Óriás Hétpróba „${s[0]}” játékai</h3><ol>${s[1].map((x,j)=>`<li style="--i:${j}">${x}</li>`).join('')}</ol><a class="btn red mag" style="margin-top:18px" href="foglalas.html#p-hetproba--v-${s[0]}">A(z) „${s[0]}” csomagot foglalom</a></div></div>`;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));init()};
+ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(0)}
+if(G.vars){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">Négyféle légvár</p><h2 class="rv">Melyik legyen a buli sztárja?</h2><div class="vars bouncy" id="vars">${G.vars.map((v,i)=>`<button class="var rv" style="--d:${i*.08}s" aria-pressed="${!i}" data-i="${i}"><img src="img/${v[1]}.webp" alt="${v[0]}" loading="lazy" style="animation-delay:${i*.3}s"><div><h3>${v[0]}</h3><small>${v[2]}</small><p>${v[3]}</p></div></button>`).join('')}</div></div>`;
+ $('#vars').onclick=e=>{const b=e.target.closest('.var');if(!b)return;$$('#vars .var').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bk').href=`foglalas.html#p-ugralovar--v-${b.dataset.i}`;toast(G.vars[b.dataset.i][0]+' kiválasztva','🏰')}}
+if(G.ch){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">15 kihívás, mindegyikre 60 másodperc</p><h2 class="rv">A kihívások</h2><div class="chg">${G.ch.map((c,i)=>`<div class="rv" style="--d:${(i%3)*.06}s"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div></div>`}
+/* gallery */
+if(G.gal.length){$('#galw').hidden=false;$('#gal').innerHTML=[G.img,...G.gal].map(x=>`<button data-lb="img/${x}.webp" class="rv" aria-label="Kép nagyítása"><img src="img/${x}.webp" alt="${G.name}" loading="lazy"></button>`).join('')}
+/* related rail */
+$('#rail').innerHTML=(G.digital?LK.GAMES:LK.RENT).filter(g=>g.slug!==G.slug).map(g=>`<article class="game"><div class="pic"><img src="img/${g.img}.webp" alt="${g.name}" loading="lazy"></div><div class="tx"><h3>${g.name}</h3><p>${g.tag}</p><a href="jatek.html#${g.slug}">${fmt(g.price)} Ft · Részletek →</a></div></article>`).join('');
+const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:RM?'auto':'smooth'})};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${G.name}</small><b>${fmt(G.price)} Ft</b></div><a class="btn red" href="foglalas.html#p-${G.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
+/* ---- special effects ---- */
+if(G.fx==='uv'){$('#uvs').onclick=e=>{const on=document.body.classList.toggle('uvmode');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.lastChild.textContent=on?'UV fény bekapcsolva!':'Kapcsold fel az UV fényt!'}}
+if(G.fx==='laser'&&!RM){let sc=[0,0],tm=0;ph.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=ph.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,team=tm++%2,sx=team?r.width:0,sy=r.height*.8;
+ const z=document.createElement('div');z.className='zap';const dx=x-sx,dy=y-sy;z.style.cssText=`left:${sx}px;top:${sy}px;width:${Math.hypot(dx,dy)}px;transform:rotate(${Math.atan2(dy,dx)}rad);background:linear-gradient(90deg,transparent,${team?'#ff2a2a':'#38a7ff'},#fff);box-shadow:0 0 12px ${team?'#ff2a2a':'#38a7ff'}`;ph.append(z);setTimeout(()=>z.remove(),400);
+ const h=document.createElement('div');h.className='hitn';h.textContent='+10';h.style.cssText=`left:${x}px;top:${y}px`;ph.append(h);setTimeout(()=>h.remove(),800);sc[team]+=10;$('#sb').textContent=sc[0];$('#sr').textContent=sc[1];
+ $('.xhair').animate([{transform:'scale(.7)'},{transform:'scale(1)'}],{duration:200})})}
+if(G.fx==='cinema'&&!RM){ph.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=ph.getBoundingClientRect();for(let i=0;i<6;i++){const p=document.createElement('span');p.className='popcorn';p.textContent='🍿';p.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--dx:${(Math.random()-.5)*160}px;animation-delay:${i*40}ms`;ph.append(p);setTimeout(()=>p.remove(),1600)}});ph.querySelector('.lead').insertAdjacentHTML('afterend','<p class="rv" style="color:#cfc8c2;font-weight:700">Kattints bárhová a popcornért!</p>')}
+if((G.fx==='puck'||G.fx==='ball')&&!RM){const pk=document.createElement('div');pk.className='puck';if(G.fx==='ball'){pk.style.background='radial-gradient(circle at 35% 30%,#fff,#ccc)';pk.style.width=pk.style.height='40px'}ph.append(pk);let x=200,y=120,vx=5,vy=3.5;const tick=()=>{const r=ph.getBoundingClientRect(),s=pk.offsetWidth;x+=vx;y+=vy;if(x<0||x>r.width-s){vx*=-1;x=Math.max(0,Math.min(x,r.width-s))}if(y<0||y>r.height-s){vy*=-1;y=Math.max(0,Math.min(y,r.height-s))}pk.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(tick)};tick();
+ ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),dx=x+28-(e.clientX-r.left),dy=y+28-(e.clientY-r.top),d=Math.hypot(dx,dy);if(d<80){vx=dx/d*9;vy=dy/d*9}})}
+if(G.fx==='timer'){let t=null;$('#timer').onclick=()=>{if(t){clearInterval(t);t=null}let s=60;$('#tsec').textContent=s;$('#tp').style.strokeDashoffset=0;$('#timer small').textContent='Indul!';t=setInterval(()=>{s--;$('#tsec').textContent=s;$('#tp').style.strokeDashoffset=565*(1-s/60);if(s<=0){clearInterval(t);t=null;$('#timer small').textContent='Lejárt! Újra?';confetti($('#timer'))}},1000)}}
+init();
+}
+</script>
+</body>
+
+</html>
