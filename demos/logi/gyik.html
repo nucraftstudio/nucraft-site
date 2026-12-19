@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyakori kérdések – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="gyik">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band"><div class="wrap faq">
+  <div><p class="hand rv">Nem találod a választ?</p><h2 class="rv">Hívj vagy írj nekünk</h2><p class="rv">Kérdéseidre szívesen válaszolunk telefonon és e-mailben is.</p><div class="ctas rv"><a class="btn red mag" href="tel:+36207706001">+36 (20) 770 6001</a><a class="btn ghost" href="elerhetoseg.html">Elérhetőség</a></div></div>
+  <div><div class="faqcats filters" id="fc"></div><div id="list"></div><p class="nores" id="nores">Erre nincs válaszunk a listában. Hívj minket bátran!</p></div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,heroBg,wave,init}=S;
+$('#ph').innerHTML=`${heroBg('rolunk1')}<div class="wrap"><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>GYIK</li></ol><p class="hand rv">Amit a szülők kérdezni szoktak</p><h1 class="title-split">Gyakori kérdések</h1>
+<div class="search rv"><svg viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Keress, pl. kaució, létszám, kert…" aria-label="Keresés a kérdésekben"></div></div>${wave}`;
+const F=[
+['Bérlés','Meddig lehet nálunk a játék?','Egy hétvégi napot választva a játék egész hétvégére (péntek délutántól vasárnap estig) nálatok lehet. Hétvégi foglalásnál pénteken 16 és 21 óra között viszitek el, és vasárnap 19–21 óra vagy hétfőn 10–12 óra között hozzátok vissza. Hétköznapi foglalásnál előző este 19–21 óra között viszitek el, és aznap este 19–21 óra között hozzátok vissza. Rugalmasak vagyunk, hívjatok bátran!'],
+['Bérlés','Hol lehet átvenni a játékot?','Budapesten, a XI. kerületben: 1115 Budapest, Szentpétery u. 24.'],
+['Bérlés','Kell előleget fizetni?','Nem. Fizetni átvételkor, készpénzben ráérsz, a foglalás szabadon lemondható vagy módosítható.'],
+['Bérlés','Mekkora kauciót kértek?','Átvételkor a biztonság kedvéért 10.000 Ft kauciót kérünk, amit visszahozatalkor visszaadunk.'],
+['Koffer','Mekkora a csomag, mennyire nehéz szállítani?','Egy kézitáskát és egy gurulós bőröndöt kaptok. A bőrönd kb. 45 × 65 cm és kb. 10 kg, a kézitáska kb. 30 × 25 cm. Szülinapi csomaggal egy hátizsák is jár. Legpraktikusabb kocsival vinni.'],
+['Koffer','Játszható a játék kertben, szabadtéren?','Igen, jó idő esetén mindenképpen! Egy-két feladatnál kell egy kis rugalmasság, például ha a titkos könyvet nem polcon, hanem máshol kell elrejteni.'],
+['Koffer','Mekkora hely kell a játékhoz?','Akár egy kis lakásban is lejátszható, egy nappali méretű szoba elég.'],
+['Koffer','Hogyan jutunk tovább, ha elakadunk?','A kézitáskában egy Megoldások füzetet találtok, ami a teljes játékmenetet tartalmazza. Telefonon is szívesen segítünk.'],
+['Koffer','Házigazdaként én is játszhatok?','Természetesen! A kézitáska tartalmát neked kell elrejtened, de a feladatok többsége a lezárt kofferben van, így a kódok megfejtése neked is kihívás lesz.'],
+['Koffer','Hány éves kortól ajánljátok?','A kincskereső koffereket 7 éves kortól, az Állatok Kincsét már 5 éves kortól, a lézerharcot 6 éves kortól ajánljuk.'],
+['Koffer','Hány gyerek játszhat egyszerre?','A feladványok többsége három részre van osztva, így akár 12 fő is szerephez jut. Nagyobb csapatnak két koffert ajánlunk, akár versenyként.'],
+['Nyomtatható','Mikor kapom meg a nyomtatható játékot?','A bankkártyás fizetés után azonnal, e-mailben, PDF formátumban. (Yahoo címre sajnos nem tudunk küldeni.)']];
+const cats=['Összes',...new Set(F.map(f=>f[0]))];
+$('#fc').innerHTML=cats.map((c,i)=>`<button aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('');
+$('#list').innerHTML=F.map((f,i)=>`<details data-c="${f[0]}"${i?'':' open'}><summary>${f[1]}</summary><p>${f[2]}</p></details>`).join('');
+let cat='Összes';
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const run=()=>{const q=$('#q').value.trim().toLowerCase();let n=0;$$('#list details').forEach((d,i)=>{const s=d.querySelector('summary'),p=d.querySelector('p');s.innerHTML=F[i][1];p.innerHTML=F[i][2];
+ const hit=(!q||(F[i][1]+' '+F[i][2]).toLowerCase().includes(q))&&(cat==='Összes'||F[i][0]===cat);d.hidden=!hit;if(hit)n++;
+ if(q&&hit){const re=new RegExp(`(${esc(q)})`,'gi');s.innerHTML=F[i][1].replace(re,'<mark>$1</mark>');p.innerHTML=F[i][2].replace(re,'<mark>$1</mark>');d.open=true}});$('#nores').style.display=n?'none':'block'};
+$('#q').addEventListener('input',run);
+$('#fc').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#fc button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()};
+init();
+}
+</script>
+</body>
+
+</html>

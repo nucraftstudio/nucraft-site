@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bérelhető szülinapi játékok – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="kofferek">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band yel" id="finder"><div class="wrap">
+  <p class="hand rv" style="color:var(--red)">Játékválasztó</p><h2 class="rv">Melyik játék illik hozzátok?</h2>
+  <div class="about" style="align-items:center">
+   <div class="rv">
+    <h3>Hány évesek a gyerekek?</h3><div class="filters" data-q="age" style="margin-top:8px"><button aria-pressed="false" data-v="5">5–7 év</button><button aria-pressed="false" data-v="8">7–10 év</button><button aria-pressed="false" data-v="11">10–14 év</button><button aria-pressed="false" data-v="99">felnőttek</button></div>
+    <h3 style="margin-top:18px">Hol lesz a buli?</h3><div class="filters" data-q="where" style="margin-top:8px"><button aria-pressed="false" data-v="in">lakásban</button><button aria-pressed="false" data-v="out">kertben</button></div>
+    <h3 style="margin-top:18px">Milyen hangulat?</h3><div class="filters" data-q="mood" style="margin-top:8px"><button aria-pressed="false" data-v="think">fejtörős</button><button aria-pressed="false" data-v="move">mozgalmas</button><button aria-pressed="false" data-v="party">bulis</button></div>
+   </div>
+   <div class="rv" style="--d:.1s"><div class="bcard" style="position:relative;top:0" id="pick"><p class="hand" style="color:var(--yel);margin:0">A tippünk</p><h3 id="pickT" style="font-size:30px">Válaszolj a kérdésekre!</h3><p id="pickD" style="color:#cfc8c2">Három kattintás, és megmutatjuk a legjobb választást.</p><a class="btn red mag" id="pickA" href="#lista">Mutasd a listát</a></div></div>
+  </div>
+</div></section>
+<section class="band" id="lista"><div class="wrap">
+  <p class="hand rv">Teljes kínálat</p><h2 class="rv">Bérelhető játékok</h2>
+  <div class="filters" id="cat" role="group" aria-label="Szűrés kategóriára"></div>
+  <div class="grid3" id="grid"></div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,arrow,heroBg,wave,init}=S;
+$('#ph').innerHTML=`${heroBg('hero')}<div class="wrap phgrid"><div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Bérelhető játékok</li></ol>
+<p class="hand rv">Szülinapi játékok bérlése</p><h1 class="title-split">Bérelhető játékok</h1>
+<p class="lead rv" style="--d:.3s">8 tematikus kincskereső koffer, lézerharc, UV disco, óriás hétpróbák, légvárak és még sok más. Átvétel Budapesten, a XI. kerületben, akár egész hétvégére.</p>
+<ul class="chips rv" style="--d:.4s"><li>${LK.THEMES.length+LK.RENT.length} játék</li><li>nincs előleg</li><li>péntektől vasárnapig</li></ul></div>
+<div class="pbadge rv"><div><b>−4.000 Ft</b><small>két játék egy alkalomra</small></div></div></div>${wave}`;
+const items=[...LK.THEMES.map(t=>({n:t.name,c:'kincs',img:t.img,href:`koffer.html#${t.slug}`,p:24990,d:t.tag,tag:`${t.age} év`,col:t.c})),
+ ...LK.RENT.map(g=>({n:g.name,c:g.cat,img:g.img,href:`jatek.html#${g.slug}`,p:g.price,d:g.tag,tag:LK.CATS[g.cat],col:g.c})),
+ {n:'Nyomtatható Nyomkeresők',c:'nyomtathato',img:'nyomtathato',href:'nyomtathato.html',p:7990,d:'17 tematika PDF-ben, azonnal e-mailben, ovistól felnőttig.',tag:'PDF',col:'#5a4632'}];
+const cats=[['all','Összes'],...Object.entries(LK.CATS)];
+$('#cat').innerHTML=cats.map(([k,v],i)=>`<button aria-pressed="${!i}" data-c="${k}">${v} <small>(${k==='all'?items.length:items.filter(x=>x.c===k).length})</small></button>`).join('');
+$('#grid').innerHTML=items.map((x,i)=>`<article class="pcard" data-c="${x.c}" data-n="${x.n}" style="--c:${x.col}"><div class="pic"><img src="img/${x.img}.webp" alt="${x.n}" loading="lazy"><span class="tag">${x.tag}</span></div><div class="bd"><h3>${x.n}</h3><p>${x.d}</p><div class="ft"><b>${fmt(x.p)} Ft</b><a href="${x.href}">Részletek →</a></div></div></article>`).join('');
+const filt=c=>{$$('#cat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));let i=0;$$('#grid .pcard').forEach(p=>{const on=c==='all'||p.dataset.c===c;p.classList.toggle('hide',!on);p.classList.remove('pop');if(on){void p.offsetWidth;p.style.setProperty('--i',i++);p.classList.add('pop')}})};
+$('#cat').onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.c)};filt('all');
+/* finder */
+const ans={};
+$$('#finder .filters').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));ans[g.dataset.q]=b.dataset.v;rec()});
+function rec(){const a=+ans.age,w=ans.where,m=ans.mood;let r=null;
+ if(m==='party')r=a<=8?['Vattacukor Készítő','jatek.html#vattacukor']:['UV Disco Party','jatek.html#uv-disco'];
+ else if(m==='move')r=w==='out'?(a<=8?['Ugrálóvár Bérlés','jatek.html#ugralovar']:['Óriás Hétpróbák','jatek.html#hetproba']):['Lézerharc Játék','jatek.html#lezerharc'];
+ else if(a===5)r=['Állatok Kincse','koffer.html#allatok'];else if(a===8)r=['Kalózok Kincse','koffer.html#kalozok'];else if(a)r=['Fáraók Kincse','koffer.html#faraok'];
+ if(!r)return;const done=Object.keys(ans).length;$('#pickT').textContent=r[0];$('#pickD').textContent=done<3?'Válaszolj a többi kérdésre is a pontosabb tippért!':'Ez a játék illik hozzátok a legjobban. Nézd meg közelebbről!';$('#pickA').href=r[1];$('#pickA').innerHTML=`Megnézem ${arrow}`;
+ $('#pick').animate([{transform:'scale(.96) rotate(-1deg)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});$$('#grid .pcard').forEach(p=>p.style.outline=p.dataset.n===r[0]?'4px solid var(--red)':'')}
+init();
+}
+</script>
+</body>
+
+</html>

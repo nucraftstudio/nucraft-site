@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árak – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="arak">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band"><div class="wrap">
+  <p class="hand rv">Egy ár, bármilyen létszámra</p><h2 class="rv">Árak</h2>
+  <p class="lead rv">Foglalj bátran! A bérelhető játékoknál nem kérünk előleget, fizetni átvételkor, készpénzben ráérsz. Átvételkor 10.000 Ft kauciót kérünk, amit visszaadunk.</p>
+  <div class="ptable" id="pt"></div>
+  <div class="note rv">Hétköznap (hétfőtől csütörtökig) az ugrálóvár csak 24.990 Ft. A léghoki asztal más játék mellé foglalva 4.000 Ft-tal olcsóbb.</div>
+</div></section>
+<section class="band book"><div class="wrap">
+  <p class="hand rv" style="color:var(--yel)">Árkalkulátor</p><h2 class="rv">Rakd össze a bulit!</h2>
+  <div class="calc rv">
+   <div class="opts" id="opts"></div>
+   <div class="out" aria-live="polite"><h3>Összesítő</h3><div id="lines"><p class="empty">Válassz játékot a listából.</p></div>
+    <div class="tot"><span id="tot">0 Ft</span><small>Fizetés átvételkor · nincs előleg</small></div>
+    <a class="btn red mag" id="go" href="foglalas.html">Ezt foglalom</a></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap about">
+  <div><p class="hand rv">Fizetés és kaució</p><h2 class="rv">Így fizetsz</h2></div>
+  <div class="rv">
+   <details open><summary>Bérelhető játékok</summary><p>A bérleti díjat átvételkor, készpénzben kell kifizetni. Átvételkor a biztonság kedvéért 10.000 Ft kauciót kérünk, amit a visszahozatalkor visszaadunk.</p></details>
+   <details><summary>Nyomtatható és városi játékok</summary><p>Bankkártyával fizetsz a megrendeléskor (OTP SimplePay), és a játékot azonnal megkapod e-mailben PDF-ben.</p></details>
+   <details><summary>Lemondás, módosítás</summary><p>A foglalás bármikor szabadon lemondható vagy módosítható, hívj vagy írj nekünk.</p></details>
+  </div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,arrow,heroBg,wave,init}=S;
+$('#ph').innerHTML=`${heroBg('rolunk1')}<div class="wrap phgrid"><div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Árak</li></ol><p class="hand rv">Átlátható árak, rejtett költség nélkül</p><h1 class="title-split">Árak és bérlési feltételek</h1><p class="lead rv">Péntek délutántól vasárnap estig nálatok lehet a játék, egy árért.</p></div><div class="pbadge rv"><div><b>0 Ft</b><small>előleg</small></div></div></div>${wave}`;
+const P=[
+ {n:'Kincskereső Koffer',p:24990,hot:1,rib:'Legnépszerűbb',l:['bármely tematika, 8 közül','bármilyen létszámra','egész hétvégére','kb. 1.500 Ft értékű ajándék a kincsesládában'],h:'kofferek.html'},
+ {n:'Tematikus szülinapi csomag',p:3990,pre:'+',l:['dekoráció, jelmez','kvízjáték, névadó játék','zenei válogatás, kártyajáték','csak bérelt főjáték mellé'],h:'szulinapi-csomag.html'},
+ {n:'Nyomtatható Nyomkereső',p:7990,was:10000,l:['17 tematika, 4 korosztály','PDF azonnal e-mailben','+990 Ft nyomtatható party csomag','2. játék 25% kedvezménnyel'],h:'nyomtathato.html'},
+ {n:'Lézerharc Játék',p:24990,l:['12 Laser-X fegyver','4 óra töltésenként','6 éves kortól','+3.990 Ft party csomag'],h:'jatek.html#lezerharc'},
+ {n:'UV Disco Party',p:24990,l:['UV fények, diszkógömb','karaoke 2 mikrofonnal','bármilyen létszámra'],h:'jatek.html#uv-disco'},
+ {n:'Ugrálóvár',p:34990,l:['4 féle légvár','egész hétvégére','hétköznap csak 24.990 Ft'],h:'jatek.html#ugralovar'},
+ {n:'Óriás Hétpróba',p:21990,l:['8 féle összeállítás','Beltéri ügyességi és Cirkuszi csomag is','+3.990 Ft party csomag'],h:'jatek.html#hetproba'},
+ {n:'Egy Perc és Nyersz · Házimozi',p:21990,l:['15 kihívás vagy','projektor, vászon, popcorn gép','bármilyen létszámra'],h:'jatek.html#egy-perc'},
+ {n:'Csocsó · Léghoki · Vattacukor',p:21990,l:['akár egész hétvégére','személyautóval szállítható','vattacukor: alapanyaggal együtt'],h:'jatek.html#csocso'}];
+$('#pt').innerHTML=P.map((x,i)=>`<div class="price-card rv${x.hot?' hot':''}" style="--d:${(i%3)*.08}s">${x.rib?`<span class="rib">${x.rib}</span>`:''}<h3>${x.n}</h3><div class="amt">${x.was?`<s>${fmt(x.was)}</s>`:''}${x.pre||''}<span class="cnt" data-to="${x.p}" data-fmt="1">0</span> Ft</div><ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul><a class="btn ${x.hot?'':'red'} mag" href="${x.h}">Részletek ${arrow}</a></div>`).join('');
+/* calculator */
+const O=[...LK.THEMES.slice(0,1).map(()=>({k:'koffer',n:'Kincskereső Koffer (bármely tematika)',p:24990})),...LK.GAMES.filter(g=>!g.digital).map(g=>({k:g.slug,n:g.name,p:g.price}))];
+$('#opts').innerHTML=O.map(o=>`<label class="opt"><input type="checkbox" value="${o.k}"><span>${o.n}</span><b>${fmt(o.p)} Ft</b></label>`).join('')+`<label class="opt" style="border-style:dashed"><input type="checkbox" id="pk"><span>Tematikus szülinapi csomag</span><b>+3.990 Ft</b></label>`;
+const calc=()=>{const sel=O.filter(o=>$(`#opts input[value="${o.k}"]`).checked).sort((a,b)=>b.p-a.p);let L=sel.map(o=>[o.n,o.p]);
+ if($('#pk').checked)L.push(['Szülinapi csomag',3990]);if(sel.length>1)L.push(['Második játék kedvezmény',-4000*(sel.length-1)]);
+ const t=L.reduce((a,b)=>a+b[1],0);$('#lines').innerHTML=L.length?L.map(l=>`<div class="line${l[1]<0?' disc':''}"><span>${l[0]}</span><span>${l[1]<0?'−':''}${fmt(Math.abs(l[1]))} Ft</span></div>`).join(''):'<p class="empty">Válassz játékot a listából.</p>';
+ const el=$('#tot');const from=+el.dataset.v||0;el.dataset.v=t;const t0=performance.now();const f=x=>{const p=Math.min(1,(x-t0)/450),v=Math.round(from+(t-from)*(1-Math.pow(1-p,3)));el.textContent=fmt(v)+' Ft';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+ $('#go').href='foglalas.html'+(sel[0]?`#p-${sel[0].k==='koffer'?'kalozok':sel[0].k}${$('#pk').checked?'--pk':''}`:'')};
+$('#opts').addEventListener('change',calc);
+init();
+}
+</script>
+</body>
+
+</html>

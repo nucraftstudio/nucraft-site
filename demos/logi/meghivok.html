@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingyenes szülinapi meghívók – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="meghivok">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band"><div class="wrap">
+  <p class="hand rv">Ingyen letölthető</p><h2 class="rv">Nyisd ki a borítékot!</h2>
+  <p class="lead rv">Válassz tematikus meghívót, töltsd le, nyomtasd ki, és írd bele a buli részleteit. A tematikus koffereink mellé ajándékba adjuk.</p>
+  <div class="envs" id="envs"></div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,heroBg,wave,init,toast,confetti}=S;
+$('#ph').innerHTML=`${heroBg('rolunk2')}<div class="wrap phgrid"><div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Szülinapi meghívók</li></ol><p class="hand rv">Hogy a meghívás is kaland legyen</p><h1 class="title-split">Szülinapi meghívók</h1><p class="lead rv">Ingyenes, nyomtatható meghívók minden tematikához.</p></div></div>${wave}`;
+const M=LK.THEMES.filter(t=>t.slug!=='allatok');
+$('#envs').innerHTML=M.map((t,i)=>`<div class="rv" style="--d:${(i%3)*.08}s"><button class="env" style="--c:${t.c}" aria-label="${t.name} meghívó megnyitása"><span class="back"></span><span class="card"><img src="img/${t.img}.webp" alt=""><div>Szülinapi meghívó<small>${t.name} · gyere el a bulimra!</small></div></span><span class="front"></span><span class="flap"></span><span class="seal">?</span></button>
+<div class="env-t"><h3>${t.name}</h3><a class="dl" href="#" data-n="${t.name}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>PDF</a></div></div>`).join('');
+$('#envs').addEventListener('click',e=>{const env=e.target.closest('.env');if(env){env.classList.toggle('open');return}const d=e.target.closest('.dl');if(d){e.preventDefault();toast(`${d.dataset.n} meghívó letöltése…`,'💌');confetti(d,50)}});
+init();
+}
+</script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foglalás – LogiKoffer</title>
+<meta name="claude:search" content="Interaktív weboldal-terv egy gyerek kincskereső és szabadulószoba-bőrönd bérléssel foglalkozó szolgáltatásnak, minden aloldallal. A látogató tematikus koffereket és party játékokat böngészhet, árat számolhat, négy lépésben foglalhat, nyomtatható játékokat tehet kosárba. Fekete-piros-sárga, mozgalmas, animált dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="foglalas">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band book" style="background:linear-gradient(180deg,var(--paper) 0 120px,var(--ink) 0)"><div class="wrap">
+ <div class="ticket" id="ticket" style="margin-top:0">
+  <form class="form" id="bform" novalidate>
+   <div class="stepper" id="stepper">
+    <button type="button" class="on" data-go="0"><i>1</i>Játék</button><button type="button" data-go="1"><i>2</i>Időpont</button><button type="button" data-go="2"><i>3</i>Extrák</button><button type="button" data-go="3"><i>4</i>Adatok</button>
+   </div>
+   <div class="pane on" data-p="0"><h3>Mit szeretnél bérelni? Itt van minden játékunk.</h3><div class="cats" id="cats"></div><div class="prods" id="prods"></div></div>
+   <div class="pane" data-p="1"><h3 id="dh">Mikor lesz a buli?</h3>
+    <div id="calw"><div class="cal" style="max-width:520px">
+     <div class="calh"><button type="button" id="cprev" aria-label="Előző hónap">←</button><span id="cmonth"></span><button type="button" id="cnext" aria-label="Következő hónap">→</button></div>
+     <div class="dow"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
+     <div class="days" id="days"></div>
+     <div class="legend"><span><i style="background:#fff8c7"></i>Hétvége: szombat + vasárnap együtt</span><span><i style="background:var(--soft)"></i>Hétköznap: 1 nap</span><span><i style="background:var(--red)"></i>Kiválasztva</span></div></div>
+     <h3 style="margin-top:22px;font-size:18px">Átvétel és visszavitel</h3><div class="slot" id="slot"></div></div>
+    <div id="digi" hidden><p class="lead">A nyomtatható játékot a fizetés után azonnal elküldjük e-mailben, bármikor lejátszhatjátok. Ehhez nem kell időpont.</p></div>
+   </div>
+   <div class="pane" data-p="2"><h3>Legyen még jobb a buli?</h3><div class="extras" id="extras"></div></div>
+   <div class="pane" data-p="3"><h3>Kinek szól a küldetés?</h3>
+    <div class="fields">
+     <div class="fl"><input id="fn" placeholder=" " autocomplete="name" required><label for="fn">Neved *</label></div>
+     <div class="fl"><input id="fk" placeholder=" "><label for="fk">Az ünnepelt neve</label></div>
+     <div class="fl"><input id="fe" type="email" placeholder=" " autocomplete="email" required><label for="fe">E-mail *</label></div>
+     <div class="fl"><input id="fp" type="tel" placeholder=" " autocomplete="tel" required><label for="fp">Telefonszám *</label></div>
+     <div class="count full"><span>Gyerekek száma</span><button type="button" id="cminus" aria-label="Kevesebb">−</button><output id="cnum">8</output><button type="button" id="cplus" aria-label="Több">+</button></div>
+     <div class="fl full"><textarea id="fm" placeholder=" "></textarea><label for="fm">Megjegyzés</label></div>
+    </div>
+    <div class="pay" id="pay"></div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="aszf"> Elfogadom az ÁSZF-et és az adatkezelési tájékoztatót *</label>
+   </div>
+   <div class="navb"><button type="button" class="btn ghost" id="back">← Vissza</button><button type="button" class="btn red" id="fwd">Tovább →</button></div>
+   <div class="okmsg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#E3161B"/><path d="M30 52 l14 14 28 -30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="okt">Megkaptuk a foglalásod!</h3><p id="okp">Hamarosan visszaigazoljuk e-mailben. Fizetni átvételkor ráérsz.</p><div class="ctas" style="justify-content:center"><button type="button" class="btn" id="again">Új foglalás</button><a class="btn ghost" href="meghivok.html" style="color:var(--ink)">Meghívó letöltése</a></div></div>
+  </form>
+  <aside class="sum" aria-live="polite">
+   <h3>Foglalási jegy</h3>
+   <dl><div><dt>Játék</dt><dd id="sT">–</dd></div><div><dt>Időpont</dt><dd id="sD">–</dd></div><div><dt>Extrák</dt><dd id="sX">–</dd></div><div><dt>Csapat</dt><dd id="sN">8 gyerek</dd></div><div><dt>Átvétel</dt><dd id="sA">${''}Budapest XI., Szentpétery u. 24.</dd></div></dl>
+   <div class="price"><b id="sP">0 Ft</b><small id="sPs">Előleg nélkül, fizetés átvételkor.</small></div>
+   <div class="stamp">FOGLALVA</div>
+  </aside>
+ </div>
+ <p class="sample">A foglalt napok mintaadatok; az élő oldalon a foglalási plugin naptára adja őket, játékonként külön.</p>
+ <div class="perks"><div class="rv"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFE600"/><path d="M12 20l6 6 11-12" stroke="#121212" stroke-width="4" fill="none"/></svg>Nem kérünk előleget</div><div class="rv" style="--d:.1s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFE600"/><path d="M20 10v10l7 5" stroke="#121212" stroke-width="4" fill="none"/></svg>Szabadon lemondható</div><div class="rv" style="--d:.2s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFE600"/><path d="M13 22h14M20 13v16" stroke="#121212" stroke-width="4"/></svg>2. játék −4.000 Ft</div></div>
+</div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,$$,fmt,heroBg,wave,init,confetti,shake,toast}=S;
+$('#sA').textContent='Budapest XI., Szentpétery u. 24.';
+$('#ph').innerHTML=`${heroBg('hero')}<div class="wrap phgrid"><div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Foglalás</li></ol><p class="hand rv">Online, négy lépésben</p><h1 class="title-split">Foglalás</h1><p class="lead rv">Egy hétvégi napot választva a játék egész hétvégére (péntek délutántól vasárnap estig) nálatok lehet. Telefonon is foglalhatsz: <a href="tel:${LK.TEL}" style="color:var(--yel)">${LK.PHONE}</a></p></div></div>`;
+const PR=[...LK.THEMES.map(t=>({k:t.slug,n:t.name,c:'kincs',img:t.img,p:24990,pk:1})),...LK.GAMES.map(g=>({k:g.slug,n:g.name,c:g.digital?'nyomtathato':g.cat,img:g.img,p:g.price,pk:g.pk,dig:g.digital,g})),{k:'nyomtathato',n:'Nyomtatható Nyomkereső',c:'nyomtathato',img:'nyomtathato',p:7990,dig:1,pk:2}];
+const CATS=[['kincs','🧳','Kincskereső koffer'],['akcio','🔫','Akció'],['buli','🪩','Bulis élmény'],['kerti','🏰','Kerti & mozgás'],['asztal','⚽','Asztali játék'],['nyomtathato','🖨️','Nyomtatható']];
+const st={pr:null,d:null,slot:null,pk:false,add:null,v:null,n:8,p:0};
+$('#cats').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="false" data-c="${c[0]}"><span>${c[1]}</span>${c[2]}</button>`).join('');
+const card=(p,i)=>`<label style="--i:${i}"><input type="radio" name="pr" value="${p.k}"${st.pr&&st.pr.k===p.k?' checked':''}><span><img src="img/${p.img}.webp" alt="" loading="lazy">${p.n}<small>${fmt(p.p)} Ft</small></span></label>`;
+const renderAll=()=>{$('#prods').innerHTML=CATS.map(c=>{const l=PR.filter(p=>p.c===c[0]);return l.length?`<h4 class="pgh" id="g-${c[0]}" style="grid-column:1/-1;margin:14px 0 2px;font-family:var(--fh,inherit);font-size:17px">${c[1]} ${c[2]}</h4>`+l.map(card).join(''):''}).join('')};
+const showCat=c=>{$$('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const h=document.getElementById('g-'+c);if(h)h.scrollIntoView({behavior:S.RM?'auto':'smooth',block:'start'})};
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(b)showCat(b.dataset.c)};
+$('#prods').classList.add('prods');
+const flash=el=>{el.classList.remove('ch');void el.offsetWidth;el.classList.add('ch')};
+const setPr=k=>{const p=PR.find(x=>x.k===k);if(!p)return;st.pr=p;st.v=null;if(!p.pk)st.pk=false;if(st.add&&st.add.k===k)st.add=null;$$('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===p.c));$(`#prods input[value="${k}"]`).checked=true;sum();cal();ext()};
+$('#prods').addEventListener('change',e=>setPr(e.target.value));
+/* calendar */
+const HU=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const today=new Date();today.setHours(0,0,0,0);let vm=new Date(today.getFullYear(),today.getMonth(),1);
+const hash=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
+const booked=d=>{const k=d.getFullYear()*400+d.getMonth()*31+d.getDate()+Math.abs(hash(st.pr?st.pr.k:'x'))%13;return (k*37)%9===0};
+const fmtD=d=>`${d.getFullYear()}. ${HU[d.getMonth()]} ${d.getDate()}.`;
+function cal(){const dig=st.pr&&st.pr.dig;$('#calw').hidden=!!dig;$('#digi').hidden=!dig;$('#dh').textContent=dig?'Mikor kapod meg?':'Mikor lesz a buli?';
+ $('#cmonth').textContent=`${vm.getFullYear()}. ${HU[vm.getMonth()]}`;$('#cprev').disabled=vm<=new Date(today.getFullYear(),today.getMonth(),1);
+ const first=(vm.getDay()+6)%7,n=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();let h='';for(let i=0;i<first;i++)h+='<span class="blank"></span>';
+ for(let d=1;d<=n;d++){const dt=new Date(vm.getFullYear(),vm.getMonth(),d),wd=dt.getDay(),we=wd===0||wd===6;const fri=new Date(dt.getFullYear(),dt.getMonth(),d-(wd===0?1:0));
+  const dis=dt<today||booked(we?fri:dt);const sel=st.d&&(we?st.d.getTime()===fri.getTime():st.d.getTime()===dt.getTime());
+  h+=`<button type="button" data-d="${d}" class="${we?'we':''}${sel?' sel':''}" ${dis?'disabled aria-label="'+d+', foglalt"':''}>${d}</button>`}
+ $('#days').innerHTML=h;slots()}
+function slots(){const we=st.d&&st.d.getDay()===6;const S=we?['Átvétel péntek 16–18 · vissza vasárnap 19–21','Átvétel péntek 18–21 · vissza vasárnap 19–21','Átvétel péntek 18–21 · vissza hétfő 10–12']:['Átvétel előző este 19–21 · vissza aznap 19–21'];$('#slot').innerHTML=st.d?S.map(s=>`<label><input type="radio" name="slot" value="${s}"${st.slot===s?' checked':''}><span>${s}</span></label>`).join(''):'<span style="color:var(--mute);font-weight:600">Előbb válassz napot.</span>'}
+$('#slot').addEventListener('change',e=>{st.slot=e.target.value;sum()});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const dt=new Date(vm.getFullYear(),vm.getMonth(),+b.dataset.d),wd=dt.getDay();
+ if(wd===6||wd===0){st.d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-(wd===0?1:0))}else st.d=dt;st.slot=null;sum();cal()});
+$('#cprev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};$('#cnext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};
+/* extras */
+function ext(){const p=st.pr;if(!p){$('#extras').innerHTML='<p>Előbb válassz játékot.</p>';return}let h='';
+ if(p.g&&p.g.vars)h+=`<h3 style="font-size:18px">Melyik légvár?</h3><div class="prods">${p.g.vars.map((v,i)=>`<label><input type="radio" name="v" value="${i}"${st.v==i?' checked':''}><span><img src="img/${v[1]}.webp" alt="">${v[0]}</span></label>`).join('')}</div>`;
+ if(p.g&&p.g.sets)h+=`<h3 style="font-size:18px">Melyik hétpróba csomag?</h3><div class="slot">${p.g.sets.map(s=>`<label><input type="radio" name="v" value="${s[0]}"${st.v==s[0]?' checked':''}><span>„${s[0]}” csomag</span></label>`).join('')}</div>`;
+ if(p.pk)h+=`<label class="opt addon2" style="display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;border:2px solid var(--line);cursor:pointer;font-weight:700"><input type="checkbox" id="xpk" style="width:22px;height:22px;accent-color:var(--red)"${st.pk?' checked':''}><span style="flex:1">${p.dig?'Nyomtatható szülinapi party csomag':'Tematikus szülinapi csomag'}<br><small style="color:var(--mute)">${p.dig?'kvíz, névadó játék, Activity, meghívó, zenei lista':'dekoráció, jelmez, kvíz, névadó játék, zenék'}</small></span><b>+${p.dig?'990':'3.990'} Ft</b></label>`;
+ if(!p.dig)h+=`<h3 style="font-size:18px;margin-top:10px">Kérsz mellé egy második játékot 4.000 Ft kedvezménnyel?</h3><div class="slot">${PR.filter(x=>!x.dig&&x.k!==p.k&&x.c!=='kincs').map(x=>`<label><input type="checkbox" name="add" value="${x.k}"${st.add&&st.add.k===x.k?' checked':''}><span>${x.n} · ${fmt(x.p-4000)} Ft</span></label>`).join('')}</div>`;
+ $('#extras').innerHTML=h}
+$('#extras').addEventListener('change',e=>{const t=e.target;if(t.id==='xpk'){st.pk=t.checked;if(t.checked)toast('Szülinapi csomag hozzáadva','🎉')}
+ if(t.name==='v')st.v=t.value;if(t.name==='add'){$$('#extras input[name=add]').forEach(x=>{if(x!==t)x.checked=false});st.add=t.checked?PR.find(x=>x.k===t.value):null;if(st.add)toast(`${st.add.n}: −4.000 Ft`,'🎁')}sum()});
+/* summary */
+function sum(){const p=st.pr;$('#sT').textContent=p?p.n+(st.v!=null?(p.g&&p.g.vars?` · ${p.g.vars[st.v][0]}`:` · „${st.v}”`):''):'–';
+ $('#sD').textContent=p&&p.dig?'Azonnal, e-mailben':st.d?(st.d.getDay()===6?`${fmtD(st.d)}–${new Date(+st.d+864e5).getDate()}. (hétvége)`:fmtD(st.d))+(st.slot?`, ${st.slot}`:''):'–';
+ const X=[];if(st.pk)X.push('Szülinapi csomag');if(st.add)X.push(st.add.n);$('#sX').textContent=X.join(', ')||'–';
+ let t=p?p.p:0;if(p&&p.k==='ugralovar'&&st.d&&st.d.getDay()>=1&&st.d.getDay()<=4)t=24990;if(st.pk)t+=p&&p.dig?990:3990;if(st.add)t+=st.add.p-4000;
+ const el=$('#sP');if(el.dataset.v!=t){el.dataset.v=t;el.textContent=fmt(t)+' Ft';flash(el.parentNode)}
+ $('#sPs').textContent=p&&p.dig?'Bankkártyás fizetés (SimplePay), PDF azonnal.':'Előleg nélkül, fizetés átvételkor. Kaució: 10.000 Ft.';
+ $('#pay').innerHTML=p&&p.dig?'<label><input type="radio" name="pay" checked>💳 Bankkártya (SimplePay)</label><label style="opacity:.5"><input type="radio" disabled>Készpénz</label>':'<label><input type="radio" name="pay" checked>💵 Készpénz átvételkor</label><label style="opacity:.5"><input type="radio" disabled>Előleg: nincs</label>'}
+const setN=v=>{st.n=Math.max(2,Math.min(24,v));$('#cnum').textContent=st.n;$('#sN').textContent=st.n+' gyerek'+(st.n>12?' (12 felett két koffert ajánlunk)':'');flash($('#sN'))};
+$('#cminus').onclick=()=>setN(st.n-1);$('#cplus').onclick=()=>setN(st.n+1);
+/* steps */
+function go(p){st.p=p;$$('.pane').forEach(x=>x.classList.toggle('on',+x.dataset.p===p));$$('#stepper button').forEach((b,i)=>{b.classList.toggle('on',i===p);b.classList.toggle('done',i<p)});$('#back').style.visibility=p?'visible':'hidden';$('#fwd').textContent=p===3?(st.pr&&st.pr.dig?'Tovább a fizetéshez':'Foglalás elküldése'):'Tovább →'}
+const need=p=>{if(p>=1&&!st.pr){shake($('#prods'));go(0);return false}if(p>=2&&!(st.pr.dig||st.d&&st.slot)){shake($('#calw'));go(1);return false}if(p>=3&&st.pr.g&&(st.pr.g.vars||st.pr.g.sets)&&st.v==null){shake($('#extras'));go(2);return false}return true};
+$$('#stepper button').forEach(b=>b.onclick=()=>{const t=+b.dataset.go;if(need(t))go(t)});$('#back').onclick=()=>go(Math.max(0,st.p-1));
+$('#fwd').onclick=()=>{if(st.p<3){if(need(st.p+1))go(st.p+1);return}
+ let ok=need(3);[['fn',v=>v.trim().length>1],['fe',v=>/^\S+@\S+\.\S+$/.test(v)],['fp',v=>v.replace(/\D/g,'').length>=9]].forEach(([id,f])=>{const w=$('#'+id).parentNode;w.classList.remove('err');if(!f($('#'+id).value)){void w.offsetWidth;w.classList.add('err');ok=false}});
+ if(!$('#aszf').checked){shake($('#aszf').parentNode);ok=false}if(!ok)return;
+ if(st.pr.dig){$('#okt').textContent='Sikeres fizetés!';$('#okp').textContent='A játékot elküldtük e-mailben. A 2. játékhoz szóló 25%-os kuponkódot is megtalálod benne.';$('.stamp').textContent='FIZETVE'}else{$('#okt').textContent='Megkaptuk a foglalásod!';$('#okp').textContent='Hamarosan visszaigazoljuk e-mailben. Fizetni átvételkor ráérsz.';$('.stamp').textContent='FOGLALVA'}
+ $('#ticket').classList.add('ok');confetti($('#ticket'))};
+$('#bform').addEventListener('submit',e=>e.preventDefault());
+$('#again').onclick=()=>{$('#ticket').classList.remove('ok');go(0)};
+/* preselect from URL: ?p=slug--pk--v-x */
+const H=decodeURIComponent(location.hash.slice(1)).split('--'),u={p:H[0].startsWith('p-')?H[0].slice(2):null,pk:H.includes('pk'),v:(H.find(x=>x.startsWith('v-'))||'').slice(2)||null};renderAll();ext();sum();cal();go(0);
+if(u.p){setPr(u.p);if(u.pk&&st.pr&&st.pr.pk)st.pk=true;if(u.v!=null)st.v=u.v;ext();sum();go(1)}
+init();
+}
+</script>
+</body>
+
+</html>
