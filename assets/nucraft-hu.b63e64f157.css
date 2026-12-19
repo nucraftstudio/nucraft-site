@@ -1809,6 +1809,39 @@ html.nc-menu-open .nc-header .nc-header__cta { opacity: 0; pointer-events: none;
   .nc-fullmenu__t > span, .nc-fullmenu__side, .nc-fullmenu__mark { transform: none !important; opacity: 1 !important; transition: none !important; }
 }
 
+/* ---------------------------------------------- tilted reference cards (home) */
+.nc-tilt { background: #131312; color: #F1EFEA; padding-block: clamp(88px, 12vw, 160px); overflow: hidden; position: relative; }
+.nc-tilt .nc-eyebrow { color: rgba(241, 239, 234, 0.6); }
+.nc-tilt .h2, .nc-tilt .nc-link { color: #F1EFEA; }
+.nc-tilt__head { margin-bottom: clamp(40px, 6vw, 80px) !important; }
+.nc-tilt__list { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px); padding-inline: max(20px, calc((100vw - 1440px) / 2 + 40px)); perspective: 1600px; }
+.nc-tcard { --tc: #FF6A45; position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); width: min(100%, 980px); min-height: clamp(340px, 32vw, 470px); padding: clamp(14px, 1.4vw, 20px); padding-left: clamp(24px, 3vw, 44px); background: var(--tc); color: #161616; border-radius: clamp(24px, 2.6vw, 40px); text-decoration: none; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); }
+.nc-tcard--r { align-self: flex-end; }
+.nc-tcard--l { align-self: flex-start; }
+.nc-tcard + .nc-tcard { margin-top: clamp(-160px, -9vw, -40px); }
+.nc-tcard__body { display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px); padding-block: clamp(12px, 1.6vw, 24px); min-width: 0; }
+.nc-tcard__name { font-family: "Syne", sans-serif; font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.5rem); letter-spacing: -0.03em; }
+.nc-tcard__line { margin: 0; font-family: "Syne", sans-serif; font-weight: 500; font-size: clamp(1.4rem, 2.5vw, 2.3rem); line-height: 1.08; letter-spacing: -0.035em; color: inherit; text-wrap: balance; }
+.nc-tcard__foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.nc-tcard__meta { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; }
+.nc-tcard__cta { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.nc-tcard__cta i { font-style: normal; transition: transform var(--nc-med, .4s) var(--nc-ease, ease); }
+.nc-tcard:hover .nc-tcard__cta i { transform: translateX(5px); }
+.nc-tcard__media { position: relative; border-radius: clamp(16px, 1.8vw, 28px); overflow: hidden; min-height: 240px; }
+.nc-tcard__media .comp { position: absolute; inset: 0; transition: transform 1.2s var(--nc-ease, ease); }
+.nc-tcard:hover .nc-tcard__media .comp { transform: scale(1.04); }
+.nc-tcard:focus-visible { outline: 3px solid #F1EFEA; outline-offset: 6px; }
+.nc-tilt__foot { display: flex; justify-content: center; margin-top: clamp(48px, 6vw, 88px); }
+.nc-tilt .nc-tilt__all { color: #F1EFEA; border-color: rgba(241, 239, 234, 0.35); }
+.nc-tilt__all strong { font-weight: 600; }
+@media (max-width: 760px) {
+  .nc-tcard { grid-template-columns: minmax(0, 1fr); width: 100%; padding: 14px; }
+  .nc-tcard__body { padding: 14px 10px 4px; }
+  .nc-tcard__media { aspect-ratio: 4 / 3; min-height: 0; }
+  .nc-tcard + .nc-tcard { margin-top: 0; }
+  .nc-tcard__line { font-size: clamp(1.3rem, 6vw, 1.7rem); }
+}
+
 
 /* ==========================================================================
    nucraft.studio — dark mode (Dec 12 2026)
