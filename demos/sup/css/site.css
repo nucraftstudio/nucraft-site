@@ -556,3 +556,20 @@ body.hdr-shown .subnav{top:88px}
 .tsec[id]{scroll-margin-top:150px}
 .facts .fgrid>.fc{padding-left:32px !important;border-top:0 !important}
 @media (max-width:767px){.facts .fgrid>.fc{padding-left:18px !important}}
+/* mobile spacing fixes (tour page) */
+@media (max-width:1100px){.tsec .bookcard{top:0}}
+@media (max-width:767px){
+  .rev-grid{grid-template-columns:1fr !important;gap:32px !important}
+  .rev-grid .clip img{aspect-ratio:4/3 !important}
+  #reviews{padding:72px 0 56px}
+  #reviews blockquote{margin:16px 0 !important;font-size:26px !important}
+  #faq.sec{padding-bottom:72px}
+  .sec-h{margin-bottom:32px}
+  .tour-body{gap:40px}
+  .tsec .before{margin-top:20px}
+  .lime .expect{margin-top:32px;gap:28px}
+  .acc summary{padding:22px 0;font-size:26px}
+  .acc summary i{width:40px;height:40px}
+  .acc .ans p{font-size:16px;padding-bottom:22px}
+  .p-hero h1{font-size:17vw}
+}
