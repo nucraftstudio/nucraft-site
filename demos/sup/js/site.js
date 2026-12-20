@@ -176,6 +176,14 @@ function onScroll() {
   hdr.classList.toggle('hide', y > lastY && y > 500 && !$('#nav').classList.contains('open'));
   if (fab) fab.classList.toggle('show', y > innerHeight * .9 && y < h - 900);
   if (mbar) mbar.classList.toggle('show', y > innerHeight * .6);
+  document.body.classList.toggle('hdr-shown', !hdr.classList.contains('hide'));
+  const sn = $('#subnav');
+  if (sn) {
+    let act = null; $$('a[href^="#"]', sn).forEach(a => { const t = $(a.getAttribute('href')); if (t && t.getBoundingClientRect().top < innerHeight * .35) act = a; });
+    $$('a', sn).forEach(a => a.classList.toggle('on', a === act));
+    const ink = $('.sn-ink', sn);
+    if (act) { ink.style.width = act.offsetWidth + 'px'; ink.style.transform = `translateX(${act.offsetLeft}px)`; ink.style.opacity = 1; } else ink.style.opacity = 0;
+  }
   lastY = y;
   if (reduce) return;
   /* parallax */

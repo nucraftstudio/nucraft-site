@@ -493,3 +493,66 @@ footer.ft{background:#04140F;padding:100px 0 40px;font-size:15px;color:rgba(245,
 .paper .bookcard .field{color:var(--glacier)}
 .paper .bookcard .field input,.paper .bookcard .field select{background:rgba(245,244,239,.06);border-color:rgba(159,216,203,.3);color:var(--paper);color-scheme:dark}
 body[data-page=book] header.hdr{background:rgba(7,31,26,.92);backdrop-filter:blur(14px)}
+
+/* ---------- tour page v2: clearly separated sections ---------- */
+.tsec{padding:130px 0 140px;position:relative}
+.tsec.lime{background:var(--lime);color:var(--char)}
+.tsec.dark{background:var(--deep);color:var(--paper)}
+.tsec.facts{background:var(--forest);color:var(--paper)}
+.sh{display:flex;align-items:center;gap:18px;padding:18px 0 0;margin-bottom:56px;border-top:2px solid currentColor}
+.sh .lbl{font-size:13px}
+.sh-n{font:800 54px/1 var(--disp);color:var(--glow);margin-right:6px}
+.paper .sh-n,.lime .sh-n{color:var(--em)}
+.paper .sh,.lime .sh{color:var(--forest)}
+.sh-r{margin-left:auto;font:300 italic 22px var(--serif);opacity:.75}
+.lime .h2{color:var(--forest)}.lime .h2 .it{color:var(--em)}
+.lime .expect{margin-top:56px}
+.dark .h2 .it,.facts .h2 .it{color:var(--glow)}
+/* essentials grid */
+.facts .fgrid{margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(159,216,203,.22);border:1px solid rgba(159,216,203,.22)}
+.facts .fgrid>.fc{background:var(--forest);padding:34px 32px 36px;border:0;transition:background .4s}
+.facts .fgrid>.fc:hover{background:#174A3D}
+.facts .fgrid dt{color:var(--glacier);font-size:12px}
+.facts .fgrid dd{margin:14px 0 0;font:800 52px/.95 var(--disp);text-transform:uppercase}
+.facts .fgrid dd+dd{margin-top:10px;font:500 15px/1.4 var(--sans);text-transform:none;color:rgba(245,244,239,.72)}
+.facts .before{margin-top:28px;background:rgba(7,31,26,.45);border-left-color:var(--glow);color:var(--paper)}
+.facts .before .lbl{color:var(--glacier)}
+.facts .before ul{color:var(--paper)}
+.facts .before li::before{color:var(--glow)}
+/* plan on dark */
+.plan-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.plan-side{position:sticky;top:170px}
+.plan-side p{color:rgba(245,244,239,.8);font-size:18px;margin-top:28px}
+.dark .plan{margin:0}
+.dark .plan::before{background:rgba(159,216,203,.2)}
+.dark .plan .fill{background:var(--glow)}
+.dark .plan li{padding-bottom:44px}
+.dark .plan li::before{background:var(--deep);border-color:rgba(159,216,203,.35)}
+.dark .plan li.on::before{background:var(--glow);border-color:var(--glow)}
+.dark .plan b{color:var(--glow)}
+.dark .plan h4{color:var(--paper);font-size:38px}
+.dark .plan p{color:rgba(245,244,239,.75);font-size:17px}
+/* sticky section nav */
+.subnav{position:sticky;top:0;z-index:80;background:rgba(245,244,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--sand);color:var(--forest);transition:top .5s var(--ease)}
+body.hdr-shown .subnav{top:88px}
+.sn-in{position:relative;display:flex;align-items:center;gap:4px;height:64px;overflow-x:auto;scrollbar-width:none}
+.sn-in::-webkit-scrollbar{display:none}
+.sn-in>a:not(.btn){flex:none;padding:10px 14px;font-weight:700;font-size:14px;color:var(--stone);transition:color .3s}
+.sn-in>a.on,.sn-in>a:not(.btn):hover{color:var(--forest)}
+.sn-ink{position:absolute;bottom:0;left:0;height:3px;background:var(--em);transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0}
+.sn-book{margin-left:auto;flex:none}
+.tsec .bookcard{top:180px}
+@media (max-width:1100px){.plan-grid{grid-template-columns:1fr;gap:40px}.plan-side{position:relative;top:0}.facts .fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){
+  .tsec{padding:80px 0 90px}
+  .sh{margin-bottom:36px}.sh-n{font-size:40px}.sh-r{display:none}
+  .facts .fgrid{grid-template-columns:1fr 1fr}
+  .facts .fgrid>.fc{padding:22px 18px}
+  .facts .fgrid dd{font-size:32px}
+  body.hdr-shown .subnav{top:72px}
+  .sn-book{display:none}
+  .dark .plan h4{font-size:30px}
+}
+.tsec[id]{scroll-margin-top:150px}
+.facts .fgrid>.fc{padding-left:32px !important;border-top:0 !important}
+@media (max-width:767px){.facts .fgrid>.fc{padding-left:18px !important}}
