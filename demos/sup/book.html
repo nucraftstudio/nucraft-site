@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Book your SUP adventure · Bovec SUP</title>
+<meta name="description" content="Send a free pre-booking request for any Bovec SUP tour. We confirm availability within 24 hours.">
+<link rel="icon" href="img/logo_forest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="book">
+<a class="skip" href="#main">Skip to the form</a>
+<header class="hdr" id="hdr"></header>
+<main class="book-grid">
+  <aside class="book-side">
+    <img src="img/book_bg.webp" alt="Paddler on calm emerald water">
+    <p class="idx lbl rv in">Book</p>
+    <h1 class="disp split" style="font-size:clamp(64px,7vw,120px)">Let’s get you <span class="it">on the water.</span></h1>
+    <ol class="steps">
+      <li class="rv in d1">Send us a free pre-booking. No payment, no commitment.</li>
+      <li class="rv in d2">We check the guides and the weather and confirm by email within 24 hours.</li>
+      <li class="rv in d3">We meet at our base in Bovec. Bring a swimsuit and a towel.</li>
+    </ol>
+    <a class="wa rv in d4" href="https://wa.me/38670414020"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.8 2.2 3.8 4.5 4.5l1.2-1.2 2 1-.4 1.6c-3.6.4-8-4-7.6-7.6L10.3 7l1 2z"/></svg>Last minute? WhatsApp +386 70 414 020</a>
+  </aside>
+
+  <section class="book-main paper" id="main" aria-label="Pre-booking form">
+    <form id="bform" class="form" novalidate>
+      <p class="idx lbl rv">01 — Your activity</p>
+      <h2 class="disp split" style="font-size:clamp(48px,4.6vw,76px);color:var(--forest)">What would you <span class="it" style="color:var(--em)">like to do?</span></h2>
+      <div class="picks rv" id="picks" role="group" aria-label="Choose an activity"></div>
+      <input type="hidden" id="act" name="activity">
+
+      <p class="idx lbl rv">02 — When and who</p>
+      <div class="f2 rv">
+        <label class="field">Preferred date<input type="date" name="date" required></label>
+        <div class="field">Participants<div class="cnt-step"><button type="button" id="minus" aria-label="One fewer participant">−</button><output id="ppl" aria-live="polite">2</output><button type="button" id="plus" aria-label="One more participant">+</button></div><input type="hidden" id="pplv" name="participants" value="2"></div>
+        <label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label class="field">Preferred language<select name="lang"><option>English</option><option>Magyar</option><option>Deutsch</option><option>Slovenščina</option></select></label>
+      </div>
+      <label class="field rv">Comments<textarea name="comments" placeholder="Questions, wishes, or a good joke"></textarea></label>
+      <label class="check rv"><input type="checkbox" required> I agree that Bovec SUP uses my details to answer this request, as described in the privacy policy.</label>
+      <div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px">
+        <button class="btn btn-em btn-big mag" type="submit" data-cursor="book">Send pre-booking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p style="max-width:340px;font-size:14px;color:var(--stone);margin:0">This is a free inquiry, not a payment or a confirmed reservation. We confirm availability by email within 24 hours.</p>
+      </div>
+    </form>
+    <div class="sent" id="sent" tabindex="-1" role="status">
+      <p class="idx lbl">Request sent</p>
+      <h2 class="disp" style="font-size:clamp(56px,6vw,100px);color:var(--forest)">Thank you for <span class="it" style="color:var(--em)">your message!</span></h2>
+      <p style="font:300 26px/1.35 var(--serif);color:var(--forest);max-width:620px;margin:24px 0 36px">We will get back to you as soon as we get out of the water. Hope to see you soon on the SUP!</p>
+      <button class="btn btn-dark" id="again" type="button">Send another request</button>
+    </div>
+  </section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
