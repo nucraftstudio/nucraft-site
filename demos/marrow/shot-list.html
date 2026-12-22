@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marrow · Production shot list</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/marrow.css">
+<style>
+body{background:var(--off);color:var(--char)}
+.doc{max-width:1080px;margin:0 auto;padding:clamp(48px,8vw,110px) var(--pad) 120px}
+.doc a{color:#8a6436}
+.doc h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.95;margin:0 0 24px;letter-spacing:-.02em}
+.doc h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,40px);margin:72px 0 18px;padding-top:24px;border-top:1px solid rgba(15,13,11,.15)}
+.doc p,.doc li{color:#3f362d;max-width:70ch}
+.doc .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#7b6b58}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th{text-align:left;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7b6b58;font-weight:500;padding:10px 12px 10px 0;border-bottom:1px solid rgba(15,13,11,.25)}
+td{vertical-align:top;padding:14px 12px 14px 0;border-bottom:1px solid rgba(15,13,11,.1);color:#2b241e}
+td:first-child{font-family:var(--serif);font-size:18px;white-space:nowrap}
+td small{display:block;color:#7b6b58;margin-top:4px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;margin-top:6px}
+.tag--ok{color:#5b7a4a}.tag--part{color:#a8804e}.tag--need{color:#a2533c}
+.back{display:inline-block;margin-bottom:48px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none}
+@media (max-width:760px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{padding:16px 0;border-bottom:1px solid rgba(15,13,11,.15)}td{border:0;padding:4px 0}}
+</style>
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="index.html">← Back to the film</a>
+  <p class="kicker">Marrow · concept production notes</p>
+  <h1>One tree,<br>one shoot.</h1>
+  <p>This concept uses licence-free stock footage and photography, colour graded to a single warm "oak" look, as stand-ins. The stock clips show different trees, mills and workshops. For a real client the film should be shot on one tree, start to finish. This page lists exactly what to film and how the same piece of oak stays recognisable from forest to table.</p>
+
+  <h2>Continuity plan</h2>
+  <ul>
+    <li><strong>One tagged tree.</strong> An aluminium forestry tag stamped "0417" is nailed to the trunk at chest height before felling, then moved to the log end, and the board numbers are chalked as "0417 / 01–24". The number appears on screen in every stage and in the site's passport label.</li>
+    <li><strong>Match cuts on the end grain.</strong> Photograph the fresh end grain of the butt log (ring count). The same ring pattern links chapter 02 (the tree) to chapter 03 (the log), and a slice of it returns in the contact section.</li>
+    <li><strong>Board order.</strong> The finished table top comes from consecutive boards of the same log, so the grain on the planed boards in chapter 04 is the grain on the table in chapter 06. Film the boards being laid out in sequence.</li>
+    <li><strong>One light direction.</strong> Key light from frame left in every interior shot (workshop window on the left), low winter sun from the left in the forest. Warm 3200–3600 K practicals in the workshop.</li>
+    <li><strong>One grade.</strong> Lifted charcoal blacks, warm shadows, restrained greens, saturation around 80%. The current stand-ins already use this grade (ffmpeg settings in the build notes).</li>
+    <li><strong>Transitions are cuts in wood.</strong> Every scene change in chapter 03 opens like a saw kerf: a thin horizontal line that widens. Shoot each stage with a strong horizontal (log axis, saw line, board edge) near the frame centre so the wipe lands on it.</li>
+  </ul>
+
+  <h2>Shot list</h2>
+  <table>
+    <thead><tr><th>Ch.</th><th>Shot</th><th>Camera and treatment</th><th>Stand-in used now</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>The oak in mist at dawn, full tree in frame, slow push in.<small>12 s, loopable</small></td><td>Gimbal or slider, 24 mm, 4K 24p. Fog machine optional. Leave the lower third darker for the headline.</td><td>Oak in a park, slow pan<br><span class="tag tag--part">Close, no mist</span></td></tr>
+      <tr><td>02</td><td>Approach the trunk until the bark fills the frame; the forester's hand on the tag.<small>8 s, scroll-scrubbed</small></td><td>Steady forward dolly at constant speed (it is scrubbed by scroll), all-intra export.</td><td>Old oak trunk, low angle<br><span class="tag tag--part">No tag, no hand</span></td></tr>
+      <tr><td>02</td><td>Fresh end grain of the butt log, tag visible, raking light.</td><td>Still, top-down, 50 mm macro, 8K if possible (it is zoomed).</td><td>Stock log ends<br><span class="tag tag--part">Different log</span></td></tr>
+      <tr><td>03.1</td><td>Felling cut, chainsaw entering the trunk, chips flying, slow motion.</td><td>120 fps, 85 mm, low angle along the cut line.</td><td>Chainsaw cutting a log<br><span class="tag tag--ok">Good match</span></td></tr>
+      <tr><td>03.2</td><td>The raw log lying on the forest floor, camera tracking along it.</td><td>Slider at log height, 35 mm.</td><td>Felled logs in a forest<br><span class="tag tag--ok">Good match</span></td></tr>
+      <tr><td>03.3</td><td>Debarking: ring debarker or drawknife peeling bark in long strips, pale sapwood revealed.</td><td>Close 85 mm plus a wide of the machine. 60 fps.</td><td>Bark-covered log on a band mill<br><span class="tag tag--need">Needs real debarking</span></td></tr>
+      <tr><td>03.4</td><td>Band mill opening the log; first board falls away showing quarter-sawn ray fleck.</td><td>Locked off wide plus macro of the blade exit. All-intra export for scrubbing.</td><td>Portable band mill in use<br><span class="tag tag--ok">Good match</span></td></tr>
+      <tr><td>03.5</td><td>Boards stacked in sawn order, chalk numbers "0417 / 01–24" visible on ends.</td><td>Slow lateral slide, 50 mm.</td><td>Stacked lumber ends<br><span class="tag tag--part">Softwood, no numbers</span></td></tr>
+      <tr><td>03.6</td><td>Stickered stack drying outdoors under a roof, seasons passing (time-lapse or two stills, summer and winter).</td><td>Locked off, same position, two seasons.</td><td>Lumber yard stacks<br><span class="tag tag--part">Industrial yard</span></td></tr>
+      <tr><td>03.7</td><td>The maker chalk-marking the best faces on dried boards.</td><td>85 mm, shallow depth of field, hands only.</td><td>Hand marking timber<br><span class="tag tag--ok">Good match</span></td></tr>
+      <tr><td>04</td><td>Measure, cross-cut, hand plane (long shaving curling off), mortise with chisel, dry fit, sanding.</td><td>One continuous workshop day, window light from the left, 50 and 100 mm macro, 60 fps for shavings.</td><td>Six workshop stills and clips from three makers<br><span class="tag tag--part">Different hands</span></td></tr>
+      <tr><td>05</td><td>Oil poured and wiped onto the planed top, grain darkening as the rag passes. Macro.</td><td>100 mm macro, slider, polariser to control sheen. 10 s single pass.</td><td>Oil brushed onto a board (stills) plus a grain photo with a scroll-driven "wet" mask<br><span class="tag tag--need">Needs real oil pass</span></td></tr>
+      <tr><td>06</td><td>The finished table in an architectural interior: start on a macro of the top, pull back to the full room.</td><td>Motion control or long slider pull-back, 8–10 s, scroll-scrubbed. Plus a hero still.</td><td>Tabletop macro clip plus a dining room photo<br><span class="tag tag--part">Different table</span></td></tr>
+      <tr><td>07</td><td>Three to five past commissions, each with one hero image and one detail.</td><td>Editorial stills, natural light, portrait 4:5 and 2:3.</td><td>Stock furniture interiors<br><span class="tag tag--part">Replace with client work</span></td></tr>
+      <tr><td>08</td><td>Portrait of the maker, hands close-up, wide of the workshop.</td><td>85 mm portrait, black and white hands detail.</td><td>Stock craftsmen portraits<br><span class="tag tag--need">Needs the real maker</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Delivery specs</h2>
+  <ul>
+    <li>Desktop loops: H.264 MP4, 1600×900, 24 fps, CRF 27, no audio, faststart. Mobile: 960×540, CRF 29.</li>
+    <li>Scroll-scrubbed clips (02 approach, 06 pull-back): keyframe every 2–3 frames, under 8 MB, loaded whole before scrubbing.</li>
+    <li>Posters: first frame JPG for every clip, so nothing shifts or flashes while video loads.</li>
+    <li>AI-generated video is fine as a supplement (mist, seasons passing in the drying shed) if it is photoreal and graded the same way. Never use it for the maker's hands or the finished piece.</li>
+  </ul>
+
+  <h2>Stand-in sources</h2>
+  <p>All from Pexels, free to use under the Pexels licence. Video IDs: 16868591 (oak), 6183971 (trunk), 2491274 (chainsaw), 4370037 (logs), 7165978 and 7165539 (band mill), 5214743 (cross-cut), 5972653 (chisel), 4218147 (tabletop). Photo IDs: 4153349, 12278589, 12278592, 5973991, 5973903, 5974403, 5974251, 5974417, 30902517, 5974333, 5974366, 326333, 34125660, 31321862, 6963787, 36177796, 19959073, 29917912, 30909748, 12965306, 40753330, 37258055, 40942392, 4952901.</p>
+</main>
+</body>
+</html>
