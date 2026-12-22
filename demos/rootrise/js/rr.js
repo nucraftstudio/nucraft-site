@@ -325,7 +325,7 @@
   const track = $('#track');
   if (!MOB) {
     const dist = () => track.scrollWidth - innerWidth;
-    const horiz = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.pressed', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    const horiz = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.pressed-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
     $$('.step').forEach(stp => { const t2 = gsap.timeline({ scrollTrigger: { trigger: stp, containerAnimation: horiz, start: 'left 85%', end: 'center 45%', scrub: true } }); steps[stp.dataset.step](t2); });
   } else {
     $$('.step').forEach(stp => { const t2 = gsap.timeline({ scrollTrigger: { trigger: stp, start: 'top 80%', end: 'center 40%', scrub: true } }); steps[stp.dataset.step](t2); });
