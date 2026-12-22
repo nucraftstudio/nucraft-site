@@ -301,3 +301,19 @@ button{font:inherit;color:inherit}
 [class*="elementor-widget-rr_"]{margin:0!important;width:100%}
 [class*="elementor-widget-rr_"]>.elementor-widget-container{margin:0;padding:0}
 .e-con:has(>[class*="elementor-widget-rr_"]),.e-con:has(>.e-con-inner>[class*="elementor-widget-rr_"]){--padding-top:0px;--padding-right:0px;--padding-bottom:0px;--padding-left:0px;--gap:0px;--content-width:100%}
+/* PRESSED desktop pin: head + cards always fit one screen while the track slides */
+@media(min-width:821px){
+  html:not(.rm) .pressed{padding-top:0}
+  html:not(.rm) .pressed-pin{height:100vh;height:100svh;display:flex;flex-direction:column;padding:clamp(78px,11vh,130px) 0 clamp(24px,5vh,56px);box-sizing:border-box}
+  html:not(.rm) .pressed-head{flex:none;margin-bottom:clamp(20px,4vh,56px)}
+  html:not(.rm) .pressed h2{font-size:clamp(44px,min(7vw,10.5vh),120px)}
+  html:not(.rm) .track-wrap{flex:1;min-height:0;container-type:size}
+  html:not(.rm) .track{height:100%}
+  html:not(.rm) .step{height:100%;width:min(76vw,620px,calc((100cqh - 190px) * 1.55))}
+  html:not(.rm) .step-art{aspect-ratio:auto;flex:1;min-height:0}
+  html:not(.rm) .step-copy{flex:none;padding:clamp(16px,2.6vh,26px) 28px clamp(18px,3vh,30px)}
+  html:not(.rm) .step h3{font-size:clamp(26px,min(2.6vw,4.4vh),40px);margin:6px 0 8px}
+  html:not(.rm) .step p{font-size:clamp(14px,1.9vh,16px)}
+  .rm .track{flex-wrap:wrap;width:auto}
+  .rm .step{width:calc(50% - 16px)}
+}
