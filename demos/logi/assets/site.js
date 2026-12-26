@@ -38,7 +38,7 @@ document.body.insertAdjacentHTML('afterbegin',`<div id="prog"></div><div id="cur
  <a href="gyik.html"${cur('gyik')} style="--i:5">GYIK</a>
  <a href="elerhetoseg.html"${cur('kapcsolat')} style="--i:6">Elérhetőség</a>
 </nav>
-<a class="btn red mag" href="foglalas.html">Foglalás</a>
+<a class="btn red mag" href="index.html#foglalas">Foglalás</a>
 </div></header>`);
 
 /* ---------- footer (Theme Builder: Footer template) ---------- */
@@ -46,13 +46,14 @@ document.body.insertAdjacentHTML('beforeend',`<section class="band cta" id="ctab
 <svg class="floaty" style="left:6%;top:20%" viewBox="0 0 60 60"><path d="M30 4l7 17 18 1-14 11 5 18-16-10-16 10 5-18L5 22l18-1z" fill="#E3161B"/></svg>
 <svg class="floaty" style="right:8%;top:30%;animation-delay:-2s" viewBox="0 0 60 60"><circle cx="20" cy="20" r="12" fill="none" stroke="#121212" stroke-width="6"/><path d="M28 28l22 22M42 42l-6 6M48 36l-6 6" stroke="#121212" stroke-width="6"/></svg>
 <svg class="floaty" style="left:16%;bottom:12%;animation-delay:-4s" viewBox="0 0 60 60"><text x="30" y="46" text-anchor="middle" font-family="Russo One" font-size="48" fill="#121212">?</text></svg>
-<div class="wrap" style="position:relative;text-align:center"><p class="hand rv" style="color:var(--ink)">Szülinapi bulikra ideális választás</p><h2 class="rv">Készen álltok a kalandra?</h2>
-<div class="ctas rv" style="justify-content:center"><a class="btn red mag" href="foglalas.html">Időpontot foglalok ${arrow}</a><a class="btn ghost" href="tel:${LK.TEL}">${LK.PHONE}</a></div></div></section>
+<div class="wrap" style="position:relative;text-align:center">${["nyomtathato","nyomkereso"].includes(page)?`<p class="hand rv" style="color:var(--ink)">Azonnal letölthető PDF</p><h2 class="rv">Indulhat az otthoni kincsvadászat?</h2>
+<div class="ctas rv" style="justify-content:center"><a class="btn red mag" href="index.html#book=p-nyomtathato">Nyomtatható játékot veszek ${arrow}</a>`:`<p class="hand rv" style="color:var(--ink)">Szülinapi bulikra ideális választás</p><h2 class="rv">Készen álltok a kalandra?</h2>
+<div class="ctas rv" style="justify-content:center"><a class="btn red mag" href="index.html#foglalas">Időpontot foglalok ${arrow}</a>`}<a class="btn ghost" href="tel:${LK.TEL}">${LK.PHONE}</a></div></div></section>
 <footer id="kapcsolat"><div class="fgrid wrap">
 <div><span class="fl-logo"><img src="img/logo.webp" alt="LogiKoffer" width="280" height="70"></span><p>Kincskereső játékok és szülinapi programok bérlése. Budapesten a XI. kerületben várunk Benneteket! Átvétel: ${LK.ADDR}</p></div>
 <div><h4>Kofferek</h4>${LK.THEMES.map(t=>`<a href="koffer.html#${t.slug}">${t.name}</a>`).join('')}</div>
 <div><h4>Játékok</h4>${LK.RENT.map(g=>`<a href="jatek.html#${g.slug}">${g.name}</a>`).join('')}</div>
-<div><h4>Infók</h4><a href="foglalas.html">Foglalás</a><a href="arak.html">Árak</a><a href="szulinapi-csomag.html">Szülinapi csomagok</a><a href="nyomtathato.html">Nyomtatható játékok</a><a href="meghivok.html">Szülinapi meghívók</a><a href="gyik.html">GYIK</a><a href="elerhetoseg.html">Elérhetőség</a><a href="tel:${LK.TEL}">${LK.PHONE}</a><a href="mailto:${LK.MAIL}">${LK.MAIL}</a></div>
+<div><h4>Infók</h4><a href="index.html#foglalas">Foglalás</a><a href="arak.html">Árak</a><a href="szulinapi-csomag.html">Szülinapi csomagok</a><a href="nyomtathato.html">Nyomtatható játékok</a><a href="meghivok.html">Szülinapi meghívók</a><a href="gyik.html">GYIK</a><a href="elerhetoseg.html">Elérhetőség</a><a href="tel:${LK.TEL}">${LK.PHONE}</a><a href="mailto:${LK.MAIL}">${LK.MAIL}</a></div>
 </div><div class="copy wrap"><span>© LogiKoffer · Merk Szabolcs e.v.</span><span>Adatkezelés · ÁSZF · Süti beállítások</span></div></footer>
 <div id="lb" role="dialog" aria-label="Kép nagyítva"><img alt=""></div><div id="toast" role="status"></div><canvas id="cf"></canvas>`);
 

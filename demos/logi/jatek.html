@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/sub.css">
 <script src="assets/data.js"></script>
+<style>.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}.vids figure{margin:0;background:#121212;border-radius:20px;overflow:hidden}.vids video{display:block;width:100%;aspect-ratio:16/9;background:#000}.vids figcaption{color:#fff;font:400 18px var(--disp);padding:12px 16px}@media(max-width:700px){.vids{grid-template-columns:1fr}}</style>
 </head>
 <body data-page="jatek">
 <main id="top">
@@ -47,7 +48,7 @@ ph.innerHTML=`${heroBg(G.img)}${fxHero[G.fx]||''}<div class="wrap phgrid">
  <p class="hand rv">${LK.CATS[G.cat]} · ${G.age}</p>
  <h1 class="title-split">${G.name}</h1>
  <p class="lead rv" style="--d:.3s">${G.tag}</p>
- <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="btn ghost" href="arak.html">Árak</a></div>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="index.html#book=p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="btn ghost" href="arak.html">Árak</a></div>
  ${G.fx==='uv'?'<button class="uvswitch rv" id="uvs" aria-pressed="false"><i></i>Kapcsold fel az UV fényt!</button>':''}
  ${G.fx==='laser'?'<div class="score rv" aria-live="polite"><span class="bl">Kék: <b id="sb">0</b></span><span class="rd">Piros: <b id="sr">0</b></span><span style="color:#cfc8c2">Kattints a célzáshoz!</span></div>':''}
  </div>${side}</div>${wave}`;
@@ -60,22 +61,23 @@ bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">${G.digital?'Azo
 <div class="pr" id="pr">${fmt(G.price)} Ft</div><small style="color:#cfc8c2;font-weight:600">${G.digital?'bankkártyás fizetés, PDF e-mailben':G.weekday?'egész hétvégére · hétköznap 24.990 Ft':'bármilyen létszámra, akár egész hétvégére'}</small>
 <ul>${G.digital?'<li>Azonnal megkapod e-mailben</li><li>Bármikor lejátszható</li><li>Megoldásokkal együtt</li>':'<li>Nem kérünk előleget</li><li>Fizetés átvételkor</li><li>10.000 Ft kaució átvételkor</li>'}</ul>
 ${G.pk?`<label class="addon" id="addon"><input type="checkbox" id="ad"><span>Tematikus szülinapi csomag <b>+3.990 Ft</b></span></label><div style="height:16px"></div>`:''}
-<a class="btn red mag" id="bk" href="foglalas.html#p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
-if(G.pk)$('#ad').onchange=e=>{const on=e.target.checked;$('#addon').classList.toggle('on',on);$('#pr').textContent=fmt(G.price+(on?3990:0))+' Ft';$('#pr').animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:400});$('#bk').href=`foglalas.html#p-${G.slug}${on?'--pk':''}`;if(on)toast('Szülinapi csomag hozzáadva','🎉')};
+<a class="btn red mag" id="bk" href="index.html#book=p-${G.slug}">${G.digital?'Megrendelem':'Időpontot foglalok'} ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
+if(G.pk)$('#ad').onchange=e=>{const on=e.target.checked;$('#addon').classList.toggle('on',on);$('#pr').textContent=fmt(G.price+(on?3990:0))+' Ft';$('#pr').animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:400});$('#bk').href=`index.html#book=p-${G.slug}${on?'--pk':''}`;if(on)toast('Szülinapi csomag hozzáadva','🎉')};
 /* extra sections per game type */
 const ex=$('#extra');
 if(G.sets){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">8 féle összeállítás</p><h2 class="rv">Válaszd ki a hétpróbát</h2><div class="tabs" role="tablist" id="tabs">${G.sets.map((s,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}">„${s[0]}” csomag</button>`).join('')}</div><div id="tp" class="tpanel"></div></div>`;
- const show=i=>{const s=G.sets[i];$('#tp').outerHTML=`<div id="tp" class="tpanel setgrid"><img src="img/${s[2]}.webp" alt="Óriás Hétpróba ${s[0]} csomag" loading="lazy"><div><h3>Óriás Hétpróba „${s[0]}” játékai</h3><ol>${s[1].map((x,j)=>`<li style="--i:${j}">${x}</li>`).join('')}</ol><a class="btn red mag" style="margin-top:18px" href="foglalas.html#p-hetproba--v-${s[0]}">A(z) „${s[0]}” csomagot foglalom</a></div></div>`;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));init()};
+ const show=i=>{const s=G.sets[i];$('#tp').outerHTML=`<div id="tp" class="tpanel setgrid"><img src="img/${s[2]}.webp" alt="Óriás Hétpróba ${s[0]} csomag" loading="lazy"><div><h3>Óriás Hétpróba „${s[0]}” játékai</h3><ol>${s[1].map((x,j)=>`<li style="--i:${j}">${x}</li>`).join('')}</ol><a class="btn red mag" style="margin-top:18px" href="index.html#book=p-hetproba--v-${s[0]}">A(z) „${s[0]}” csomagot foglalom</a></div></div>`;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));init()};
  $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(0)}
 if(G.vars){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">Négyféle légvár</p><h2 class="rv">Melyik legyen a buli sztárja?</h2><div class="vars bouncy" id="vars">${G.vars.map((v,i)=>`<button class="var rv" style="--d:${i*.08}s" aria-pressed="${!i}" data-i="${i}"><img src="img/${v[1]}.webp" alt="${v[0]}" loading="lazy" style="animation-delay:${i*.3}s"><div><h3>${v[0]}</h3><small>${v[2]}</small><p>${v[3]}</p></div></button>`).join('')}</div></div>`;
- $('#vars').onclick=e=>{const b=e.target.closest('.var');if(!b)return;$$('#vars .var').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bk').href=`foglalas.html#p-ugralovar--v-${b.dataset.i}`;toast(G.vars[b.dataset.i][0]+' kiválasztva','🏰')}}
+ ex.querySelector('.wrap').insertAdjacentHTML('beforeend',`<h2 class="rv" style="margin-top:56px">Nézd meg működés közben</h2><div class="vids">${G.vars.map(v=>`<figure class="rv"><video controls preload="none" playsinline poster="video/p_${v[1].slice(3)}.webp" src="video/${v[1]}.mp4"></video><figcaption>${v[0]}</figcaption></figure>`).join('')}</div>`);
+ $('#vars').onclick=e=>{const b=e.target.closest('.var');if(!b)return;$$('#vars .var').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bk').href=`index.html#book=p-ugralovar--v-${b.dataset.i}`;toast(G.vars[b.dataset.i][0]+' kiválasztva','🏰')}}
 if(G.ch){ex.hidden=false;ex.innerHTML=`<div class="wrap"><p class="hand rv">15 kihívás, mindegyikre 60 másodperc</p><h2 class="rv">A kihívások</h2><div class="chg">${G.ch.map((c,i)=>`<div class="rv" style="--d:${(i%3)*.06}s"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div></div>`}
 /* gallery */
 if(G.gal.length){$('#galw').hidden=false;$('#gal').innerHTML=[G.img,...G.gal].map(x=>`<button data-lb="img/${x}.webp" class="rv" aria-label="Kép nagyítása"><img src="img/${x}.webp" alt="${G.name}" loading="lazy"></button>`).join('')}
 /* related rail */
 $('#rail').innerHTML=(G.digital?LK.GAMES:LK.RENT).filter(g=>g.slug!==G.slug).map(g=>`<article class="game"><div class="pic"><img src="img/${g.img}.webp" alt="${g.name}" loading="lazy"></div><div class="tx"><h3>${g.name}</h3><p>${g.tag}</p><a href="jatek.html#${g.slug}">${fmt(g.price)} Ft · Részletek →</a></div></article>`).join('');
 const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:RM?'auto':'smooth'})};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${G.name}</small><b>${fmt(G.price)} Ft</b></div><a class="btn red" href="foglalas.html#p-${G.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${G.name}</small><b>${fmt(G.price)} Ft</b></div><a class="btn red" href="index.html#book=p-${G.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
 /* ---- special effects ---- */
 if(G.fx==='uv'){$('#uvs').onclick=e=>{const on=document.body.classList.toggle('uvmode');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.lastChild.textContent=on?'UV fény bekapcsolva!':'Kapcsold fel az UV fényt!'}}
 if(G.fx==='laser'&&!RM){let sc=[0,0],tm=0;ph.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=ph.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,team=tm++%2,sx=team?r.width:0,sy=r.height*.8;

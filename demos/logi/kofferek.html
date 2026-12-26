@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/sub.css">
 <script src="assets/data.js"></script>
+<style>#grid .pcard .pic{aspect-ratio:4/3!important;background:var(--c);padding:10px}#grid .pcard .pic img{object-fit:contain;border-radius:8px}.ktag{align-self:flex-start;background:var(--yel);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:10px}</style>
 </head>
 <body data-page="kofferek">
 <main id="top">
@@ -46,7 +47,7 @@ const items=[...LK.THEMES.map(t=>({n:t.name,c:'kincs',img:t.img,href:`koffer.htm
  {n:'Nyomtatható Nyomkeresők',c:'nyomtathato',img:'nyomtathato',href:'nyomtathato.html',p:7990,d:'17 tematika PDF-ben, azonnal e-mailben, ovistól felnőttig.',tag:'PDF',col:'#5a4632'}];
 const cats=[['all','Összes'],...Object.entries(LK.CATS)];
 $('#cat').innerHTML=cats.map(([k,v],i)=>`<button aria-pressed="${!i}" data-c="${k}">${v} <small>(${k==='all'?items.length:items.filter(x=>x.c===k).length})</small></button>`).join('');
-$('#grid').innerHTML=items.map((x,i)=>`<article class="pcard" data-c="${x.c}" data-n="${x.n}" style="--c:${x.col}"><div class="pic"><img src="img/${x.img}.webp" alt="${x.n}" loading="lazy"><span class="tag">${x.tag}</span></div><div class="bd"><h3>${x.n}</h3><p>${x.d}</p><div class="ft"><b>${fmt(x.p)} Ft</b><a href="${x.href}">Részletek →</a></div></div></article>`).join('');
+$('#grid').innerHTML=items.map((x,i)=>`<article class="pcard" data-c="${x.c}" data-n="${x.n}" style="--c:${x.col}"><div class="pic"><img src="img/${x.img}.webp" alt="${x.n}" loading="lazy"></div><div class="bd"><span class="ktag">${x.tag}</span><h3>${x.n}</h3><p>${x.d}</p><div class="ft"><b>${fmt(x.p)} Ft</b><a href="${x.href}">Részletek →</a></div></div></article>`).join('');
 const filt=c=>{$$('#cat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));let i=0;$$('#grid .pcard').forEach(p=>{const on=c==='all'||p.dataset.c===c;p.classList.toggle('hide',!on);p.classList.remove('pop');if(on){void p.offsetWidth;p.style.setProperty('--i',i++);p.classList.add('pop')}})};
 $('#cat').onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.c)};filt('all');
 /* finder */
