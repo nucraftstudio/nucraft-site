@@ -120,3 +120,5 @@ PRINT:[
 ['Városi Nyomozós Játék','kisiskolás,felsős,felnőtt','varosi','varosi']]
 };
 LK.RENT=LK.GAMES.filter(g=>!g.digital);
+LK.pslug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+LK.purl=p=>p[3]==='varosi'?'jatek.html#varosi':'nyomkereso.html#'+LK.pslug(p[0]);
