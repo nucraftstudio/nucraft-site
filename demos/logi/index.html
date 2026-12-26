@@ -324,7 +324,15 @@ footer a:hover{color:var(--yel)}
 .promo.big b{font:400 clamp(34px,4vw,52px)/1 var(--disp);color:#E3161B}
 .promo.big span{flex:1 1 300px;font-size:18px;font-weight:600}.promo.big strong{display:block;font-size:20px}
 .promo.big .btn{background:#121212;color:#fff}
+.rvmodal{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.6);display:grid;place-items:center;padding:20px}
+.rvmodal[hidden]{display:none}
+.rvbox{position:relative;background:#fff;border-radius:24px;padding:28px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.rvbox h3{margin:0 0 16px;font-size:26px}.rvbox .fl{margin-bottom:14px}.rvbox .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
+.rvbox select{width:100%;padding:22px 14px 8px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+.rvbox label.up{top:6px!important;font-size:12px!important}
+.stars{display:flex;gap:4px;margin:0 0 14px}.stars button{border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:#d9d2cc;padding:0 2px}.stars button.on{color:#FFB800}
 .pola.p3{grid-template-columns:repeat(3,1fr);gap:14px}.pola.p3 figure:nth-child(2){rotate:2deg;margin-top:18px}.pola.p3 figure:last-child{rotate:-2deg;margin-top:6px}.pola.p3 img{aspect-ratio:4/3}
+.pola.p3.big{max-width:1000px;margin:34px auto 8px;gap:30px}.pola.p3.big figure{padding:12px 12px 36px}
 @media(max-width:560px){.pola.p3{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.koffer.open .coupon{opacity:1;transform:rotate(-4deg)}}
 </style>
@@ -425,7 +433,7 @@ footer a:hover{color:var(--yel)}
           <div class="wheel"><button data-w="2" data-s="1" aria-label="Harmadik szám fel">▲</button><div class="digit" id="d2"><span>0</span></div><button data-w="2" data-s="-1" aria-label="Harmadik szám le">▼</button></div>
         </div>
       </div>
-      <p class="hint" id="hint" aria-live="polite"><b>Nyisd ki a koffert!</b><br>Tipp: hány éves kortól ajánljuk, és legfeljebb hány fő játszhat?</p>
+      <p class="hint" id="hint" aria-live="polite"><b>Nyisd ki a koffert kedvezményért!</b><br>Tipp: hány éves kortól ajánljuk, és legfeljebb hány fő játszhat?</p>
     </div>
   </div>
   <div class="scroll-cue"><span></span></div>
@@ -443,9 +451,9 @@ footer a:hover{color:var(--yel)}
     <div class="rv" style="--d:.15s">
       <p>A feladványok többségét három részre osztottuk, hogy nagyobb társaságoknál is mindenki szerephez jusson: a csapattagoknak egymást segítve kell összerakniuk a megoldást. Ha a gyerekek elakadnak, a rövid útmutatót fellapozva könnyen lehet segíteni nekik.</p>
       <p>A játék előtt csak nagyon rövid előkészítés kell, és kezdődhet is a kincsvadászat! A koffereket egy teljes hétvégére vagy bármely hétköznapra bérelheted, és otthon vagy bármely helyszínen lejátszhatók.</p>
-      <div class="pola p3"><figure class="rv" style="--d:.2s"><img src="img/rolunk1.webp" alt="Gyerekek kinyitják a LogiKoffert" loading="lazy"></figure><figure class="rv" style="--d:.3s"><img src="img/rolunk2.webp" alt="Kalózos szülinapi buli LogiKofferrel" loading="lazy"></figure><figure class="rv" style="--d:.4s"><img src="img/rolunk3.webp" alt="Szülinapi társaság a LogiKofferrel" loading="lazy"></figure></div>
     </div>
   </div>
+  <div class="wrap"><div class="pola p3 big"><figure class="rv" style="--d:.2s"><img src="img/rolunk1.webp" alt="Gyerekek kinyitják a LogiKoffert" loading="lazy"></figure><figure class="rv" style="--d:.3s"><img src="img/rolunk2.webp" alt="Kalózos szülinapi buli LogiKofferrel" loading="lazy"></figure><figure class="rv" style="--d:.4s"><img src="img/rolunk3.webp" alt="Szülinapi társaság a LogiKofferrel" loading="lazy"></figure></div></div>
   <div class="wrap stats">
     <div class="stat rv"><b><span class="cnt" data-to="8">0</span></b><span>tematika közül választhattok</span></div>
     <div class="stat rv" style="--d:.1s"><b><span class="cnt" data-to="12">0</span> fő</b><span>is játszhat egyszerre</span></div>
@@ -487,7 +495,7 @@ footer a:hover{color:var(--yel)}
     <div class="ghead">
       <div><p class="hand rv">És még több buli</p><h2 class="rv">További bérelhető játékok</h2></div>
     </div>
-    <div class="promo big rv"><b>−4.000 Ft</b><span><strong>Két játék egy alkalomra?</strong> Foglalj egyszerre két bérelhető játékot, és a második árából 4.000 Ft kedvezményt adunk!</span><a class="btn" href="#foglalas">Foglalok kettőt</a></div>
+    <div class="promo big rv"><b>−4.000 Ft</b><span><strong>Két játék egy alkalomra?</strong> Foglalj egyszerre két bármilyen bérelhető játékot, és a második árából 4.000 Ft kedvezményt adunk!</span><a class="btn" href="#foglalas">Foglalok kettőt</a></div>
     <p class="rv" style="color:#cfc8c2;margin:18px 0 0;max-width:62ch">Lézerharc, Légvárak, UV Disco, Óriás Hétpróbák és még sok más.</p>
     <div class="ggrid" id="ggrid"></div>
   </div>
@@ -513,7 +521,7 @@ footer a:hover{color:var(--yel)}
     <div class="revhead"><div><p class="hand rv">Ezt mondják rólunk a szülők</p><h2 class="rv">Vélemények</h2></div>
       <div class="bigcount rv"><b><span class="cnt" data-to="132">0</span></b><span>vélemény a LogiKofferről</span></div></div>
     <div class="revwrap rv"><div class="revs" id="revs" tabindex="0" aria-label="Vélemények, görgethető"></div></div><div class="revnav"><button type="button" class="ar" id="rvPrev" aria-label="Előző vélemények">&#8592;</button><div class="revdots" id="rvDots"></div><button type="button" class="ar" id="rvNext" aria-label="Következő vélemények">&#8594;</button></div>
-    <div class="ctas rv" style="justify-content:center"><a class="btn red mag" href="#velemenyek">Összes vélemény</a><a class="btn ghost" href="#velemenyek">Írd meg a véleményed</a></div>
+    <div class="ctas rv" style="justify-content:center"><a class="btn red mag" href="#velemenyek">Összes vélemény</a><button type="button" class="btn ghost" id="revOpen">Írd meg a véleményed</button></div>
   </div>
 </section>
 
@@ -550,8 +558,8 @@ footer a:hover{color:var(--yel)}
             <div class="fl"><input id="fk" placeholder=" "><label for="fk">Az ünnepelt neve</label></div>
             <div class="fl"><input id="fe" type="email" placeholder=" " autocomplete="email" required><label for="fe">E-mail *</label></div>
             <div class="fl"><input id="fp" type="tel" placeholder=" " autocomplete="tel" required><label for="fp">Telefonszám *</label></div>
-            <div class="count full"><span>Gyerekek száma</span><button type="button" id="cminus" aria-label="Kevesebb">−</button><output id="cnum">8</output><button type="button" id="cplus" aria-label="Több">+</button></div>
-            <label class="check full"><input type="checkbox" id="fx"> Tematikus szülinapi csomagot is kérek (+3.990 Ft, nyomtathatóhoz +990 Ft)</label>
+            <div class="count"><span>Gyerekek száma</span><button type="button" id="cminus" aria-label="Kevesebb">−</button><output id="cnum">8</output><button type="button" id="cplus" aria-label="Több">+</button></div>
+            <label class="check full"><input type="checkbox" id="fx"> <span id="fxl">Tematikus szülinapi csomagot is kérek (+3.990 Ft)</span></label>
             <div class="fl"><input id="fc" placeholder=" " autocomplete="off"><label for="fc">Kuponkód</label></div>
             <div class="fl full"><textarea id="fm" placeholder=" "></textarea><label for="fm">Megjegyzés</label></div>
           </div>
@@ -616,6 +624,17 @@ footer a:hover{color:var(--yel)}
   </div>
   <div class="copy wrap"><span>© LogiKoffer · Szülinapi Játékok</span><span>Adatkezelés · ÁSZF · Süti beállítások</span></div>
 </footer>
+<div class="rvmodal" id="rvModal" role="dialog" aria-modal="true" aria-labelledby="rvmT" hidden><div class="rvbox">
+  <button type="button" class="x" id="rvClose" aria-label="Bezárás">✕</button>
+  <h3 id="rvmT">Írd meg a véleményed</h3>
+  <form id="rvForm" novalidate>
+    <div class="fl"><input id="rvN" placeholder=" " autocomplete="name" required><label for="rvN">Neved *</label></div>
+    <div class="fl"><select id="rvG"><option>Kincskereső koffer</option><option>Lézerharc</option><option>Ugrálóvár</option><option>UV Disco Party</option><option>Óriás Hétpróbák</option><option>Nyomtatható játék</option><option>Egyéb</option></select><label for="rvG" class="up">Melyik játékot próbáltátok?</label></div>
+    <div class="stars" id="rvS" role="radiogroup" aria-label="Értékelés"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 csillag">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 csillag">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 csillag">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 csillag">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 csillag">★</button></div>
+    <div class="fl"><textarea id="rvT" placeholder=" " required></textarea><label for="rvT">Véleményed *</label></div>
+    <button type="submit" class="btn red" style="width:100%;justify-content:center">Vélemény elküldése</button>
+    <p class="sample" style="margin:10px 0 0">Látványterv: a vélemény most csak ezen az oldalon jelenik meg. Élesben moderálás után kerül ki.</p>
+  </form></div></div>
 <button id="notesBtn" aria-pressed="false">Elementor jegyzetek</button>
 <canvas id="cf"></canvas>
 
@@ -676,6 +695,16 @@ const RV=[['Köröndi Anna','2026. szeptember','Kincskereső koffer','Nagyon jó
 ['Szénási Szabina','2024. november','Ugrálóvár','Maximálisan elégedett voltam az ugrálóvárral. Tiszta, hibátlan állapotú, könnyen beüzemelhető, szállítható volt. Továbbá nagyon kedvesek voltak telefonon és személyesen is. Ár-érték arányban nagyon megéri!'],
 ['Horváth Zsuzsa','2024. augusztus','Nyomtatható játék','Ezúttal a dzsungeles játék nyomtatható változatát próbáltuk ki, ami nagyon igényes, gondolkodtató, de azért megoldható volt. A gyerekek remekül szórakoztak. Köszönjük!']];
 $('#revs').innerHTML=RV.map((r,i)=>`<figure class="rev"><span class="tg">${r[2]}</span><p class="${r[3].length>230?'cut':''}">${r[3]}</p>${r[3].length>230?'<button class="more">Tovább olvasom</button>':''}<footer><span class="av">${r[0].split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span class="who"><b>${r[0]}</b><small>${r[1]}</small></span></footer></figure>`).join('');
+/* review form */
+{const M=$('#rvModal');let stars=5;const paint=()=>$$('#rvS button').forEach(b=>{const on=+b.dataset.v<=stars;b.classList.toggle('on',on);b.setAttribute('aria-checked',+b.dataset.v===stars)});paint();
+const open=()=>{M.hidden=false;setTimeout(()=>$('#rvN').focus(),30)},close=()=>{M.hidden=true;$('#revOpen').focus()};
+$('#revOpen').onclick=open;$('#rvClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
+$('#rvS').onclick=e=>{const b=e.target.closest('button');if(!b)return;stars=+b.dataset.v;paint()};
+$('#rvForm').addEventListener('submit',e=>{e.preventDefault();let ok=true;['rvN','rvT'].forEach(id=>{const w=$('#'+id).parentNode;w.classList.remove('err');if($('#'+id).value.trim().length<2){void w.offsetWidth;w.classList.add('err');ok=false}});if(!ok)return;
+ const n=$('#rvN').value.trim(),t=$('#rvT').value.trim(),g=$('#rvG').value,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const now=new Date(),mo=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'][now.getMonth()];
+ $('#revs').insertAdjacentHTML('afterbegin',`<figure class="rev"><span class="tg">${esc(g)} · ${'★'.repeat(stars)}</span><p>${esc(t)}</p><footer><span class="av">${esc(n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><span class="who"><b>${esc(n)}</b><small>${now.getFullYear()}. ${mo}</small></span></footer></figure>`);
+ $('#rvForm').reset();stars=5;paint();close();$('#revs').scrollTo({left:0,behavior:'smooth'});toast('Köszönjük a véleményed!','★')})}
 $('#revs').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const p=b.previousElementSibling;const o=p.classList.toggle('cut');b.textContent=o?'Tovább olvasom':'Kevesebb'});
 
 /* reviews slider */
@@ -721,7 +750,7 @@ $('#burger').onclick=e=>{const n=$('#nav');n.classList.toggle('open');e.currentT
 $$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
 /* Bérelhető Játékok dropdown (same mega menu as the subpages) */
 {const mmw=$('#mmw'),mmb=mmw.querySelector('button');
-$('#mm').innerHTML=`<div class="col"><h5>KINCSKERESŐ KOFFEREK · 24.990 FT</h5><div class="mmg">${LK.THEMES.map((t,i)=>`<a href="koffer.html#${t.slug}" style="--i:${i}"><img src="img/kk_${t.img}.webp" alt="" loading="lazy">${t.name}</a>`).join('')}</div><a class="all" href="kofferek.html">Az összes bérelhető játék →</a></div><div class="col"><h5>PARTY JÁTÉKOK</h5><div class="mml">${LK.RENT.map(g=>`<a href="jatek.html#${g.slug}">${g.name}<small>${fmt(g.price)} Ft</small></a>`).join('')}</div></div>`;
+$('#mm').innerHTML=`<div class="col"><h5>KINCSKERESŐ KOFFEREK · 24.990 FT</h5><div class="mmg">${LK.THEMES.map((t,i)=>`<a href="koffer.html#${t.slug}" style="--i:${i}"><img src="img/kk_${t.img}.webp" alt="">${t.name}</a>`).join('')}</div><a class="all" href="kofferek.html">Az összes bérelhető játék →</a></div><div class="col"><h5>PARTY JÁTÉKOK</h5><div class="mml">${LK.RENT.map(g=>`<a href="jatek.html#${g.slug}">${g.name}<small>${fmt(g.price)} Ft</small></a>`).join('')}</div></div>`;
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#hdr').getBoundingClientRect().bottom+'px');
 const setMM=o=>{setHH();mmw.classList.toggle('open',o);mmb.setAttribute('aria-expanded',o)};
 mmb.onclick=()=>setMM(!mmw.classList.contains('open'));
@@ -749,8 +778,8 @@ $$('.mag').forEach(b=>{if(RM)return;b.addEventListener('pointermove',e=>{const r
 const st={t:null,d:null,n:8,p:0};const HU=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const flash=el=>{el.classList.remove('ch');void el.offsetWidth;el.classList.add('ch')};
 const price=()=>{const x=PR.find(y=>y.k===st.t);if(!x)return;const cp=$('#fc').value.trim().toUpperCase()==='KINCS2000'?2000:0;const t=x.p+($('#fx').checked?(x.dig?990:3990):0)-cp;$('#sP').textContent=fm(t)+' Ft';$('#sPs').textContent=(cp?'Kupon beváltva: −2.000 Ft. ':'')+(x.dig?'Bankkártyás fizetés (SimplePay), PDF azonnal e-mailben.':'Előleg nélkül, fizetés átvételkor. Bármikor lemondható vagy módosítható.');flash($('#sP').parentNode)};
-const setT=k=>{st.t=k;const x=PR.find(y=>y.k===k);const r=$(`#tpick input[value="${k}"]`);if(r)r.checked=true;$('#sT').textContent=x.n;$('#ticket').classList.toggle('digital',!!x.dig);if(x.dig){st.d=null;$('#sD').textContent='Azonnal, e-mailben'}else if(!st.d)$('#sD').textContent='–';flash($('#sT'));price()};
-$('#tpick').addEventListener('change',e=>setT(e.target.value));$('#fc').addEventListener('input',price);$('#fx').addEventListener('change',price);
+const setT=k=>{st.t=k;const x=PR.find(y=>y.k===k);const r=$(`#tpick input[value="${k}"]`);if(r)r.checked=true;$('#sT').textContent=x.n;$('#ticket').classList.toggle('digital',!!x.dig);$('#fxl').textContent=x.dig?'Nyomtatható party csomagot is kérek (+990 Ft)':'Tematikus szülinapi csomagot is kérek (+3.990 Ft)';if(x.dig){st.d=null;$('#sD').textContent='Azonnal, e-mailben'}else if(!st.d)$('#sD').textContent='–';flash($('#sT'));price()};
+$('#tpick').addEventListener('change',e=>{setT(e.target.value);const x=PR.find(y=>y.k===e.target.value);clearTimeout(window.__adv);window.__adv=setTimeout(()=>{if(st.p===0)go(x&&x.dig?2:(st.d?2:1))},380)});$('#fc').addEventListener('input',price);$('#fx').addEventListener('change',price);
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;setT('t'+b.dataset.t);go(1);$('#foglalas').scrollIntoView({behavior:RM?'auto':'smooth'})});
 const today=new Date();today.setHours(0,0,0,0);let vm=new Date(today.getFullYear(),today.getMonth(),1);
 const booked=d=>{const k=d.getFullYear()*400+d.getMonth()*31+d.getDate();return (k*37)%11===0};
@@ -762,7 +791,7 @@ const dis=dt<today||booked(we?sat:dt);const sel=st.d&&(we?st.d.getTime()===sat.g
 h+=`<button type="button" data-d="${d}" class="${we?'we':''}${sel?' sel':''}" ${dis?'disabled aria-label="'+d+', foglalt"':''}>${d}</button>`}
 $('#days').innerHTML=h}
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const dt=new Date(vm.getFullYear(),vm.getMonth(),+b.dataset.d),wd=dt.getDay();
-if(wd===0||wd===6){const sat=wd===6?dt:new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-1),sun=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+1);st.d=sat;$('#sD').textContent=`${fmtD(sat)}–${sun.getDate()}. (hétvége)`}else{st.d=dt;$('#sD').textContent=fmtD(dt)}flash($('#sD'));cal()});
+if(wd===0||wd===6){const sat=wd===6?dt:new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-1),sun=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+1);st.d=sat;$('#sD').textContent=`${fmtD(sat)}–${sun.getDate()}. (hétvége)`}else{st.d=dt;$('#sD').textContent=fmtD(dt)}flash($('#sD'));cal();clearTimeout(window.__adv);window.__adv=setTimeout(()=>{if(st.p===1)go(2)},420)});
 $('#cprev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};$('#cnext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};cal();
 const setN=v=>{st.n=Math.max(2,Math.min(20,v));$('#cnum').textContent=st.n;$('#sN').textContent=st.n+' gyerek'+(st.n>12?' (12 fő felett két csapatban)':'');flash($('#sN'))};
 $('#cminus').onclick=()=>setN(st.n-1);$('#cplus').onclick=()=>setN(st.n+1);

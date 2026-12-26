@@ -19,7 +19,7 @@ const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 const page=document.body.dataset.page||'';
 
 /* ---------- header (Theme Builder: Header template, Mega Menu widget) ---------- */
-const mmThemes=LK.THEMES.map((t,i)=>`<a href="koffer.html#${t.slug}" style="--i:${i}"><img src="img/${t.img}.webp" alt="" loading="lazy">${t.name}</a>`).join('');
+const mmThemes=LK.THEMES.map((t,i)=>`<a href="koffer.html#${t.slug}" style="--i:${i}"><img src="img/kk_${t.img}.webp" alt="">${t.name}</a>`).join('');
 const mmGames=LK.RENT.map(g=>`<a href="jatek.html#${g.slug}">${g.name}<small>${fmt(g.price)} Ft</small></a>`).join('');
 const cur=p=>page===p?' class="cur" aria-current="page"':'';
 document.body.insertAdjacentHTML('afterbegin',`<div id="prog"></div><div id="curtain" aria-hidden="true"><svg viewBox="0 0 120 100"><rect x="10" y="30" width="100" height="62" rx="12" fill="#fff"/><rect x="10" y="30" width="100" height="10" fill="#121212" opacity=".2"/><path d="M42 30v-12q0-6 6-6h24q6 0 6 6v12" fill="none" stroke="#fff" stroke-width="7"/><text x="60" y="76" text-anchor="middle" font-family="Russo One" font-size="30" fill="#E3161B">?</text></svg></div>

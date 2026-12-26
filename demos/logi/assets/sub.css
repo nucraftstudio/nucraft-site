@@ -416,3 +416,16 @@ mark{background:var(--yel);padding:0 2px;border-radius:3px}
 html{overflow-x:clip}
 header{backdrop-filter:none;background:#fff}body.uvmode header{background:#0c0418}
 body.uvmode .logo img{background:#fff;border-radius:10px;padding:4px 8px}
+
+/* dec 26: dropdown shows everything at once */
+.mm{transition:opacity .12s,visibility .12s!important;transform:none!important}
+.mmg a,.mmw.open .mmg a{opacity:1!important;transform:none!important;transition-delay:0s!important}
+/* printable cards show the whole banner, caption included */
+.pcard .pic,.prgrid .pcard .pic{aspect-ratio:680/500!important;background:#121212}
+.pcard .pic img{object-fit:contain}
+/* children count: quiet, optional field */
+.count{padding:6px 6px 6px 14px;border-width:1px;border-radius:12px;gap:8px;align-self:start}
+.count span{font-weight:600;font-size:15px;color:var(--mute)}
+.count button{width:32px;height:32px;border-radius:9px;font-size:18px;background:var(--soft);color:var(--ink)}
+.count output{font:700 17px var(--body,inherit)}
+.ticket.digital .count{display:none}
