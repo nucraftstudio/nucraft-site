@@ -429,3 +429,8 @@ body.uvmode .logo img{background:#fff;border-radius:10px;padding:4px 8px}
 .count button{width:32px;height:32px;border-radius:9px;font-size:18px;background:var(--soft);color:var(--ink)}
 .count output{font:700 17px var(--body,inherit)}
 .ticket.digital .count{display:none}
+
+/* printable cards: whole card opens the product page, PDF badge off the banner */
+.pcard[data-href]{cursor:pointer}
+.pcard h3 a{color:inherit;text-decoration:none}
+.pcard .lvls .pdf{background:var(--yel);color:var(--ink);font-weight:800}

@@ -75,7 +75,7 @@ const cu=$('#curtain');
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 if(!RM&&ss.get('lk-leave')){ss.del('lk-leave');document.documentElement.classList.add('entering');requestAnimationFrame(()=>{cu.classList.add('ready');requestAnimationFrame(()=>document.documentElement.classList.remove('entering'))})}else cu.classList.add('ready');
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||RM||e.metaKey||e.ctrlKey||a.target)return;const u=a.getAttribute('href');if(!/\.html/.test(u)||u.startsWith('#'))return;const here=location.pathname.split('/').pop()||'index.html';if(u.split('#')[0]===here){e.preventDefault();location.hash=u.split('#')[1]||'';return}e.preventDefault();ss.set('lk-leave',1);document.documentElement.classList.add('leaving');setTimeout(()=>location.href=u,520)});
-addEventListener('hashchange',()=>{if(['koffer','jatek'].includes(page)){scrollTo(0,0);location.reload()}});
+addEventListener('hashchange',()=>{if(['koffer','jatek','nyomkereso'].includes(page)){scrollTo(0,0);location.reload()}});
 addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.classList.remove('leaving')});
 
 /* ---------- helpers exported ---------- */

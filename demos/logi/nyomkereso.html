@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyomtatható nyomkereső – LogiKoffer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700;800&family=Russo+One&family=Kurale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/sub.css">
+<script src="assets/data.js"></script>
+<style>
+.pbanner{justify-self:end;align-self:center;width:min(440px,100%);position:relative;rotate:2deg;background:#fff;padding:10px;border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pbanner img{display:block;width:100%;border-radius:10px}
+.pbanner .pp{position:absolute;right:-18px;bottom:-22px;width:118px;aspect-ratio:1;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;text-align:center;rotate:-8deg;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.pbanner .pp s{display:block;font-weight:700;font-size:13px;color:#6b625b}.pbanner .pp b{font:400 24px/1 var(--disp);display:block}
+@media(max-width:860px){.pbanner{justify-self:start;margin-top:10px}}
+.bcard .was{color:#9d958f;text-decoration:line-through;font-weight:700;margin-left:8px;font-size:18px}
+</style>
+</head>
+<body data-page="nyomkereso">
+<main id="top">
+<section class="band phero" id="ph"></section>
+<section class="band" id="about"><div class="wrap split">
+  <div class="prose" id="prose"></div>
+  <aside class="bcard rv" id="bcard"></aside>
+</div></section>
+<section class="band rel"><div class="wrap">
+  <div class="ghead"><div><p class="hand rv">Még több otthoni kaland</p><h2 class="rv">További nyomtatható játékok</h2></div><div class="arrows"><button id="prev" aria-label="Előző">←</button><button id="next" aria-label="Következő">→</button></div></div>
+  <p class="rv" style="color:#cfc8c2;margin:8px 0 0">Két nyomtatható játékot egy napon rendelve 25% kedvezmény jár a második árából.</p>
+  <div class="rail" id="rail" tabindex="0"></div>
+</div></section>
+</main>
+<div class="sbar" id="sbar"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,fmt,arrow,heroBg,wave,toast,RM}=S;
+const q=decodeURIComponent(location.hash.slice(1));
+const P=LK.PRINT.find(p=>LK.pslug(p[0])===q)||LK.PRINT[0];
+const [name,levels,img]=P;const lv=levels.split(',');
+document.title=`${name} – nyomtatható nyomkereső | LogiKoffer`;
+const AGE={ovis:'ovis (5–7 év)',kisiskolás:'kisiskolás (7–11 év)',felsős:'felsős (11–15 év)',felnőtt:'felnőtt (16–99 év)'};
+const en=/\(EN\)/.test(name);
+$('#ph').innerHTML=`${heroBg(img)}<div class="wrap phgrid">
+ <div><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li><a href="nyomtathato.html">Nyomtatható játékok</a></li><li>${name}</li></ol>
+ <p class="hand rv">Nyomtatható nyomkereső · azonnal letölthető PDF</p>
+ <h1 class="title-split">${name}</h1>
+ <p class="lead rv" style="--d:.3s">${en?'Angol nyelvű változat: nyelvgyakorlásnak is remek. ':''}Vedd meg, nyomtasd ki, rejtsd el a nyomokat, és indulhat a kincskereső kaland otthon, az ország bármely pontján.</p>
+ <ul class="chips rv" style="--d:.35s">${lv.map(l=>`<li>${AGE[l]||l}</li>`).join('')}<li>kb. 1 óra játék</li></ul>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-nyomtathato">Megveszem ${arrow}</a><a class="btn ghost" href="nyomtathato.html">Összes nyomtatható</a></div>
+ </div>
+ <figure class="pbanner rv" style="--d:.3s"><img src="img/${img}.webp" alt="${name} nyomtatható nyomkereső"><span class="pp"><span><s>10.000 Ft</s><b>7.990 Ft</b></span></span></figure>
+</div>${wave}`;
+$('#prose').innerHTML=`<p class="hand rv">Röviden</p>
+<p class="big rv">A(z) ${name} egy otthon kinyomtatható kincskereső játék. A gyerekek logikai, ügyességi és keresgélős feladatok megoldásával jutnak egyre közelebb a kincshez. Animátor nem kell: a szülő az útmutató és a megoldások segítségével könnyen levezeti a játékot.</p>
+<div class="facts"><div class="fact"><b>PDF</b><span>azonnal e-mailben</span></div><div class="fact"><b>~1 óra</b><span>játékidő</span></div><div class="fact"><b>${lv.length}</b><span>korosztálynak ajánljuk</span></div><div class="fact"><b>7.990</b><span>Ft (10.000 helyett)</span></div></div>
+<h3 class="rv">Mit kapsz?</h3>
+<ul class="inc"><li><i>✓</i>Kerettörténet és részletes útmutató</li><li><i>✓</i>Kinyomtatható feladványlapok</li><li><i>✓</i>Megoldások a szülőnek</li><li><i>✓</i>Gratuláló lap a kincs megtalálásához</li><li><i>✓</i>Kérésre tematikus party csomag (+990 Ft)</li></ul>
+<h3 class="rv">Hogyan működik?</h3>
+<ul class="inc"><li><i>1</i>Bankkártyával fizetsz, a PDF azonnal megérkezik e-mailben.</li><li><i>2</i>Kinyomtatod, és az útmutató szerint elrejted a nyomokat.</li><li><i>3</i>Indulhat a kincsvadászat, akár még aznap!</li></ul>`;
+const bc=$('#bcard');bc.style.setProperty('--acc','#FFE600');
+bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">Azonnal letölthető</p><h3 style="margin:4px 0 0">${name}</h3>
+<div class="pr"><span id="pr">7.990 Ft</span><span class="was">10.000 Ft</span></div><small style="color:#cfc8c2;font-weight:600">bankkártyás fizetés (SimplePay), PDF e-mailben</small>
+<ul><li>Azonnal megkapod e-mailben</li><li>Bármikor lejátszható</li><li>Megoldásokkal együtt</li></ul>
+<label class="addon" id="addon"><input type="checkbox" id="ad"><span>Nyomtatható party csomag <b>+990 Ft</b></span></label><div style="height:16px"></div>
+<a class="btn red mag" href="foglalas.html#p-nyomtathato">Megveszem ${arrow}</a><a class="alt" href="mailto:${LK.MAIL}">Kérdésed van? Írj nekünk</a>`;
+$('#ad').onchange=e=>{const on=e.target.checked;$('#addon').classList.toggle('on',on);$('#pr').textContent=fmt(7990+(on?990:0))+' Ft';if(on)toast('Party csomag hozzáadva','🎉')};
+$('#rail').innerHTML=LK.PRINT.filter(p=>p!==P).map(p=>`<article class="game"><div class="pic"><img src="img/${p[2]}.webp" alt="${p[0]}" loading="lazy"></div><div class="tx"><h3>${p[0]}</h3><p>${p[1].split(',').join(' · ')}</p><a href="${LK.purl(p)}">7.990 Ft · Részletek →</a></div></article>`).join('');
+const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:RM?'auto':'smooth'})};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${name}</small><b>7.990 Ft</b></div><a class="btn red" href="foglalas.html#p-nyomtathato">Megveszem</a>`;document.body.classList.add('hasbar');
+}
+</script>
+</body>
+</html>
