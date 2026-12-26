@@ -49,7 +49,7 @@ $('#ph').innerHTML=`${heroBg(img)}<div class="wrap phgrid">
  <h1 class="title-split">${name}</h1>
  <p class="lead rv" style="--d:.3s">${en?'Angol nyelvű változat: nyelvgyakorlásnak is remek. ':''}Vedd meg, nyomtasd ki, rejtsd el a nyomokat, és indulhat a kincskereső kaland otthon, az ország bármely pontján.</p>
  <ul class="chips rv" style="--d:.35s">${lv.map(l=>`<li>${AGE[l]||l}</li>`).join('')}<li>kb. 1 óra játék</li></ul>
- <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-nyomtathato">Megveszem ${arrow}</a><a class="btn ghost" href="nyomtathato.html">Összes nyomtatható</a></div>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="index.html#book=p-nyomtathato--n-${LK.pslug(name)}">Megveszem ${arrow}</a><a class="btn ghost" href="nyomtathato.html">Összes nyomtatható</a></div>
  </div>
  <figure class="pbanner rv" style="--d:.3s"><img src="img/${img}.webp" alt="${name} nyomtatható nyomkereső"><span class="pp"><span><s>10.000 Ft</s><b>7.990 Ft</b></span></span></figure>
 </div>${wave}`;
@@ -65,11 +65,11 @@ bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">Azonnal letölth
 <div class="pr"><span id="pr">7.990 Ft</span><span class="was">10.000 Ft</span></div><small style="color:#cfc8c2;font-weight:600">bankkártyás fizetés (SimplePay), PDF e-mailben</small>
 <ul><li>Azonnal megkapod e-mailben</li><li>Bármikor lejátszható</li><li>Megoldásokkal együtt</li></ul>
 <label class="addon" id="addon"><input type="checkbox" id="ad"><span>Nyomtatható party csomag <b>+990 Ft</b></span></label><div style="height:16px"></div>
-<a class="btn red mag" href="foglalas.html#p-nyomtathato">Megveszem ${arrow}</a><a class="alt" href="mailto:${LK.MAIL}">Kérdésed van? Írj nekünk</a>`;
+<a class="btn red mag" href="index.html#book=p-nyomtathato--n-${LK.pslug(name)}">Megveszem ${arrow}</a><a class="alt" href="mailto:${LK.MAIL}">Kérdésed van? Írj nekünk</a>`;
 $('#ad').onchange=e=>{const on=e.target.checked;$('#addon').classList.toggle('on',on);$('#pr').textContent=fmt(7990+(on?990:0))+' Ft';if(on)toast('Party csomag hozzáadva','🎉')};
 $('#rail').innerHTML=LK.PRINT.filter(p=>p!==P).map(p=>`<article class="game"><div class="pic"><img src="img/${p[2]}.webp" alt="${p[0]}" loading="lazy"></div><div class="tx"><h3>${p[0]}</h3><p>${p[1].split(',').join(' · ')}</p><a href="${LK.purl(p)}">7.990 Ft · Részletek →</a></div></article>`).join('');
 const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:RM?'auto':'smooth'})};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${name}</small><b>7.990 Ft</b></div><a class="btn red" href="foglalas.html#p-nyomtathato">Megveszem</a>`;document.body.classList.add('hasbar');
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${name}</small><b>7.990 Ft</b></div><a class="btn red" href="index.html#book=p-nyomtathato--n-${LK.pslug(name)}">Megveszem</a>`;document.body.classList.add('hasbar');
 }
 </script>
 </body>

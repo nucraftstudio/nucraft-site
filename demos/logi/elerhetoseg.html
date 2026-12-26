@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/sub.css">
 <script src="assets/data.js"></script>
+<style>.mapwrap iframe{display:block;width:100%;height:100%;min-height:380px;border:0;border-radius:24px}
+.ttable{margin-top:18px;background:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--line)}.ttable table{width:100%;border-collapse:collapse}.ttable th,.ttable td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.ttable thead th{background:var(--ink);color:var(--yel);font:400 15px var(--disp);letter-spacing:.02em}.ttable tbody th{font:400 18px var(--disp)}.ttable tbody th small{display:block;font:600 13px var(--body,inherit);color:var(--mute);margin-top:2px}.ttable td{font-weight:700}.ttable tr.today{background:#fff8c7}.ttable tr:last-child>*{border-bottom:0}</style>
 </head>
 <body data-page="kapcsolat">
 <main id="top">
@@ -25,18 +27,11 @@
 <section class="band soft" id="terkep"><div class="wrap about">
   <div>
    <p class="hand rv">Átvételi időpontok</p><h2 class="rv">Játékbérlés egész hétvégére!</h2>
-   <div class="hours rv" id="hours"></div>
+   <div class="ttable rv"><table id="hours"><thead><tr><th>Foglalás</th><th>Átvétel</th><th>Visszahozatal</th></tr></thead><tbody></tbody></table></div>
    <p class="rv" style="margin-top:14px">Ha időpont kapcsán kérésed van, hívj vagy írj! Üzemeltető: Merk Szabolcs e.v. (67687321-1-43)</p>
   </div>
   <div class="mapwrap rv" aria-label="Térkép: 1115 Budapest, Szentpétery u. 24.">
-   <svg viewBox="0 0 640 400" role="img"><rect width="640" height="400" fill="#efe9dc"/>
-    <path d="M-20 300 L660 180" stroke="#fff" stroke-width="26"/><path d="M120 -20 L260 420" stroke="#fff" stroke-width="20"/><path d="M420 -20 L380 420" stroke="#fff" stroke-width="16"/><path d="M-20 90 L660 120" stroke="#fff" stroke-width="14"/>
-    <rect x="460" y="230" width="140" height="120" rx="16" fill="#cfe6c2"/><rect x="30" y="140" width="90" height="70" rx="12" fill="#cfe6c2"/>
-    <text x="200" y="282" font-family="Dosis" font-weight="700" font-size="14" fill="#8a8178" transform="rotate(-10 200 282)">Bartók Béla út</text>
-    <text x="300" y="170" font-family="Dosis" font-weight="800" font-size="15" fill="#121212">Szentpétery u.</text>
-    <circle class="pulse" cx="330" cy="200" r="20" fill="#E3161B" opacity=".4"/>
-    <g class="pin"><path d="M330 200c-18-22-30-36-30-52a30 30 0 0 1 60 0c0 16-12 30-30 52z" fill="#E3161B"/><circle cx="330" cy="148" r="12" fill="#fff"/><text x="330" y="153" text-anchor="middle" font-family="Russo One" font-size="15" fill="#E3161B">?</text></g>
-   </svg>
+   <iframe title="Térkép: 1115 Budapest, Szentpétery u. 24." src="https://maps.google.com/maps?q=1115%20Budapest%2C%20Szentp%C3%A9tery%20utca%2024&amp;z=13&amp;hl=hu&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   </div>
 </div></section>
 <section class="band"><div class="wrap about">
@@ -53,9 +48,9 @@
 {
 const {$,$$,heroBg,wave,init,toast,confetti}=S;
 $('#ph').innerHTML=`${heroBg('hero')}<div class="wrap"><ol class="crumbs"><li><a href="index.html">Főoldal</a></li><li>Elérhetőség</li></ol><p class="hand rv">Budapest, XI. kerület</p><h1 class="title-split">Elérhetőség</h1><p class="lead rv">Itt tudod átvenni a bérelhető játékokat.</p></div>${wave}`;
-const H=[['Hétvégi foglalás (szo–vas)','átvétel péntek 16–21 · vissza vasárnap 19–21 vagy hétfő 10–12'],['Hétköznapi foglalás (h–p)','átvétel előző este 19–21 · vissza aznap 19–21']];
+const H=[['Hétvége','szombat + vasárnap','péntek 16–21','vasárnap 19–21<br>vagy hétfő 10–12'],['Hétköznap','hétfőtől péntekig, 1 nap','előző este 19–21','aznap 19–21']];
 const wd=new Date().getDay(),ti=wd===0||wd===6?0:1;
-$('#hours').innerHTML=H.map((h,i)=>`<div class="${i===ti?'today':''}"><span>${h[0]}${i===ti?' <em>· erre a napra</em>':''}</span><span>${h[1]}</span></div>`).join('');
+$('#hours tbody').innerHTML=H.map((h,i)=>`<tr class="${i===ti?'today':''}"><th scope="row">${h[0]}<small>${h[1]}</small></th><td>${h[2]}</td><td>${h[3]}</td></tr>`).join('');
 $('#mail').onclick=e=>{e.preventDefault();navigator.clipboard?.writeText('logikoffer@gmail.com').catch(()=>{});$('#ms').textContent='Kimásolva a vágólapra!';$('#ms').classList.add('copied');toast('E-mail cím kimásolva','📋')};
 $('#cf2').onsubmit=e=>{e.preventDefault();let ok=true;['n','e','m'].forEach(id=>{const el=$('#'+id),w=el.parentNode;w.classList.remove('err');if(!el.value.trim()||(id==='e'&&!/^\S+@\S+\.\S+$/.test(el.value))){void w.offsetWidth;w.classList.add('err');ok=false}});if(ok){$('#fcard').classList.add('ok');confetti($('#fcard'),60)}};
 init();

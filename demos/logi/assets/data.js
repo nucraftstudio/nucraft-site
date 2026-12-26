@@ -122,3 +122,15 @@ PRINT:[
 LK.RENT=LK.GAMES.filter(g=>!g.digital);
 LK.pslug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 LK.purl=p=>p[3]==='varosi'?'jatek.html#varosi':'nyomkereso.html#'+LK.pslug(p[0]);
+LK.PACKS=[
+['varazslok','Varázslók Kincse','#6b3fd6',['varázslós dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (varázslós slágerek)','varázslós jelmez (varázslókalapok)','mágikus névadó játék','vicces varázslós kvíz','varázslós Dobble kártyajáték']],
+['kalozok','Kalózok Kincse','#121212',['kalózos dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (kalózparty slágerek)','kalózos jelmez (kalapok és szemfedők)','kalóz névadó játék','mókás kalózkvíz','kalózos Activity játék']],
+['dzsungel','Dzsungel Kincse','#1f8a4c',['dzsungel dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (dzsungelparty slágerek)','dzsungel jelmez (dzsungelkalapok)','állatos névadó játék','állati mókás kvíz','állatos Activity játék']],
+['vilagkoruli','Világkörüli Kaland','#0a6fd6',['a világ országai dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (slágerek a világ körül)','jelmez az országok színeiben (kalapok)','királyi névadó játék','vicces világkörüli kvíz','világkörüli Activity játék']],
+['faraok','Fáraók Kincse','#d99a00',['egyiptomi dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (egyiptomi slágerek)','fáraós jelmezek (fejdíszek)','fáraós névadó játék','vicces egyiptomi kvíz','egyiptomi Dobble kártyajáték']],
+['tenger','Tenger Kincse','#008f9a',['tengeres dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (tengeri slágerek)','tengerész jelmez (állatos kalapok)','tengerész névadó játék','vicces tengeri kvízjáték','tengeri állatos Dobble játék']],
+['szuperhos','Szuperhős Kaland','#E3161B',['szuperhősös dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (szuperhős slágerek)','szuperhős jelmezek (köpenyek, álarcok)','szuperhős névadó játék','vicces szuperhősös kvízjáték','szuperhősös Dobble kártyajáték']],
+['allatok','Állatok Kincse (ovis)','#b3471d',['állatos dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (állati slágerek)','állatos jelmez (állatos kalapok)','állati névadó játék','vicces állatos kvíz','állatos Dobble kártyajáték']],
+['lezerharc','Lézerharc Játék','#0d2a4a',['harci dekoráció (zászlók, füzérek, üdvözlet)','tematikus zenei válogatás (lézerharc slágerek)','harci öltözék (terepszínű sapkák)','harcos névadó játék','mókás harci kvíz','harcias Activity játék + Laser-X torony célbalövéshez']],
+['hetproba','Óriás Hétpróba','#3d6b1f',['sportos dekoráció (nagyméretű zászlók, üdvözlet)','tematikus zenei válogatás (sportos slágerek)','sportos öltözék (csapatjelölő mellények)','sportos névadó játék','mókás játékos kvíz','sport Dobble kártyajáték']],
+['uv-disco','UV Disco Party','#7a1fd6',['neon színű dekoráció (nagyméretű zászlók, üdvözlet)','tematikus zenei válogatás (UV disco slágerek)','UV party jelmezek (flitteres neon kalapok)','sztár névadó játék','vicces zenei kvíz','UV testfestő tollak']]];

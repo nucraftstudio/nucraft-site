@@ -19,7 +19,7 @@
   <p class="hand rv">Egy ár, bármilyen létszámra</p><h2 class="rv">Árak</h2>
   <p class="lead rv">Foglalj bátran! A bérelhető játékoknál nem kérünk előleget, fizetni átvételkor, készpénzben ráérsz. Átvételkor 10.000 Ft kauciót kérünk, amit visszaadunk.</p>
   <div class="ptable" id="pt"></div>
-  <div class="note rv">Hétköznap (hétfőtől csütörtökig) az ugrálóvár csak 24.990 Ft. A léghoki asztal más játék mellé foglalva 4.000 Ft-tal olcsóbb.</div>
+  <div class="note rv">Hétköznap (hétfőtől csütörtökig) az ugrálóvár csak 24.990 Ft. Bármely bérelhető játék egy másik bérelhető játék mellé foglalva 4.000 Ft-tal olcsóbb.</div>
 </div></section>
 <section class="band book"><div class="wrap">
   <p class="hand rv" style="color:var(--yel)">Árkalkulátor</p><h2 class="rv">Rakd össze a bulit!</h2>
@@ -27,7 +27,7 @@
    <div class="opts" id="opts"></div>
    <div class="out" aria-live="polite"><h3>Összesítő</h3><div id="lines"><p class="empty">Válassz játékot a listából.</p></div>
     <div class="tot"><span id="tot">0 Ft</span><small>Fizetés átvételkor · nincs előleg</small></div>
-    <a class="btn red mag" id="go" href="foglalas.html">Ezt foglalom</a></div>
+    <a class="btn red mag" id="go" href="index.html#foglalas">Ezt foglalom</a></div>
   </div>
 </div></section>
 <section class="band soft"><div class="wrap about">
@@ -62,7 +62,7 @@ const calc=()=>{const sel=O.filter(o=>$(`#opts input[value="${o.k}"]`).checked).
  if($('#pk').checked)L.push(['Szülinapi csomag',3990]);if(sel.length>1)L.push(['Második játék kedvezmény',-4000*(sel.length-1)]);
  const t=L.reduce((a,b)=>a+b[1],0);$('#lines').innerHTML=L.length?L.map(l=>`<div class="line${l[1]<0?' disc':''}"><span>${l[0]}</span><span>${l[1]<0?'−':''}${fmt(Math.abs(l[1]))} Ft</span></div>`).join(''):'<p class="empty">Válassz játékot a listából.</p>';
  const el=$('#tot');const from=+el.dataset.v||0;el.dataset.v=t;const t0=performance.now();const f=x=>{const p=Math.min(1,(x-t0)/450),v=Math.round(from+(t-from)*(1-Math.pow(1-p,3)));el.textContent=fmt(v)+' Ft';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
- $('#go').href='foglalas.html'+(sel[0]?`#p-${sel[0].k==='koffer'?'kalozok':sel[0].k}${$('#pk').checked?'--pk':''}`:'')};
+ $('#go').href=sel[0]?`index.html#book=p-${sel[0].k==='koffer'?'kalozok':sel[0].k}${$('#pk').checked?'--pk':''}${sel.slice(1).map(o=>'--x-'+o.k).join('')}`:'index.html#foglalas'};
 $('#opts').addEventListener('change',calc);
 init();
 }

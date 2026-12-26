@@ -53,7 +53,7 @@ ph.innerHTML=`${heroBg(T.img)}<div class="wrap phgrid">
  <p class="hand rv">Kincskereső koffer · ${T.ovis?'ovisoknak':'szülinapi zsúrra'}</p>
  <h1 class="title-split">${T.name}</h1>
  <p class="lead rv" style="--d:.3s">${T.tag}</p>
- <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="foglalas.html#p-${T.slug}">Ezt foglalom ${arrow}</a><a class="btn ghost" href="#party">Szülinapi csomag</a></div>
+ <div class="ctas rv" style="--d:.4s"><a class="btn mag" href="index.html#book=p-${T.slug}">Ezt foglalom ${arrow}</a><a class="btn ghost" href="#party">Szülinapi csomag</a></div>
  <ul class="chips rv" style="--d:.5s"><li>${T.age} éveseknek</li><li>kb. ${T.min} perc</li><li>3–${T.max} fő</li><li>bent és kint</li>${T.adult?'<li>felnőtt verzió is</li>':''}</ul></div>
  <div class="pbadge rv" style="--d:.5s"><div><b>24.990 Ft</b><small>bármilyen létszámra, akár egész hétvégére</small></div></div>
 </div>${wave}`;
@@ -66,19 +66,19 @@ bc.innerHTML=`<p class="hand" style="color:var(--yel);margin:0">Küldetés-jegy<
 <div class="pr" id="pr">24.990 Ft</div><small style="color:#cfc8c2;font-weight:600">bármilyen létszámra, péntektől vasárnapig</small>
 <ul><li>Nem kérünk előleget</li><li>Fizetés átvételkor</li><li>Szabadon lemondható</li></ul>
 <label class="addon" id="addon"><input type="checkbox" id="ad"><span>Tematikus szülinapi csomag <b>+3.990 Ft</b><br><small style="color:#cfc8c2">dekor, jelmez, kvíz, zene</small></span></label>
-<div style="height:16px"></div><a class="btn red mag" id="bk" href="foglalas.html#p-${T.slug}">Időpontot foglalok ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
-const upd=()=>{const on=$('#ad').checked;$('#addon').classList.toggle('on',on);const p=24990+(on?3990:0);const el=$('#pr');el.textContent=fmt(p)+' Ft';el.animate([{transform:'scale(1.15)',color:'#fff'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.6,.5,1)'});$('#bk').href=`foglalas.html#p-${T.slug}${on?'--pk':''}`;$('#sbar b').textContent=fmt(p)+' Ft';if(on)toast('Szülinapi csomag hozzáadva','🎉')};
+<div style="height:16px"></div><a class="btn red mag" id="bk" href="index.html#book=p-${T.slug}">Időpontot foglalok ${arrow}</a><a class="alt" href="tel:${LK.TEL}">vagy hívj: ${LK.PHONE}</a>`;
+const upd=()=>{const on=$('#ad').checked;$('#addon').classList.toggle('on',on);const p=24990+(on?3990:0);const el=$('#pr');el.textContent=fmt(p)+' Ft';el.animate([{transform:'scale(1.15)',color:'#fff'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.3,1.6,.5,1)'});$('#bk').href=`index.html#book=p-${T.slug}${on?'--pk':''}`;$('#sbar b').textContent=fmt(p)+' Ft';if(on)toast('Szülinapi csomag hozzáadva','🎉')};
 $('#ad').onchange=upd;
 $('#flips').innerHTML=T.puz.map((p,i)=>`<button class="flip rv" style="--c:${T.c};--d:${i*.08}s" aria-label="${p[0]}"><div class="in"><div class="f"><small>Titkos feladvány #${i+1}</small><span class="q">?</span><small>Fordítsd meg</small></div><div class="b"><h3>${p[0]}</h3><p>${p[1]}</p></div></div></button>`).join('');
 $('#flips').addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
 const EM=['🎏','🎵','🎩','🏷️','❓','🃏'];
 $('#party').innerHTML=`<div class="wrap party"><div class="pimg rv tilt" style="--c:${T.c}"><img src="img/rolunk2.webp" alt="Tematikus szülinapi buli" loading="lazy"><span class="box">+3.990 Ft</span></div>
 <div><p class="hand rv">Hogy teljes legyen a szülinapi élmény</p><h2 class="rv ttl">${T.name} szülinapi party csomag</h2><p class="rv">A főjáték mellé választható kiegészítő csomag. Ingyen letölthető, tematikus meghívót is adunk hozzá.</p>
-<ul class="bag" id="bag"></ul><div class="ctas" style="margin-top:0"><a class="btn red mag" href="foglalas.html#p-${T.slug}--pk">Koffer + csomag foglalása</a><a class="btn ghost" href="meghivok.html">Meghívó letöltése</a></div></div></div>`;
+<ul class="bag" id="bag"></ul><div class="ctas" style="margin-top:0"><a class="btn red mag" href="index.html#book=p-${T.slug}--pk">Koffer + csomag foglalása</a><a class="btn ghost" href="meghivok.html">Meghívó letöltése</a></div></div></div>`;
 const bagIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#bag').innerHTML=T.pk.map((x,i)=>`<li style="--i:${i}"><i>${EM[i]}</i>${x}</li>`).join('');bagIO.disconnect()}},{threshold:.3});bagIO.observe($('#party'));
-if(T.adult){const a=$('#adult');a.hidden=false;a.innerHTML=`<div class="wrap about"><div><p class="hand rv">Felnőtteknek is</p><h2 class="rv">Csapatépítésre, lánybúcsúra, családi estére</h2></div><div class="rv"><p>A ${T.name} felnőtt verzióban is játszható: a témájánál és a feladatok nehézségénél fogva játékos kedvű felnőtt csapatoknak is ajánljuk. 12 fő felett két koffert is bérelhettek, és párhuzamosan, verseny jelleggel játszhattok.</p><a class="btn red mag" href="foglalas.html#p-${T.slug}">Felnőtt csapatnak foglalok</a></div></div>`}
+if(T.adult){const a=$('#adult');a.hidden=false;a.innerHTML=`<div class="wrap about"><div><p class="hand rv">Felnőtteknek is</p><h2 class="rv">Csapatépítésre, lánybúcsúra, családi estére</h2></div><div class="rv"><p>A ${T.name} felnőtt verzióban is játszható: a témájánál és a feladatok nehézségénél fogva játékos kedvű felnőtt csapatoknak is ajánljuk. 12 fő felett két koffert is bérelhettek, és párhuzamosan, verseny jelleggel játszhattok.</p><a class="btn red mag" href="index.html#book=p-${T.slug}">Felnőtt csapatnak foglalok</a></div></div>`}
 $('#strip').innerHTML=LK.THEMES.map(t=>`<a href="koffer.html#${t.slug}" style="--c:${t.c}" class="${t.slug===T.slug?'cur':''}"><img src="img/${t.img}.webp" alt="" loading="lazy"><span>${t.name}</span></a>`).join('');
-$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${T.name}</small><b>24.990 Ft</b></div><a class="btn red" href="foglalas.html#p-${T.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
+$('#sbar').innerHTML=`<div><small style="display:block;font-weight:700;color:#cfc8c2">${T.name}</small><b>24.990 Ft</b></div><a class="btn red" href="index.html#book=p-${T.slug}">Foglalás</a>`;document.body.classList.add('hasbar');
 init();
 }
 </script>
