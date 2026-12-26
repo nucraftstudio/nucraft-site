@@ -38,7 +38,7 @@
      <div class="fl"><input id="fk" placeholder=" "><label for="fk">Az ünnepelt neve</label></div>
      <div class="fl"><input id="fe" type="email" placeholder=" " autocomplete="email" required><label for="fe">E-mail *</label></div>
      <div class="fl"><input id="fp" type="tel" placeholder=" " autocomplete="tel" required><label for="fp">Telefonszám *</label></div>
-     <div class="count full"><span>Gyerekek száma</span><button type="button" id="cminus" aria-label="Kevesebb">−</button><output id="cnum">8</output><button type="button" id="cplus" aria-label="Több">+</button></div>
+     <div class="count"><span>Gyerekek száma</span><button type="button" id="cminus" aria-label="Kevesebb">−</button><output id="cnum">8</output><button type="button" id="cplus" aria-label="Több">+</button></div>
      <div class="fl full"><textarea id="fm" placeholder=" "></textarea><label for="fm">Megjegyzés</label></div>
     </div>
     <div class="pay" id="pay"></div>
@@ -75,7 +75,7 @@ $('#cats').onclick=e=>{const b=e.target.closest('button');if(b)showCat(b.dataset
 $('#prods').classList.add('prods');
 const flash=el=>{el.classList.remove('ch');void el.offsetWidth;el.classList.add('ch')};
 const setPr=k=>{const p=PR.find(x=>x.k===k);if(!p)return;st.pr=p;st.v=null;if(!p.pk)st.pk=false;if(st.add&&st.add.k===k)st.add=null;$$('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===p.c));$(`#prods input[value="${k}"]`).checked=true;sum();cal();ext()};
-$('#prods').addEventListener('change',e=>setPr(e.target.value));
+$('#prods').addEventListener('change',e=>{setPr(e.target.value);clearTimeout(window.__adv);window.__adv=setTimeout(()=>{if(st.p===0&&need(1))go(1)},380)});
 /* calendar */
 const HU=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const today=new Date();today.setHours(0,0,0,0);let vm=new Date(today.getFullYear(),today.getMonth(),1);
@@ -90,7 +90,7 @@ function cal(){const dig=st.pr&&st.pr.dig;$('#calw').hidden=!!dig;$('#digi').hid
   h+=`<button type="button" data-d="${d}" class="${we?'we':''}${sel?' sel':''}" ${dis?'disabled aria-label="'+d+', foglalt"':''}>${d}</button>`}
  $('#days').innerHTML=h;slots()}
 function slots(){const we=st.d&&st.d.getDay()===6;const S=we?['Átvétel péntek 16–18 · vissza vasárnap 19–21','Átvétel péntek 18–21 · vissza vasárnap 19–21','Átvétel péntek 18–21 · vissza hétfő 10–12']:['Átvétel előző este 19–21 · vissza aznap 19–21'];$('#slot').innerHTML=st.d?S.map(s=>`<label><input type="radio" name="slot" value="${s}"${st.slot===s?' checked':''}><span>${s}</span></label>`).join(''):'<span style="color:var(--mute);font-weight:600">Előbb válassz napot.</span>'}
-$('#slot').addEventListener('change',e=>{st.slot=e.target.value;sum()});
+$('#slot').addEventListener('change',e=>{st.slot=e.target.value;sum();clearTimeout(window.__adv);window.__adv=setTimeout(()=>{if(st.p===1&&need(2))go(2)},420)});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const dt=new Date(vm.getFullYear(),vm.getMonth(),+b.dataset.d),wd=dt.getDay();
  if(wd===6||wd===0){st.d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-(wd===0?1:0))}else st.d=dt;st.slot=null;sum();cal()});
 $('#cprev').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};$('#cnext').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};

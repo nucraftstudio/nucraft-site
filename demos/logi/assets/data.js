@@ -111,12 +111,12 @@ GAMES:[
 ],
 CATS:{kincs:'Kincskereső kofferek',akcio:'Akció',buli:'Bulis élmény',kerti:'Kerti & mozgás',asztal:'Asztali játék',nyomtathato:'Nyomtatható'},
 PRINT:[
-['Városi Nyomozós Játék','kisiskolás,felsős,felnőtt','varosi','varosi'],
 ['Kalózok Kincse','ovis,kisiskolás,felsős','ny_kaloz','kaloz'],['Dzsungel Kincse','ovis,kisiskolás,felsős','ny_dzs','dzsungel'],['Varázslók Kincse','ovis,kisiskolás,felsős,felnőtt','ny_vk','varazslo'],
 ['Tenger Kincse','kisiskolás,felsős','ny_tenger','tenger'],['Fáraók Kincse','kisiskolás,felsős,felnőtt','ny_fk','farao'],['Nemzetek Aranya','kisiskolás,felsős,felnőtt','ny_na','vilag'],
 ['Szuperhősök Kincse','kisiskolás,felsős,felnőtt','ny_szuperhos','szuperhos'],['Jégvarázs Kaland','ovis,kisiskolás','ny_jeg','tel'],['Kísértet Kaland','ovis,kisiskolás,felsős','ny_kisertet','kiserteti'],
 ['Hercegnők Kincse','ovis,kisiskolás','ny_hercegno','hercegno'],['Mancs Őrjárat','ovis,kisiskolás','ny_mancs','kutya'],['Húsvéti Kincskereső','ovis,kisiskolás','ny_husvet','husvet'],
-['Húsvéti Kincsvadászat','ovis,kisiskolás','ny_husvet','husvet'],['Húsvéti Tojáskereső','kisiskolás,felsős','ny_husvet','husvet'],['Adventi Nyomozós Naptár','ovis,kisiskolás','ny_advent','advent'],
-['Karácsonyi Kalendárium','ovis,kisiskolás','ny_karacsony','advent'],['Wizard\'s Treasure (EN)','kisiskolás,felsős,felnőtt','ny_vk','varazslo']]
+['Húsvéti Kincsvadászat','ovis,kisiskolás','ny_husvet_vad','husvet'],['Húsvéti Tojáskereső','kisiskolás,felsős','ny_husvet_tojas','husvet'],['Adventi Nyomozós Naptár','ovis,kisiskolás','ny_advent','advent'],
+['Karácsonyi Kalendárium','ovis,kisiskolás','ny_karacsony','advent'],['Wizard\'s Treasure (EN)','kisiskolás,felsős,felnőtt','ny_wizard','varazslo'],
+['Városi Nyomozós Játék','kisiskolás,felsős,felnőtt','varosi','varosi']]
 };
 LK.RENT=LK.GAMES.filter(g=>!g.digital);
