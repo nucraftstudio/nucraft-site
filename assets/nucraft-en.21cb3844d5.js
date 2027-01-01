@@ -175,7 +175,7 @@
       var hover = !view && e.target.closest(HOVER);
       ring.classList.toggle('is-view', !!view);
       ring.classList.toggle('is-hover', !!hover);
-      if (view) label.textContent = view.getAttribute('data-cursor-label') || 'Megnyit';
+      if (view) label.textContent = view.getAttribute('data-cursor-label') || 'View';
     });
     document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
     document.addEventListener('pointerup',   function () { ring.classList.remove('is-down'); });
@@ -297,8 +297,8 @@
       menu.setAttribute('aria-hidden', open ? 'false' : 'true');
       if ('inert' in menu) menu.inert = !open;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
-      if (label) label.textContent = open ? 'Bezárás' : 'Menü';
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
       doc.classList.toggle('nc-menu-open', open);
       if (open) {
         lastFocus = document.activeElement;
@@ -634,7 +634,7 @@
             o.appendChild(inn); frag.appendChild(o);
           });
           node.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.classList.contains('nc-w')) walk(n);
+        } else if (n.nodeType === 1 && !n.classList.contains('nc-w') && !n.hasAttribute('data-nosplit')) walk(n);
       });
     })(el);
     el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
@@ -854,7 +854,7 @@
     if (m) m.setAttribute('content', t === 'dark' ? '#131312' : '#F8F7F4');
     each('.nc-theme-toggle', function (b) {
       b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-      b.setAttribute('aria-label', t === 'dark' ? 'Váltás világos módra' : 'Váltás sötét módra');
+      b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
     if (hero && hero.kick) hero.kick();
   }
@@ -907,8 +907,8 @@
 ;
 
 (function () {
-  var ROUTES = {"home": ["/hu/", "nucraft.studio"], "work": ["/hu/work/", "Munkáink"], "services": ["/hu/services/", "Szolgáltatások"], "insights": ["/hu/insights/", "Írások"], "demos": ["/hu/demos/", "Demók"], "get-a-quote": ["/hu/get-a-quote/", "Árajánlatot kérek"], "contact": ["/hu/contact/", "Kapcsolat"], "about": ["/hu/about/", "A stúdió"], "privacy-policy": ["/hu/privacy-policy/", "Adatvédelmi tájékoztató"], "cookie-policy": ["/hu/cookie-policy/", "Sütitájékoztató"], "terms": ["/hu/terms/", "Felhasználási feltételek"], "insights-cat-speed": ["/hu/insights/category/speed/", "Gyorsaság"], "insights-cat-positioning": ["/hu/insights/category/positioning/", "Pozicionálás"], "insights-cat-craft": ["/hu/insights/category/craft/", "Mesterség"], "insights-cat-platforms": ["/hu/insights/category/platforms/", "Platformok"], "work-anitatoth": ["/hu/work/anitatoth/", "ANITATOTH"], "work-revomed": ["/hu/work/revomed/", "REVOMED"], "work-dr-ladanyi": ["/hu/work/dr-ladanyi/", "Dr. Ladányi B. Tamás"], "work-nuforged": ["/hu/work/nuforged/", "NuForged"], "work-pszichologia-tanacsadas": ["/hu/work/pszichologia-tanacsadas/", "Dr. Krisztián Ágota"], "work-gabor-hentes": ["/hu/work/gabor-hentes/", "Gábor Hentes"], "work-sportmassage-klagenfurt": ["/hu/work/sportmassage-klagenfurt/", "Sportmassage Klagenfurt"], "work-szigethalmi-turazok": ["/hu/work/szigethalmi-turazok/", "Szigethalmi Túrázók"], "services-website-refresh": ["/hu/services/website-refresh/", "Weboldal-frissítés"], "services-business-website": ["/hu/services/business-website/", "Céges weboldal"], "services-e-commerce-website": ["/hu/services/e-commerce-website/", "Webshop"], "web-design-for-architects": ["/hu/web-design-for-architects/", "Weboldal építészeknek és belsőépítészeknek"], "law-firm-website-design": ["/hu/law-firm-website-design/", "Ügyvédi weboldalak"], "insights-b2b-website-self-service-buyers": ["/hu/insights/b2b-website-self-service-buyers/", "Három B2B vásárlóból kettő nem kér értékesítőt. El tudja adni Önt a weboldala?"], "insights-cookie-banner-rules-2027": ["/hu/insights/cookie-banner-rules-2027/", "Sütibannerek 2027-ben: mit mondanak most a szabályok, és mit akar megváltoztatni az EU"], "insights-european-accessibility-act-website": ["/hu/insights/european-accessibility-act-website/", "Az európai akadálymentességi irányelv: mit jelent a weboldalára és a webshopjára nézve"], "insights-ai-search-small-business-website": ["/hu/insights/ai-search-small-business-website/", "A mesterséges intelligenciás keresés megváltoztatja, hogyan találnak meg az ügyfelek. Mit tegyen most a weboldala"], "insights-core-web-vitals-2027": ["/hu/insights/core-web-vitals-2027/", "Core Web Vitals 2027-ben: miért bukik el még mindig a mobil weboldalak fele"], "insights-webshop-checkout-abandonment": ["/hu/insights/webshop-checkout-abandonment/", "Miért hagyja ott a vásárlók 70%-a a kosarat: pénztárjavítások kis webshopoknak"], "insights-hotel-direct-booking-website": ["/hu/insights/hotel-direct-booking-website/", "Közvetlen foglalások: hogyan nyeri vissza egy kis szálloda weboldala a jutalékot"], "insights-modern-css-web-design-2027": ["/hu/insights/modern-css-web-design-2027/", "Simán, gyorsan, könnyedén: mire képesek a modern böngészők a weboldalán 2027-ben"], "insights-website-cost": ["/hu/insights/website-cost/", "Mennyibe kerül egy weboldal 2027-ben?"], "insights-html-wordpress-or-woocommerce": ["/hu/insights/html-wordpress-or-woocommerce/", "HTML, WordPress vagy WooCommerce: hogyan válasszon platformot a weboldalához."], "insights-clinic-website-design-checklist": ["/hu/insights/clinic-website-design-checklist/", "Weboldal magánrendelőknek: ellenőrzőlista orvosoknak"], "insights-law-firm-website-design": ["/hu/insights/law-firm-website-design/", "Ügyvédi iroda weboldala: hogyan legyen megbízható, de ne unalmas?"], "insights-website-redesign-signs": ["/hu/insights/website-redesign-signs/", "Újratervezés vagy újraépítés? 7 jel, hogy a weboldala ügyfeleket veszít"], "insights-psychologist-therapist-website": ["/hu/insights/psychologist-therapist-website/", "Weboldal terapeutáknak és pszichológusoknak: nyugodt, diszkrét, foglalható"], "insights-local-seo-small-business": ["/hu/insights/local-seo-small-business/", "Helyi SEO kisvállalkozásoknak: így talál meg a Google Térkép"], "insights-physiotherapy-massage-booking-website": ["/hu/insights/physiotherapy-massage-booking-website/", "Foglalási weboldal gyógytornászoknak és masszázsszalonoknak"], "insights-website-maintenance-after-launch": ["/hu/insights/website-maintenance-after-launch/", "Mi történik az indulás után: a weboldal gondozása"], "insights-web-design-trends-2027": ["/hu/insights/web-design-trends-2027/", "Webdesign trendek 2027-re, amelyek 2030-ban is jól mutatnak majd"], "insights-write-website-copy-template": ["/hu/insights/write-website-copy-template/", "Így írja meg a weboldala szövegét egy délután alatt (sablonnal)"], "insights-bilingual-website-guide": ["/hu/insights/bilingual-website-guide/", "Kétnyelvű weboldal: így működjön az oldala két nyelven"]};   // old #hash keys -> [path, curtain label]
-  var BASE = '/hu';
+  var ROUTES = {"home": ["/", "nucraft.studio"], "work": ["/work/", "Work"], "services": ["/services/", "Services"], "insights": ["/insights/", "Insights"], "demos": ["/demos/", "Demos"], "get-a-quote": ["/get-a-quote/", "Get a quote"], "contact": ["/contact/", "Contact"], "about": ["/about/", "About"], "privacy-policy": ["/privacy-policy/", "Privacy Policy"], "cookie-policy": ["/cookie-policy/", "Cookie Policy"], "terms": ["/terms/", "Terms of Use"], "insights-cat-speed": ["/insights/category/speed/", "Speed"], "insights-cat-positioning": ["/insights/category/positioning/", "Positioning"], "insights-cat-craft": ["/insights/category/craft/", "Craft"], "insights-cat-platforms": ["/insights/category/platforms/", "Platforms"], "work-revomed": ["/work/revomed/", "REVOMED"], "work-dr-ladanyi": ["/work/dr-ladanyi/", "Dr. Ladányi B. Tamás"], "work-nuforged": ["/work/nuforged/", "NuForged"], "work-pszichologia-tanacsadas": ["/work/pszichologia-tanacsadas/", "Dr. Krisztián Ágota"], "work-gabor-hentes": ["/work/gabor-hentes/", "Gábor Hentes"], "work-sportmassage-klagenfurt": ["/work/sportmassage-klagenfurt/", "Sportmassage Klagenfurt"], "work-szigethalmi-turazok": ["/work/szigethalmi-turazok/", "Szigethalmi Túrázók"], "services-website-refresh": ["/services/website-refresh/", "Website Refresh"], "services-business-website": ["/services/business-website/", "Business Website"], "services-e-commerce-website": ["/services/e-commerce-website/", "E-commerce Website"], "web-design-for-architects": ["/web-design-for-architects/", "Websites for architects & interior designers"], "law-firm-website-design": ["/law-firm-website-design/", "Law firm websites"], "web-design-budapest": ["/web-design-budapest/", "Web design Budapest"], "insights-b2b-website-self-service-buyers": ["/insights/b2b-website-self-service-buyers/", "Two in Three B2B Buyers Prefer No Sales Rep. Can Your Website Sell Without You?"], "insights-cookie-banner-rules-2027": ["/insights/cookie-banner-rules-2027/", "Cookie Banners in 2027: What the Rules Say Now and What the EU Plans to Change"], "insights-european-accessibility-act-website": ["/insights/european-accessibility-act-website/", "The European Accessibility Act: What It Means for Your Website and Webshop"], "insights-ai-search-small-business-website": ["/insights/ai-search-small-business-website/", "AI Search Is Changing How Clients Find You. What Your Website Should Do Now"], "insights-core-web-vitals-2027": ["/insights/core-web-vitals-2027/", "Core Web Vitals in 2027: Why Half of Mobile Websites Still Fail"], "insights-webshop-checkout-abandonment": ["/insights/webshop-checkout-abandonment/", "Why 70% of Shoppers Leave the Cart: Checkout Fixes for Small Webshops"], "insights-hotel-direct-booking-website": ["/insights/hotel-direct-booking-website/", "Direct Bookings: How a Small Hotel Website Wins Back the Commission"], "insights-modern-css-web-design-2027": ["/insights/modern-css-web-design-2027/", "Smooth, Fast and Light: What Modern Browsers Can Do for Your Website in 2027"], "insights-website-cost": ["/insights/website-cost/", "How Much Does a Website Cost in 2027?"], "insights-html-wordpress-or-woocommerce": ["/insights/html-wordpress-or-woocommerce/", "HTML, WordPress or WooCommerce: Choosing the Right Platform for Your Website."], "insights-clinic-website-design-checklist": ["/insights/clinic-website-design-checklist/", "Website Design for Private Clinics: A Checklist for Doctors"], "insights-law-firm-website-design": ["/insights/law-firm-website-design/", "Law Firm Websites: How to Look Trustworthy Without Looking Dull"], "insights-website-redesign-signs": ["/insights/website-redesign-signs/", "Redesign or Rebuild? 7 Signs Your Website Is Costing You Clients"], "insights-psychologist-therapist-website": ["/insights/psychologist-therapist-website/", "Websites for Therapists and Psychologists: Calm, Private, Bookable"], "insights-local-seo-small-business": ["/insights/local-seo-small-business/", "Local SEO for Small Businesses: Getting Found on Google Maps"], "insights-physiotherapy-massage-booking-website": ["/insights/physiotherapy-massage-booking-website/", "Booking Websites for Physiotherapists and Massage Practices"], "insights-website-maintenance-after-launch": ["/insights/website-maintenance-after-launch/", "What Happens After Launch: Website Care Explained"], "insights-web-design-trends-2027": ["/insights/web-design-trends-2027/", "Web Design Trends for 2027 That Will Still Look Good in 2030"], "insights-write-website-copy-template": ["/insights/write-website-copy-template/", "How to Write Your Website Copy in One Afternoon (Template)"], "insights-bilingual-website-guide": ["/insights/bilingual-website-guide/", "Bilingual Websites: How to Build a Site That Works in Two Languages"]};   // old #hash keys -> [path, curtain label]
+  var BASE = '';
   var hk = location.hash.replace('#', '');
   if (ROUTES[hk] && ROUTES[hk][0] !== location.pathname) { location.replace(ROUTES[hk][0]); return; }
   if (hk === 'cookie-settings' || hk === 'home') history.replaceState(null, '', location.pathname + location.search);
@@ -1093,7 +1093,7 @@
     var btnText = btnLabel.textContent;
     var fail = form.querySelector('.nc-form__fail');
     function showSuccess() {
-      form.querySelector('[data-success-name]').textContent = form.elements.name.value.trim();
+      form.querySelector('[data-success-name]').textContent = form.elements.name.value.trim().split(' ')[0];
       form.querySelector('[data-success-email]').textContent = form.elements.email.value.trim();
       form.querySelector('.nc-form__grid').hidden = true;
       form.querySelector('.nc-form__foot').hidden = true;
@@ -1109,7 +1109,7 @@
     function busy(on) {
       form.classList.toggle('is-sending', on);
       form.querySelector('[type="submit"]').disabled = on;
-      btnLabel.textContent = on ? 'Küldés…' : btnText;
+      btnLabel.textContent = on ? 'Sending…' : btnText;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1144,7 +1144,7 @@
         form: source,
         page: location.href,
         _replyto: f.email.value.trim(),
-        _subject: (source === 'Quote request' ? 'Quote request' : 'New enquiry') + ' from ' + name + ' (nucraft.studio, magyar oldal)',
+        _subject: (source === 'Quote request' ? 'Quote request' : 'New enquiry') + ' from ' + name + ' (nucraft.studio)',
         _gotcha: f._gotcha.value
       };
       busy(true);
@@ -1167,7 +1167,7 @@
     var b = main.querySelector('[data-copy]');
     if (!b) return;
     b.addEventListener('click', function () {
-      var done = function () { b.textContent = 'Link másolva'; setTimeout(function () { b.textContent = 'Link másolása'; }, 1800); };
+      var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
       try { navigator.clipboard.writeText(location.href).then(done, done); } catch (err) { done(); }
     });
   }

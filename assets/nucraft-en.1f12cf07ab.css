@@ -1268,6 +1268,10 @@ html:not([data-nc-theme="dark"]) .nc-speed,
 html:not([data-nc-theme="dark"]) .nc-footer,
 html:not([data-nc-theme="dark"]) .nc-panel:nth-child(3) { --nc-titanium: #8C8B86; }
 
+/* Jan 2027: hero eyebrow lives inside the H1 (keyword in H1, same look) */
+.hero-title .hero-kicker { display: block; line-height: 1.5; margin: 0 0 var(--nc-kicker-gap, 40px); }
+.nc-portrait picture { display: contents; }
+
 
 /* ===== Preview-only layout (in WordPress, Elementor containers do this) =====
    Layout: one 1320px column, generous 160px vertical rhythm, asymmetric work grid.
@@ -1603,14 +1607,6 @@ html[data-nc-theme="dark"] .nc-form__fail { color: #E38672; border-color: #E3867
   .nc-industries li { padding-right: 12px; }
   .nc-tech__table th, .nc-tech__table td { padding-right: 10px; font-size: 0.95rem; }
 }
-/* ANITATOTH tile */
-.c10 { background: #f1e8dd; color: #3b2a20; }
-.c10 .big { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(2rem, 5.4vw, 5rem); position: relative; z-index: 1; }
-.c10 .big em { color: #c46a2b; }
-.c10 .drop { position: absolute; right: 14%; top: 27%; width: 11%; aspect-ratio: 1/1.9; border-radius: 22% 22% 16% 16% / 14% 14% 8% 8%; background: linear-gradient(100deg, #8d4519 0%, #c46a2b 35%, #f0b67a 52%, #c46a2b 70%, #7a3a14 100%); box-shadow: 0 30px 60px rgba(196,106,43,0.28); }
-.c10 .drop::before { content: ""; position: absolute; left: 30%; right: 30%; bottom: 100%; height: 22%; border-radius: 4px 4px 2px 2px; background: #2b211b; }
-.c10 .drop::after { content: ""; position: absolute; left: 14%; right: 14%; top: 34%; height: 30%; background: #f6efe6; border-radius: 2px; opacity: 0.92; }
-.c10 .rule { background: rgba(59,42,32,0.18); }
 .foot-base .nc-social { display: flex; gap: 20px; }
 .nc-prose table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; font-size: 0.95rem; }
 .nc-prose th, .nc-prose td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--nc-line); }
